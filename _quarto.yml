@@ -1,5 +1,66 @@
 project:
-  title: "rQuarto_Operational_Risk-Copula_Based_Loss_Aggregation"
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - data.qmd
+    - dependence.qmd
+    - uncertainty.qmd
+    - reproducibility.qmd
+    - license.qmd
 
-editor: visual
+website:
+  title: "The Diversification Question"
+  favicon: assets/images/favicon.svg
+  search: false
+  page-navigation: true
+  sidebar:
+    logo: assets/images/logo.svg
+    logo-alt: "Seeking Eureka"
+    style: floating
+    contents:
+      - href: index.qmd
+        text: Overview
+      - href: data.qmd
+        text: Synthetic Data
+      - href: dependence.qmd
+        text: Dependence
+      - href: uncertainty.qmd
+        text: Uncertainty
+      - href: reproducibility.qmd
+        text: Reproducibility
+  page-footer:
+    center: "© 2026 Patrick Lefler ⦁ [MIT License](license.qmd) ⦁ Built with R & Quarto"
 
+format:
+  html:
+    code-copy: true
+    code-fold: true
+    code-summary: "Display code"
+    code-overflow: wrap
+    code-tools: true
+    df-print: paged
+    fig-align: center 
+    fig-width: 10
+    fig-height: 6
+    highlight-style: arrow
+    lightbox: true
+    linkcolor: "#0166CC"
+    number-sections: false
+    page-layout: full
+    smooth-scroll: true
+    theme: [sandstone, theme.scss]
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    toc-title: "contents"
+
+execute:
+  echo: true
+  freeze: auto
+  warning: false
+  message: false
+
+knitr:
+  opts_chunk:
+    comment: "#>"

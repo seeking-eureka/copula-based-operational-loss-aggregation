@@ -1,0 +1,73 @@
+---
+title: "Synthetic Data"
+subtitle: "The Diversification Question: how the loss history was built"
+---
+
+```{r load}
+#| include: false
+source("R/00_setup.R")
+source("R/01_data.R")
+source("R/02_key_numbers.R")
+```
+
+## Loss Category Design
+
+NexaCore's operational loss history is constructed across five categories adapted from Basel-style event-type taxonomies: Internal Fraud, External Fraud, ICT & Business Disruption, Execution/Delivery & Process Management, and Clients & Business Practices. The third and fifth carry particular weight for an EU fintech audience: conduct risk has driven some of the largest individual operational losses across the sector, and ICT disruption sits at the center of the Digital Operational Resilience Act (DORA).
+
+Each category follows a compound Poisson-lognormal structure: a monthly event count drawn from a Poisson distribution, paired with a lognormal severity for each event. Ten years of monthly history (`r params$generator$n_years * 12` months) were simulated this way, then aggregated to annual totals. @tbl-marginal-fits shows the frequency and severity parameters fitted back to that history. These are the parameters a risk team would estimate from ten years of internal loss data, not the generating values, which is the realistic vantage point this analysis takes throughout. Execution's monthly counts have a variance-to-mean ratio of `r round(exec_fit$dispersion_index, 2)`, `r if (exec_fit$dispersion_index > disp_threshold) "above" else "below"` the `r disp_threshold` level at which a negative binomial is also fitted, so the count model stays `r exec_fit$freq_model`.
+
+```{r}
+#| label: tbl-marginal-fits
+#| tbl-cap: "Marginal Frequency-Severity Fits by Category (10-Year History)"
+
+marginal_fits |>
+  dplyr::mutate(
+    annual_lambda   = round(freq_lambda * 12, 1),
+    median_severity = eur(exp(sev_mu)),
+    sev_sigma       = round(sev_sigma, 2)
+  ) |>
+  dplyr::select(category, n_events, annual_lambda, median_severity, sev_sigma) |>
+  dplyr::arrange(dplyr::desc(annual_lambda)) |>
+  kable(
+    format    = "html",
+    digits    = 2,
+    col.names = c("Category", "Events (n)", "Annual Frequency (λ)", "Median Severity", "Severity σ")
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width        = TRUE,
+    position          = "left",
+    font_size         = 13
+  )
+```
+
+**How to read the table.** Each row is one loss category. The columns show how many loss events occurred in the ten-year history, the fitted number of events per year (λ), the typical (median) loss per event, and severity σ, which measures how widely event sizes are spread. A higher σ means more very large losses relative to a typical one. All values are fitted to the history, as a risk team would estimate them.
+
+**What the table tells you.** Execution has by far the most events (`r mf("Execution, Delivery & Process Mgmt", "n_events")`), while Clients & Business Practices has only `r mf("Clients & Business Practices", "n_events")` but a σ of `r round(mf("Clients & Business Practices", "sev_sigma"), 2)`, so a few large losses dominate it. Categories with few events give imprecise estimates, and that imprecision is what the Uncertainty page quantifies. The ICT and Execution rows matter most for dependence, because the engineered link between them acts through event counts, not loss sizes.
+
+```{r}
+#| label: fig-annual-losses
+#| fig-cap: "Annual Loss by Category, 10-Year Synthetic History"
+
+p_annual_losses <- annual_category_losses |>
+  ggplot(aes(x = year, y = total_loss, fill = category)) +
+  geom_col(position = "stack") +
+  scale_fill_manual(values = category_colors) +
+  scale_y_continuous(labels = eur) +
+  scale_x_continuous(breaks = 1:10) +
+  guides(fill = guide_legend(nrow = 2)) +
+  labs(x = "Year", y = "Total Annual Loss", fill = NULL) +
+  theme_brand()
+
+p_annual_losses
+```
+
+**How to read the plot.** Each bar is one year of the ten-year history, and its height is that year's total loss across all five categories, in euros. The colored segments show how much each category contributed, so the plot shows both the size of a year and what made it up. Years run from left to right, from the first year of history to the tenth.
+
+**What the plot tells you.** Total losses swing widely from year to year, and Clients & Business Practices is the largest segment in `r cbp_top_years` of the 10 years, driven by a few large events rather than steady attrition. A history this lumpy is a thin basis for estimating a loss expected once in a thousand years, which is why the tail estimates carry wide uncertainty.
+
+One dependence channel is built into the simulation deliberately and documented rather than left to emerge by chance. In any month where an ICT & Business Disruption event occurs, Execution, Delivery & Process Management draws additional events that month at higher severity, representing the processing backlog and remediation cost that follows a systems outage. No other pair carries any engineered relationship.
+
+The annual dependence this produces is weak, for two reasons. First, `r pct(ict_trigger_share, 0)` of months contain at least one ICT event, so the number of contagion months per year barely varies (between `r min(ict_trigger_per_year$n)` and `r max(ict_trigger_per_year$n)` across the ten years) and every year carries substantial contagion regardless. Second, contagion depends on whether an ICT event occurs, not on how large it is, while ICT's annual loss is driven mostly by event severity. A year with a very large ICT loss is therefore not systematically a year with a very large Execution loss.
+
+How far these fitted parameters sit from the generating values is checked against the known truth on the [Uncertainty](uncertainty.qmd#how-close-is-the-model-to-the-truth) page.

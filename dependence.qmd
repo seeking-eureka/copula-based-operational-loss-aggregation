@@ -1,0 +1,139 @@
+---
+title: "Dependence and Capital"
+subtitle: "The Diversification Question: copula selection and the capital comparison"
+---
+
+```{r load}
+#| include: false
+source("R/00_setup.R")
+source("R/01_data.R")
+source("R/02_key_numbers.R")
+```
+
+## Copula Selection and Dependence Structure
+
+Rank-transforming the ten annual totals for ICT & Business Disruption and Execution, Delivery & Process Management onto a (0,1) scale isolates dependence from each category's own distribution: the standard pseudo-observation approach for copula fitting. Five families (Gaussian, Student-t, Clayton, Gumbel, Frank) are fitted by maximum pseudo-likelihood and compared by AIC with the independence copula, which has no free parameter and a log-likelihood of zero, so an AIC of zero.
+
+The two series show a weak positive relationship: Kendall's tau of `r round(tau_test$estimate, 2)` and Spearman's rho of `r round(rho_test$estimate, 2)`. With ten observations that is not distinguishable from no relationship: the exact p-value is `r round(tau_test$p_value, 2)` for Kendall's tau and `r round(rho_test$p_value, 2)` for Spearman's rho.
+
+```{r}
+#| label: tbl-copula-aic
+#| tbl-cap: "Candidate Copula Families Fit to the ICT-Execution Pair, Ranked by AIC"
+
+copula_aic |>
+  dplyr::mutate(
+    params     = dplyr::if_else(is.na(params), "none", as.character(params)),
+    lr_p_value = dplyr::if_else(is.na(lr_p_value), "-", sprintf("%.2f", lr_p_value))
+  ) |>
+  dplyr::select(rank, family, params, k_params, loglik, aic, lr_p_value) |>
+  kable(
+    format    = "html",
+    digits    = 3,
+    col.names = c("Rank", "Family", "Parameter", "Free Parameters", "Log-Likelihood", "AIC",
+                  "LR Test p-value vs. Independence")
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width        = TRUE,
+    position          = "left",
+    font_size         = 13
+  )
+```
+
+**How to read the table.** Each row is a candidate model of how the ICT and Execution losses move together, ranked by AIC, a score that rewards fit but penalizes complexity (lower is better). "Independence" assumes no link and scores zero by definition. The last column tests whether a model fits significantly better than independence; a large p-value means it does not.
+
+**What the table tells you.** Independence ranks first, and every dependence model scores worse, with p-values from `r round(lr_range[1], 2)` to `r round(lr_range[2], 2)`. Ten years of data therefore cannot show that the two categories are linked. The differences among the families are small, so their order should not be trusted. The reference t copula used later ranks `r aic_rank(ref$family)` of `r nrow(copula_aic)`: a cautious choice, not a finding.
+
+Among the five families, Gumbel has the lowest AIC (`r round(aic_of("Gumbel"), 2)`), but the four non-t families lie within `r round(max(non_t$aic) - min(non_t$aic), 2)` AIC units of each other, so the ordering among them carries no information. The Student-t copula, whose degrees of freedom were searched over a grid of five values, is charged two parameters at every grid point for that reason; its best grid point, df = `r ref$df`, has an AIC of `r round(aic_of(ref$family), 2)`.
+
+The capital figures below use that t copula (df = `r ref$df`, parameter `r ref$param`) as a **reference case**, not as a selected model. It is kept for two reasons: it allows for joint extremes, which makes it a cautious choice when independence cannot be rejected, and it keeps the headline comparable with earlier versions of this analysis. The choice has a cost worth stating. At df = `r ref$df` and a parameter of `r ref$param`, this copula implies a tail dependence coefficient of `r round(lambda_ref, 2)`: roughly a `r pct(lambda_ref, 0)` chance that one category is in its extreme upper tail given the other is. That is a strong structural claim to draw from ten points, and the generating process has no mechanism for it, because contagion runs through event counts and not severities.
+
+Clayton's result needs a specific note. Its fitted parameter is negative (`r round(clayton_theta, 2)`), and for a bivariate Clayton copula a negative parameter means negative dependence, with Kendall's tau equal to theta / (theta + 2) = `r round(clayton_tau, 2)`, and no tail dependence. The sample's tau is positive, so the fit lands on the wrong side of zero. That is a symptom of a sample too small to pin the parameter down, not a defect of the family, and it ranks `r aic_rank("Clayton")` of `r nrow(copula_aic)` in @tbl-copula-aic.
+
+```{r}
+#| label: fig-pseudo-obs
+#| fig-cap: "Pseudo-Observations, ICT vs. Execution/Process Annual Losses (n = 10 years)"
+
+ggplot() +
+  geom_point(data = copula_overlay, aes(x = ict_u, y = exec_u),
+             size = 1.2, color = brand_neutral, alpha = 0.12) +
+  geom_point(data = pseudo_obs_df, aes(x = ict_u, y = exec_u),
+             size = 3.5, color = brand_accent, alpha = 0.9) +
+  scale_x_continuous(limits = c(0, 1), expand = c(0.05, 0.05)) +
+  scale_y_continuous(limits = c(0, 1), expand = c(0.05, 0.05)) +
+  labs(
+    x       = "ICT & Business Disruption (rank-transformed)",
+    y       = "Execution/Process (rank-transformed)",
+    caption = paste0("Blue: the ten observed years. Grey: ", format(nrow(copula_overlay), big.mark = ","),
+                     " simulated points from the reference t copula (df = ", ref$df, ").")
+  ) +
+  theme_brand()
+```
+
+**How to read the plot.** Each axis ranks one category's annual loss from lowest (0) to highest (1). This removes the size of the losses and leaves only how the two categories line up. The ten larger dots are the observed years. The grey cloud shows where points would fall if the reference copula, a model that allows extreme losses to arrive together, were true.
+
+**What the plot tells you.** The observed years tilt faintly upward, which hints at a weak positive link (Kendall's tau of `r round(tau_test$estimate, 2)`). They sit comfortably inside the cloud, and ten points cannot confirm any model by eye. Dependence between these two categories is plausible but unproven, so the capital figures should not rest on it. Showing the ten points beside the model is a check on that claim, not a confirmation of it.
+
+One search result deserves a plain reading rather than a place in the model. An automated search across all `r vine_check$n_families[1]` bivariate families in `VineCopula` (the independence copula included), run without an independence test, returns a Tawn type 1 extreme-value copula with an AIC of `r round(vine_check$vine_aic[vine_check$search == "unconstrained"], 2)`, `r round(-vine_check$vine_aic[vine_check$search == "unconstrained"], 2)` AIC units below independence. That is a multiple-comparison artifact: with `r vine_check$n_families[1]` families searched on ten points, one of them will fit slightly better by chance. With the independence test switched on, the same routine selects `r vine_check$vine_family_name[vine_check$search == "with independence test"]` (test p-value `r round(vine_check$indep_test_p[1], 2)`). It is evidence that family selection at n = 10 is not meaningful, not a refinement to pursue.
+
+## Joint Simulation and Capital Comparison
+
+```{r}
+#| label: tbl-standalone-var-es
+#| tbl-cap: "Standalone 99.9% VaR and Expected Shortfall by Category"
+
+standalone_var_es |>
+  dplyr::arrange(dplyr::desc(var_999)) |>
+  dplyr::mutate(
+    var_999 = eur(var_999),
+    es_999  = eur(es_999)
+  ) |>
+  kable(
+    format    = "html",
+    col.names = c("Category", "VaR (99.9%)", "Expected Shortfall (99.9%)")
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width        = TRUE,
+    position          = "left",
+    font_size         = 13
+  )
+```
+
+**How to read the table.** Each row is one loss category measured on its own, with no dependence assumed. Value at risk (VaR) at 99.9% is the annual loss that should be exceeded only once in a thousand years. Expected shortfall (ES) is the average loss in the years that exceed it. Both are in euros and both come from the fitted models.
+
+**What the table tells you.** Capital is concentrated: `r top2_names[1]` and `r top2_names[2]` account for `r pct(top2_share, 0)` of the combined VaR, so the total depends heavily on how well those two are estimated. ES exceeds VaR in every row, and the gap is widest for the heavy-tailed categories, which shows how much worse the losses beyond the threshold can be.
+
+Both of those categories are independent by construction and carry the heaviest severity tails, with fitted severity sigma of `r round(marginal_fits$sev_sigma[marginal_fits$category == top2_names[1]], 2)` and `r round(marginal_fits$sev_sigma[marginal_fits$category == top2_names[2]], 2)`. That concentration matters for everything that follows.
+
+The additive approach sums the five figures, the implicit assumption behind a silo-by-silo framework. The diversified approach simulates the joint annual loss: the ICT-Execution pair is drawn through the reference t copula, the other three categories are simulated independently, and the totals are summed across `r format(n_sim_main, big.mark = ",", scientific = FALSE)` Monte Carlo iterations.
+
+```{r}
+#| label: fig-var-comparison
+#| fig-cap: "Additive vs. Diversified 99.9% VaR and Expected Shortfall (Reference Copula)"
+
+comparison_df <- tibble::tibble(
+  metric   = rep(c("VaR (99.9%)", "Expected Shortfall"), each = 2),
+  approach = rep(c("Additive (Silo)", "Diversified (Copula)"), times = 2),
+  value    = c(ref_row$additive_var, ref_row$diversified_var,
+               ref_row$additive_es,  ref_row$diversified_es)
+)
+
+p_var_comparison <- comparison_df |>
+  ggplot(aes(x = metric, y = value, fill = approach)) +
+  geom_col(position = position_dodge(width = 0.7), width = 0.6) +
+  geom_text(aes(label = eur(value)), position = position_dodge(width = 0.7),
+            vjust = -0.5, size = 3.5, family = "Roboto", color = brand_text) +
+  scale_fill_manual(values = c("Additive (Silo)" = brand_neutral, "Diversified (Copula)" = brand_highlight)) +
+  scale_y_continuous(labels = eur, expand = expansion(mult = c(0, 0.15))) +
+  labs(x = NULL, y = "Annual Capital Estimate", fill = NULL) +
+  theme_brand()
+
+p_var_comparison
+```
+
+**How to read the plot.** Two risk measures are shown, VaR and expected shortfall, both at the 99.9% level. For each, the additive bar sums the five standalone figures, which assumes every category has its worst year at the same time. The diversified bar simulates all five together, allowing for the fact that they rarely do. Heights are annual capital in euros.
+
+**What the plot tells you.** The diversified bar is `r pct(ref_row$benefit_var_pct, 0)` lower for VaR and `r pct(ref_row$benefit_es_pct, 0)` lower for ES, the apparent saving from diversifying. These are single estimates from ten years of data, and the gap between the two bars is the headline number a silo-versus-diversified comparison would report. On the Uncertainty page the VaR saving ranges from `r pct(boot_ben_lo, 0)` to `r pct(boot_ben_hi, 0)` across plausible histories, so the saving is better read as a range than as one number.
+
+Additive 99.9% VaR is `r eur_m(ref_row$additive_var)`; the diversified figure is `r eur_m(ref_row$diversified_var)`, a reduction of `r eur_m(ref_row$benefit_var)`, or `r pct(ref_row$benefit_var_pct)`. Expected Shortfall is `r eur_m(ref_row$additive_es)` additive against `r eur_m(ref_row$diversified_es)` diversified, a reduction of `r pct(ref_row$benefit_es_pct)`. The Expected Shortfall reduction is `r if (ref_row$benefit_es_pct > ref_row$benefit_var_pct) "larger" else "smaller"` than the VaR reduction here, but that difference should not be read as a property of the portfolio: under the true generating process the two are `r pct(gt["benefit_var_pct"])` and `r pct(gt["benefit_es_pct"])`, nearly equal. Both reductions are point estimates, and the [Uncertainty](uncertainty.qmd#how-close-is-the-model-to-the-truth) page sets them against the truth.

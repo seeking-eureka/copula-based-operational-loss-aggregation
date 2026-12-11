@@ -27,7 +27,8 @@
 #                                             primary input for copula fitting
 #                                             in fit_copulas.R)
 #
-# Seed:    42 (project standard, set.seed(42))
+# Seed:    params.yaml `seed` (42)
+# Inputs:  params.yaml (generator block) -- true category parameters and contagion
 #
 # Decision log ref: INSTRUCTIONS.md §12 — severity-tail depth intentionally
 # simplified (lognormal only, no GPD/POT) to keep scope on the aggregation
@@ -36,7 +37,10 @@
 
 library(tidyverse)
 
-set.seed(42)
+source("R/params.R")
+params <- load_params()
+
+set.seed(params$seed)
 
 # ------------------------------------------------------------------------------
 # 1. Category parameters
@@ -47,17 +51,10 @@ set.seed(42)
 #            when communicating assumptions to a non-technical reader).
 #
 # NOTE: All severity figures are illustrative synthetic values, not derived
-# from any real NexaCore data or external loss database. Currency unit: USD,
+# from any real NexaCore data or external loss database. Currency unit: EUR,
 # per the project-wide number-formatting standard (INSTRUCTIONS.md §9).
 
-categories <- tibble::tribble(
-  ~category,                             ~lambda_annual, ~severity_median, ~severity_sigma,
-  "Internal Fraud",                      8,              50000,            1.2,
-  "External Fraud",                      40,             2000,             0.9,
-  "ICT & Business Disruption",           15,             80000,            1.0,
-  "Execution, Delivery & Process Mgmt",  60,             5000,             0.8,
-  "Clients & Business Practices",        10,             150000,           1.3
-) |>
+categories <- generator_categories(params) |>
   dplyr::mutate(
     lambda_monthly = lambda_annual / 12,
     severity_mu    = log(severity_median)
@@ -79,10 +76,10 @@ categories <- tibble::tribble(
 # dependence is structural and time-localized, not a marginal artifact. That
 # is the property the copula-fitting stage is meant to detect and quantify.
 
-contagion_lambda_extra        <- 3
-contagion_severity_multiplier <- 1.4
+contagion_lambda_extra        <- params$generator$contagion$extra_lambda
+contagion_severity_multiplier <- params$generator$contagion$severity_multiplier
 
-n_years  <- 10
+n_years  <- params$generator$n_years
 n_months <- n_years * 12
 
 # ------------------------------------------------------------------------------
