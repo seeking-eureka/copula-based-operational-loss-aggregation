@@ -1,0 +1,91 @@
+# Single source of truth for every simulator and analysis setting.
+#
+# status values:
+#   assumption   chosen for plausibility; not calibrated to any real loss data
+#   method       a methodological choice (run size, grid, threshold), not an
+#                assumption about the world
+# All loss figures are synthetic, in EUR. Replace the `generator` block with
+# estimates from NexaCore's own loss database in a real engagement.
+#
+# Changing a value here changes results: rerun `Rscript run_all.R`.
+
+seed: 42                       # base seed for every script (bootstrap uses seed + replicate number)
+status_seed: method
+
+# ------------------------------------------------------------------------------
+# Generator: the TRUE data-generating process (generate_losses.R, ground_truth.R)
+# ------------------------------------------------------------------------------
+generator:
+  status: assumption
+  n_years: 10                  # history length; range 5 - 20
+  # Row order matters: it fixes the random-number stream.
+  categories:
+    "Internal Fraud":
+      lambda_annual: 8         # events per year; range 4 - 15
+      severity_median: 50000   # EUR; lognormal median
+      severity_sigma: 1.2      # lognormal sdlog; range 0.8 - 1.6
+    "External Fraud":
+      lambda_annual: 40
+      severity_median: 2000
+      severity_sigma: 0.9
+    "ICT & Business Disruption":
+      lambda_annual: 15
+      severity_median: 80000
+      severity_sigma: 1.0
+    "Execution, Delivery & Process Mgmt":
+      lambda_annual: 60
+      severity_median: 5000
+      severity_sigma: 0.8
+    "Clients & Business Practices":
+      lambda_annual: 10
+      severity_median: 150000
+      severity_sigma: 1.3
+  contagion:                   # ICT event in a month -> extra Execution events and higher severity that month
+    extra_lambda: 3            # additional Execution events per contagion month; range 1 - 6
+    severity_multiplier: 1.4   # applied to ALL Execution severities that month; range 1.1 - 2.0
+
+# ------------------------------------------------------------------------------
+# Analysis settings
+# ------------------------------------------------------------------------------
+var_level: 0.999               # VaR / Expected Shortfall confidence level
+status_var_level: assumption   # internal risk-appetite choice; 0.999 mirrors the Basel convention
+
+fitting:
+  status: method
+  t_df_grid: [2, 4, 6, 10, 20] # t-copula degrees of freedom searched (each charged 2 parameters in AIC)
+  dispersion_threshold: 1.2    # variance/mean above which a negative binomial count model is also fitted
+  reference_family: t          # reference case = best-ranked t copula (AIC itself prefers independence)
+
+joint_simulation:
+  status: method
+  n_sim_main: 1000000          # draws in the main run
+  chunk_size: 100000           # marginal-simulation chunk (memory only; does not change results)
+  mc_replication:
+    small: {n_sim: 50000,   n_rep: 100}
+    large: {n_sim: 1000000, n_rep: 30}
+
+common_shock:
+  status: method
+  n_sim: 1000000
+
+ground_truth:
+  status: method
+  n_years: 2000000             # simulated years of the true process
+  chunk_years: 100000
+  kendall_subsample: 20000     # Kendall's tau is O(n^2) in base R, so computed on the first 20,000 years
+
+bootstrap:
+  status: method
+  n_boot: 500                  # replicates
+  n_sim: 50000                 # joint-simulation draws per replicate
+
+dependence_stress:
+  status: assumption           # the parameter grid is a stress range, not an estimate
+  n_sim: 500000
+  rho_grid: [0, 0.1, 0.25, 0.5, 0.75]
+  t_df: 4
+
+tail_sensitivity:
+  status: method
+  n_sim: 1000000
+  heavy_categories: ["Clients & Business Practices", "Internal Fraud"]   # sigma raised to its upper 95% bound

@@ -1,0 +1,3 @@
+"search","n_families","vine_family_name","vine_family_code","vine_par","vine_par2","vine_aic","indep_test_p"
+"with independence test",40,"Independence",0,0,0,0,0.531249985994848
+"unconstrained",40,"Tawn  type 1",104,5.38724678321706,0.355555555555556,-0.679296419322738,0.531249985994848

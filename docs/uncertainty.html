@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Uncertainty and Truth – The Diversification Question</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./reproducibility.html" rel="next">
+<link href="./dependence.html" rel="prev">
+<link href="./assets/images/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-f194567e5c6efeb013b28392ff62c8b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fee303ae6e2651b1828198bac5dac9d1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-f194567e5c6efeb013b28392ff62c8b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7a4d1d70176d107a1e293e9347671d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7a4d1d70176d107a1e293e9347671d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7a4d1d70176d107a1e293e9347671d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./uncertainty.html">Uncertainty</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Synthetic Data</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dependence</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./uncertainty.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Uncertainty</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reproducibility</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">contents</h2>
+   
+  <ul>
+  <li><a href="#how-close-is-the-model-to-the-truth" id="toc-how-close-is-the-model-to-the-truth" class="nav-link active" data-scroll-target="#how-close-is-the-model-to-the-truth">How close is the model to the truth?</a></li>
+  <li><a href="#model-risk-in-the-dependence-assumption" id="toc-model-risk-in-the-dependence-assumption" class="nav-link" data-scroll-target="#model-risk-in-the-dependence-assumption">Model Risk in the Dependence Assumption</a></li>
+  <li><a href="#what-if-the-other-categories-are-not-independent" id="toc-what-if-the-other-categories-are-not-independent" class="nav-link" data-scroll-target="#what-if-the-other-categories-are-not-independent">What if the other categories are not independent?</a></li>
+  <li><a href="#what-if-the-severity-tails-are-heavier" id="toc-what-if-the-severity-tails-are-heavier" class="nav-link" data-scroll-target="#what-if-the-severity-tails-are-heavier">What if the severity tails are heavier?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Uncertainty and Truth</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">The Diversification Question: how far the answer can be trusted</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="how-close-is-the-model-to-the-truth" class="level2">
+<h2 class="anchored" data-anchor-id="how-close-is-the-model-to-the-truth">How close is the model to the truth?</h2>
+<p>Because the losses are synthetic, the generating process is known, and 2,000,000 simulated years of it give the true capital figures. This is the check a real risk team never gets to run.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>cbp <span class="ot">&lt;-</span> <span class="st">"Clients &amp; Business Practices"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ifr <span class="ot">&lt;-</span> <span class="st">"Internal Fraud"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>model_cbp <span class="ot">&lt;-</span> standalone_var_es<span class="sc">$</span>var_999[standalone_var_es<span class="sc">$</span>category <span class="sc">==</span> cbp]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>model_ifr <span class="ot">&lt;-</span> standalone_var_es<span class="sc">$</span>var_999[standalone_var_es<span class="sc">$</span>category <span class="sc">==</span> ifr]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>truth_tbl <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric   =</span> <span class="fu">c</span>(<span class="st">"Clients &amp; Business Practices VaR"</span>, <span class="st">"Internal Fraud VaR"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Additive VaR"</span>, <span class="st">"Diversified VaR"</span>, <span class="st">"Diversification benefit (VaR)"</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">model    =</span> <span class="fu">c</span>(model_cbp, model_ifr, ref_row<span class="sc">$</span>additive_var, ref_row<span class="sc">$</span>diversified_var, ref_row<span class="sc">$</span>benefit_var_pct),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">truth    =</span> <span class="fu">c</span>(<span class="fu">gt_var</span>(cbp), <span class="fu">gt_var</span>(ifr), gt[<span class="st">"additive_var_999"</span>], gt[<span class="st">"diversified_var_999"</span>], gt[<span class="st">"benefit_var_pct"</span>])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">is_pct =</span> stringr<span class="sc">::</span><span class="fu">str_detect</span>(metric, <span class="st">"benefit"</span>),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">error  =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(is_pct,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">sprintf</span>(<span class="st">"%+.1f pp"</span>, <span class="dv">100</span> <span class="sc">*</span> (model <span class="sc">-</span> truth)),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">sprintf</span>(<span class="st">"%+.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> (model <span class="sc">/</span> truth <span class="sc">-</span> <span class="dv">1</span>))),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">model  =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(is_pct, <span class="fu">pct</span>(model), <span class="fu">eur</span>(model)),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">truth  =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(is_pct, <span class="fu">pct</span>(truth), <span class="fu">eur</span>(truth))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(metric, model, truth, error)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>truth_tbl <span class="sc">|&gt;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">format    =</span> <span class="st">"html"</span>,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Metric"</span>, <span class="st">"Model Estimate"</span>, <span class="st">"Ground Truth"</span>, <span class="st">"Error"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_width        =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">position          =</span> <span class="st">"left"</span>,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">font_size         =</span> <span class="dv">13</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-truth" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-truth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Model Estimates vs.&nbsp;Ground Truth
+</figcaption>
+<div aria-describedby="tbl-truth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Metric</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Model Estimate</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Ground Truth</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Clients &amp; Business Practices VaR</td>
+<td style="text-align: left;">€13,543,723</td>
+<td style="text-align: left;">€23,215,135</td>
+<td style="text-align: left;">-41.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Internal Fraud VaR</td>
+<td style="text-align: left;">€5,325,708</td>
+<td style="text-align: left;">€5,037,565</td>
+<td style="text-align: left;">+5.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Additive VaR</td>
+<td style="text-align: left;">€25,463,294</td>
+<td style="text-align: left;">€35,974,584</td>
+<td style="text-align: left;">-29.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diversified VaR</td>
+<td style="text-align: left;">€17,492,121</td>
+<td style="text-align: left;">€27,027,849</td>
+<td style="text-align: left;">-35.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diversification benefit (VaR)</td>
+<td style="text-align: left;">31.3%</td>
+<td style="text-align: left;">24.9%</td>
+<td style="text-align: left;">+6.4 pp</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is a capital figure. “Model Estimate” is what the analysis produced from ten years of data. “Ground Truth” is the value from the true loss process, which is known only because the data are synthetic. The last column is the model’s error: a percentage for euro figures and percentage points for the diversification benefit.</p>
+<p><strong>What the table tells you.</strong> Every euro figure is understated: diversified VaR is 35% below the truth, and most of the shortfall comes from Clients &amp; Business Practices, whose VaR is 42% too low. The benefit is overstated by 6.4 percentage points. A real team never gets this check, so its own estimates may be off by a similar amount without anyone knowing, which is the main reason to quote ranges and not single figures.</p>
+<p>The largest error is in the Clients &amp; Business Practices tail: its fitted severity sigma is 1.15 against a true value of 1.3, which lies inside the 95% interval of 1.01 to 1.35 that 92 events allow. A difference that small in a fitted parameter is ordinary sampling error. Because Clients &amp; Business Practices is the largest share of the additive total, this one estimate moves the headline more than every dependence choice combined.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>truth_plot_df <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Across copula families"</span>, <span class="st">"Parameter uncertainty</span><span class="sc">\n</span><span class="st">(bootstrap, 90% interval)"</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Across copula families"</span>, <span class="st">"Parameter uncertainty</span><span class="sc">\n</span><span class="st">(bootstrap, 90% interval)"</span>)),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">lo  =</span> <span class="fu">c</span>(<span class="fu">min</span>(vc_cop<span class="sc">$</span>diversified_var), bs[<span class="st">"diversified_var_999"</span>, <span class="st">"p05"</span>]),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">hi  =</span> <span class="fu">c</span>(<span class="fu">max</span>(vc_cop<span class="sc">$</span>diversified_var), bs[<span class="st">"diversified_var_999"</span>, <span class="st">"p95"</span>]),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">est =</span> ref_row<span class="sc">$</span>diversified_var</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>p_truth <span class="ot">&lt;-</span> truth_plot_df <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> label)) <span class="sc">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> gt[<span class="st">"diversified_var_999"</span>], <span class="at">color =</span> brand_accent, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> gt[<span class="st">"diversified_var_999"</span>], <span class="at">y =</span> <span class="fu">levels</span>(truth_plot_df<span class="sc">$</span>label)[<span class="dv">2</span>], <span class="at">label =</span> <span class="st">"True value"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="fl">1.1</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">2.6</span>, <span class="at">size =</span> <span class="fl">3.4</span>, <span class="at">family =</span> <span class="st">"Roboto"</span>, <span class="at">color =</span> brand_accent) <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> ref_row<span class="sc">$</span>diversified_var, <span class="at">y =</span> <span class="fu">levels</span>(truth_plot_df<span class="sc">$</span>label)[<span class="dv">1</span>],</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"Range across families:</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">eur_m</span>(<span class="fu">diff</span>(<span class="fu">range</span>(vc_cop<span class="sc">$</span>diversified_var)), <span class="dv">2</span>), <span class="st">" (too narrow to draw)"</span>),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.08</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.3</span>, <span class="at">family =</span> <span class="st">"Roboto"</span>, <span class="at">color =</span> brand_neutral) <span class="sc">+</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_linerange</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lo, <span class="at">xmax =</span> hi), <span class="at">linewidth =</span> <span class="dv">4</span>, <span class="at">color =</span> brand_highlight, <span class="at">alpha =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> est), <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">color =</span> brand_primary) <span class="sc">+</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_currency</span>(<span class="at">prefix =</span> <span class="st">"€"</span>, <span class="at">scale =</span> <span class="fl">1e-6</span>, <span class="at">suffix =</span> <span class="st">"M"</span>),</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>                     <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">32e6</span>)) <span class="sc">+</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Diversified VaR (99.9%)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> stringr<span class="sc">::</span><span class="fu">str_wrap</span>(<span class="st">"Dot: model estimate. Bar: range. The bootstrap interval is centred on the fitted model, so it need not cover the true value."</span>, <span class="dv">95</span>)) <span class="sc">+</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_brand</span>()</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>p_truth</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-truth" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-truth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="uncertainty_files/figure-html/fig-truth-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Diversified 99.9% VaR: Estimate, Parameter Uncertainty, Copula Choice and Truth"><img src="uncertainty_files/figure-html/fig-truth-1.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-truth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Diversified 99.9% VaR: Estimate, Parameter Uncertainty, Copula Choice and Truth
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to read the plot.</strong> The vertical line marks the true diversified VaR. The dot is the model’s estimate. The thick bar is the 90% range of estimates obtained by repeating the exercise on new ten-year histories, which measures parameter uncertainty. The range across copula families is too narrow to draw. The horizontal axis is in euros. If the bar covered the line, the estimate would be consistent with the truth.</p>
+<p><strong>What the plot tells you.</strong> The bar runs from €13.1 million to €26.1 million, and the true value of €27.0 million lies above it. Such a range measures noise around the fitted model, not the distance to the truth, and it should not be presented as a bound. The choice of copula moves the answer by only €0.03 million.</p>
+<p>The bar for the choice of copula family is a sliver beside it, which the next section examines.</p>
+</section>
+<section id="model-risk-in-the-dependence-assumption" class="level2">
+<h2 class="anchored" data-anchor-id="model-risk-in-the-dependence-assumption">Model Risk in the Dependence Assumption</h2>
+<p>This section recomputes the diversification benefit under each copula family to show how much the dependence structure moves the answer. <a href="#tbl-sensitivity" class="quarto-xref">Table&nbsp;2</a> does that, adds independence as a family, and adds a structural model that follows the monthly mechanism instead of annual totals. The copula rows share the same marginal draws and the same base uniforms, so differences between them reflect the dependence assumption and not simulation noise.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>var_comparison <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(<span class="fu">is.na</span>(aic), aic) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    mc_main <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(metric <span class="sc">==</span> <span class="st">"diversified_var"</span>) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(family, <span class="at">mc_sd =</span> sd),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"family"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">err_vs_truth    =</span> <span class="fu">sprintf</span>(<span class="st">"%+.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> (diversified_var <span class="sc">/</span> gt[<span class="st">"diversified_var_999"</span>] <span class="sc">-</span> <span class="dv">1</span>)),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">diversified_var =</span> <span class="fu">eur</span>(diversified_var),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">diversified_es  =</span> <span class="fu">eur</span>(diversified_es),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">benefit_var_pct =</span> scales<span class="sc">::</span><span class="fu">percent</span>(benefit_var_pct, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">benefit_es_pct  =</span> scales<span class="sc">::</span><span class="fu">percent</span>(benefit_es_pct, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">mc_sd           =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(<span class="fu">is.na</span>(mc_sd), <span class="st">"-"</span>, <span class="fu">eur</span>(mc_sd)),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">aic             =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(<span class="fu">is.na</span>(aic), <span class="st">"-"</span>, <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, aic))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(family, aic, diversified_var, mc_sd, benefit_var_pct, diversified_es, benefit_es_pct, err_vs_truth) <span class="sc">|&gt;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">format    =</span> <span class="st">"html"</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Model"</span>, <span class="st">"AIC"</span>, <span class="st">"Diversified VaR"</span>, <span class="st">"Monte Carlo s.d."</span>, <span class="st">"VaR Benefit"</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Diversified ES"</span>, <span class="st">"ES Benefit"</span>, <span class="st">"VaR Error vs. Truth"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_width        =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">position          =</span> <span class="st">"left"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">font_size         =</span> <span class="dv">13</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-sensitivity" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Diversification Benefit Across Candidate Dependence Models
+</figcaption>
+<div aria-describedby="tbl-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Model</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">AIC</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Diversified VaR</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Monte Carlo s.d.</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">VaR Benefit</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Diversified ES</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">ES Benefit</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">VaR Error vs. Truth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Independence</td>
+<td style="text-align: left;">0.00</td>
+<td style="text-align: left;">€17,488,341</td>
+<td style="text-align: left;">€101,065</td>
+<td style="text-align: left;">31.3%</td>
+<td style="text-align: left;">€21,292,357</td>
+<td style="text-align: left;">32.8%</td>
+<td style="text-align: left;">-35.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gumbel</td>
+<td style="text-align: left;">1.31</td>
+<td style="text-align: left;">€17,499,909</td>
+<td style="text-align: left;">€103,903</td>
+<td style="text-align: left;">31.3%</td>
+<td style="text-align: left;">€21,307,760</td>
+<td style="text-align: left;">32.7%</td>
+<td style="text-align: left;">-35.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Clayton</td>
+<td style="text-align: left;">1.71</td>
+<td style="text-align: left;">€17,468,538</td>
+<td style="text-align: left;">€104,368</td>
+<td style="text-align: left;">31.4%</td>
+<td style="text-align: left;">€21,284,422</td>
+<td style="text-align: left;">32.8%</td>
+<td style="text-align: left;">-35.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frank</td>
+<td style="text-align: left;">1.72</td>
+<td style="text-align: left;">€17,499,277</td>
+<td style="text-align: left;">€104,959</td>
+<td style="text-align: left;">31.3%</td>
+<td style="text-align: left;">€21,299,203</td>
+<td style="text-align: left;">32.8%</td>
+<td style="text-align: left;">-35.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gaussian</td>
+<td style="text-align: left;">1.90</td>
+<td style="text-align: left;">€17,500,614</td>
+<td style="text-align: left;">€104,388</td>
+<td style="text-align: left;">31.3%</td>
+<td style="text-align: left;">€21,298,537</td>
+<td style="text-align: left;">32.8%</td>
+<td style="text-align: left;">-35.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">t (df=2)</td>
+<td style="text-align: left;">2.37</td>
+<td style="text-align: left;">€17,492,121</td>
+<td style="text-align: left;">€103,916</td>
+<td style="text-align: left;">31.3%</td>
+<td style="text-align: left;">€21,303,149</td>
+<td style="text-align: left;">32.8%</td>
+<td style="text-align: left;">-35.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Common-shock (structural)</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">€17,754,297</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">30.3%</td>
+<td style="text-align: left;">€21,599,729</td>
+<td style="text-align: left;">31.8%</td>
+<td style="text-align: left;">-34.3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is a different assumption about dependence, applied to the same simulated losses: independence, five copula families and a structural model that follows the monthly mechanism. Columns show the fit score (AIC), diversified VaR and expected shortfall, the saving against the additive total, the simulation noise (Monte Carlo s.d.) and the error against the known truth.</p>
+<p><strong>What the table tells you.</strong> The six copula rows differ by only €0.03 million in diversified VaR, about 0.3 times the simulation noise, and all sit roughly 35% below the truth. The structural model, which follows the true monthly mechanism, lands in the same place. The dependence assumption for this pair is not what drives the result; the error in the marginal tails, which every row shares, is.</p>
+<p>Across the six copula rows, the VaR benefit runs from 31.27% to 31.40%, a spread of 0.13 percentage points. The Monte Carlo standard deviation of a single family’s diversified VaR at this run size is €0.10 million (30 full replications), and the cross-family spread does not exceed two such standard deviations. Because the rows share random numbers, the spread itself is a stable feature of the dependence assumptions (€0.03 million on average across the replications) and not noise, but it is smaller than the noise an analysis with separate random draws per family would face. For comparison, at the earlier run size of 50,000 draws the standard deviation was €0.39 million, 12.3 times the spread across families seen here, which is why differences of that size in earlier versions of this analysis, drawn separately per family, were noise. The 30 replications also show the benefit moving by a standard deviation of 0.20 percentage points from the random draws alone, so benefit figures are quoted to the nearest whole percentage point in the discussion.</p>
+<p>The structural row in <a href="#tbl-sensitivity" class="quarto-xref">Table&nbsp;2</a> models the mechanism directly. From the 120 months, it estimates that Execution averages 5 events in a month without an ICT event and 8.1 in a month with one, with a severity uplift of 1.41. It lands within 1.5% of the reference copula and carries a similar error against the truth (-34.3%). That is informative: modeling the dependence at the right level does not repair the capital figure, because the error is in the marginal tails, not in the dependence. It also flatters nothing: the model was built using the known form of the mechanism, which an analyst would not have.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sensitivity_plot_df <span class="ot">&lt;-</span> var_comparison <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(<span class="fu">is.na</span>(aic), aic) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    mc_main <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(metric <span class="sc">==</span> <span class="st">"diversified_var"</span>) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(family, <span class="at">mc_sd =</span> sd),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"family"</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">factor</span>(family, <span class="at">levels =</span> <span class="fu">unique</span>(family)),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">lo =</span> diversified_var <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> mc_sd, <span class="at">hi =</span> diversified_var <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> mc_sd</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>p_sensitivity <span class="ot">&lt;-</span> sensitivity_plot_df <span class="sc">|&gt;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> family, <span class="at">y =</span> diversified_var)) <span class="sc">+</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">width =</span> <span class="fl">0.25</span>, <span class="at">color =</span> brand_neutral, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> brand_highlight) <span class="sc">+</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_wrap</span>(<span class="dv">12</span>)) <span class="sc">+</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> eur) <span class="sc">+</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Diversified VaR (99.9%)"</span>,</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> stringr<span class="sc">::</span><span class="fu">str_wrap</span>(<span class="fu">paste0</span>(</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bars: 95% Monte Carlo range from "</span>, mc_rep_main, <span class="st">" replications of "</span>,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">format</span>(n_sim_main, <span class="at">big.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>      <span class="st">" draws. The vertical axis is truncated; the additive benchmark is "</span>,</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">eur</span>(ref_row<span class="sc">$</span>additive_var), <span class="st">"."</span>), <span class="dv">75</span>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_brand</span>()</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>p_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-sensitivity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="uncertainty_files/figure-html/fig-sensitivity-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Diversified VaR Across Dependence Models, with Monte Carlo Error Bars"><img src="uncertainty_files/figure-html/fig-sensitivity-1.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Diversified VaR Across Dependence Models, with Monte Carlo Error Bars
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to read the plot.</strong> Each dot is one model’s diversified VaR in euros. Each vertical bar is the range that random simulation noise alone could produce (95%) across repeated runs. Models are ordered by fit score, best on the left. The vertical axis does not start at zero, so gaps look larger than they are. The structural model has no bar because it ran once.</p>
+<p><strong>What the plot tells you.</strong> The bars overlap, so the plot cannot separate the models: the differences among them are within simulation noise. Across the copulas the spread is 0.2% of the estimate. The choice among dependence models is not where the uncertainty in this analysis lies, so more effort spent on selecting a copula would buy little.</p>
+<p>The explanation for the flat result is structural, not statistical. Only one pair of the five categories carries modeled dependence, and that pair (ICT and Execution) accounts for 25% of the additive VaR. A shuffle experiment on the true process agrees: shuffling Execution against ICT, which removes their dependence entirely, changes the true diversified VaR by 0.07%. No copula on this pair could have moved the aggregate much, so the flatness of the sensitivity table follows from the design of the exercise and does not show that the result is robust.</p>
+</section>
+<section id="what-if-the-other-categories-are-not-independent" class="level2">
+<h2 class="anchored" data-anchor-id="what-if-the-other-categories-are-not-independent">What if the other categories are not independent?</h2>
+<p>The assumption that does matter is the one never tested: that Clients &amp; Business Practices, Internal Fraud and External Fraud move independently of each other and of ICT. <a href="#fig-stress" class="quarto-xref">Figure&nbsp;3</a> relaxes it. All five categories go through a five-dimensional copula with one common parameter, Gaussian or Student-t with four degrees of freedom, over a grid of parameter values. The parameter is the copula’s own, not a claim that loss correlations equal it.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>stress_plot_df <span class="ot">&lt;-</span> dependence_stress <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(rho))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>p_stress <span class="ot">&lt;-</span> stress_plot_df <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> rho, <span class="at">y =</span> benefit_var_pct, <span class="at">color =</span> copula, <span class="at">group =</span> copula)) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> stress_base<span class="sc">$</span>benefit_var_pct, <span class="at">color =</span> brand_neutral, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="cn">Inf</span>, <span class="at">y =</span> stress_base<span class="sc">$</span>benefit_var_pct, <span class="at">label =</span> <span class="st">"Base case (ICT-Execution only)"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="fl">1.05</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">3.3</span>, <span class="at">family =</span> <span class="st">"Roboto"</span>, <span class="at">color =</span> brand_neutral) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Gaussian (5-D)"</span> <span class="ot">=</span> brand_accent, <span class="fu">setNames</span>(brand_highlight, <span class="fu">paste0</span>(<span class="st">"t, df = "</span>, stress_t_df, <span class="st">" (5-D)"</span>)))) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>)) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Common copula parameter across all five categories"</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Reduction in 99.9% VaR vs. additive"</span>, <span class="at">color =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_brand</span>()</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>p_stress</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-stress" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="uncertainty_files/figure-html/fig-stress-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Diversification Benefit under Cross-Category Dependence"><img src="uncertainty_files/figure-html/fig-stress-1.png" class="img-fluid figure-img" width="960"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Diversification Benefit under Cross-Category Dependence
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to read the plot.</strong> The horizontal axis is the strength of dependence assumed across all five categories, using one copula parameter: 0 means independent and larger values mean stronger co-movement. The vertical axis is the saving from diversification against the additive total. Two models are compared, Gaussian and Student-t, which lets extreme losses arrive together. The dashed line is the base case.</p>
+<p><strong>What the plot tells you.</strong> The saving shrinks as dependence rises: from 31% with none to 17% at a parameter of 0.5 (Gaussian), and to 12% with the Student-t. The data could not test this assumption, yet it moves the saving far more than the copula family does. A board asking how much relief diversification deserves is asking about this assumption.</p>
+<p>At a parameter of 0.25 the Gaussian reduction is already down to 25%. A targeted case puts the reference t copula on Clients &amp; Business Practices and Internal Fraud alone, leaving everything else as in the base case, and gives a reduction of 22% against the base case’s 31%. Dependence between the two largest categories alone removes more of the benefit than any choice among copula families for the ICT-Execution pair. The true benefit of 25% is below the base case’s 31% even though the true categories are independent apart from one pair, so the gap does not come from dependence. It comes from concentration: Clients &amp; Business Practices is 65% of the true additive VaR against 53% of the model’s, and when one category dominates the total there is less for the others to diversify.</p>
+</section>
+<section id="what-if-the-severity-tails-are-heavier" class="level2">
+<h2 class="anchored" data-anchor-id="what-if-the-severity-tails-are-heavier">What if the severity tails are heavier?</h2>
+<p>Extreme value methodology stays out of scope, but one scenario shows how much the lognormal assumption matters. <a href="#tbl-tail" class="quarto-xref">Table&nbsp;3</a> raises severity sigma for Clients &amp; Business Practices and Internal Fraud to the upper end of their 95% intervals (1.35 and 1.4) and reruns the simulation with the same random numbers.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Display code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tail_sensitivity <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">change_var =</span> <span class="fu">c</span>(<span class="st">"-"</span>, <span class="fu">sprintf</span>(<span class="st">"%+.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> (diversified_var[<span class="dv">2</span>] <span class="sc">/</span> diversified_var[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">1</span>))),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">change_ben =</span> <span class="fu">c</span>(<span class="st">"-"</span>, <span class="fu">sprintf</span>(<span class="st">"%+.1f pp"</span>, <span class="dv">100</span> <span class="sc">*</span> (benefit_var_pct[<span class="dv">2</span>] <span class="sc">-</span> benefit_var_pct[<span class="dv">1</span>]))),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">additive_var    =</span> <span class="fu">eur</span>(additive_var),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">diversified_var =</span> <span class="fu">eur</span>(diversified_var),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">benefit_var_pct =</span> scales<span class="sc">::</span><span class="fu">percent</span>(benefit_var_pct, <span class="at">accuracy =</span> <span class="fl">0.1</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(scenario, additive_var, diversified_var, change_var, benefit_var_pct, change_ben) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">format    =</span> <span class="st">"html"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Scenario"</span>, <span class="st">"Additive VaR"</span>, <span class="st">"Diversified VaR"</span>, <span class="st">"Change in Diversified VaR"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"VaR Benefit"</span>, <span class="st">"Change in Benefit"</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_width        =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">position          =</span> <span class="st">"left"</span>,</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">font_size         =</span> <span class="dv">13</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-tail" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tail-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Heavier-Tail Scenario: Severity Sigma at the Upper 95% Bound
+</figcaption>
+<div aria-describedby="tbl-tail-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed do-not-create-environment cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Scenario</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Additive VaR</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Diversified VaR</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Change in Diversified VaR</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">VaR Benefit</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Change in Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fitted severity sigma</td>
+<td style="text-align: left;">€25,463,294</td>
+<td style="text-align: left;">€17,492,121</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">31.3%</td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Upper 95% sigma: Clients &amp; Business Practices, Internal Fraud</td>
+<td style="text-align: left;">€42,837,876</td>
+<td style="text-align: left;">€30,193,425</td>
+<td style="text-align: left;">+72.6%</td>
+<td style="text-align: left;">29.5%</td>
+<td style="text-align: left;">-1.8 pp</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Two scenarios use the same random numbers. The first uses the fitted severity spread (σ). The second raises σ for Clients &amp; Business Practices and Internal Fraud to the top of their 95% ranges, a modest change that makes very large losses more likely. Columns show additive and diversified VaR, the change between scenarios, and the diversification saving.</p>
+<p><strong>What the table tells you.</strong> Diversified VaR rises by 73%, from €17.5 million to €30.2 million, while the saving moves only from 31% to 30%. A plausible shift in tail parameters changes capital far more than any dependence choice. A stable percentage does not make the euro figure right, because both the additive and the diversified totals grow together when the tails get heavier.</p>
+<p>This is the same message as the bootstrap: the tail parameters shift the level of capital far more than the copula does. Any statement of either generalizes only as far as the lognormal assumption does.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="./dependence.html" class="pagination-link" aria-label="Dependence">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Dependence</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./reproducibility.html" class="pagination-link" aria-label="Reproducibility">
+        <span class="nav-page-text">Reproducibility</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Uncertainty and Truth"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The Diversification Question: how far the answer can be trusted"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="in">```{r load}</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/01_data.R"</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_key_numbers.R"</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## How close is the model to the truth?</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>Because the losses are synthetic, the generating process is known, and <span class="in">`r format(gt["n_truth_years"], big.mark = ",", scientific = FALSE)`</span> simulated years of it give the true capital figures. This is the check a real risk team never gets to run.</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-truth</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Model Estimates vs. Ground Truth"</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>cbp <span class="ot">&lt;-</span> <span class="st">"Clients &amp; Business Practices"</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>ifr <span class="ot">&lt;-</span> <span class="st">"Internal Fraud"</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>model_cbp <span class="ot">&lt;-</span> standalone_var_es<span class="sc">$</span>var_999[standalone_var_es<span class="sc">$</span>category <span class="sc">==</span> cbp]</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>model_ifr <span class="ot">&lt;-</span> standalone_var_es<span class="sc">$</span>var_999[standalone_var_es<span class="sc">$</span>category <span class="sc">==</span> ifr]</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>truth_tbl <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric   =</span> <span class="fu">c</span>(<span class="st">"Clients &amp; Business Practices VaR"</span>, <span class="st">"Internal Fraud VaR"</span>,</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Additive VaR"</span>, <span class="st">"Diversified VaR"</span>, <span class="st">"Diversification benefit (VaR)"</span>),</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">model    =</span> <span class="fu">c</span>(model_cbp, model_ifr, ref_row<span class="sc">$</span>additive_var, ref_row<span class="sc">$</span>diversified_var, ref_row<span class="sc">$</span>benefit_var_pct),</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">truth    =</span> <span class="fu">c</span>(<span class="fu">gt_var</span>(cbp), <span class="fu">gt_var</span>(ifr), gt[<span class="st">"additive_var_999"</span>], gt[<span class="st">"diversified_var_999"</span>], gt[<span class="st">"benefit_var_pct"</span>])</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">is_pct =</span> stringr<span class="sc">::</span><span class="fu">str_detect</span>(metric, <span class="st">"benefit"</span>),</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">error  =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(is_pct,</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">sprintf</span>(<span class="st">"%+.1f pp"</span>, <span class="dv">100</span> <span class="sc">*</span> (model <span class="sc">-</span> truth)),</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">sprintf</span>(<span class="st">"%+.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> (model <span class="sc">/</span> truth <span class="sc">-</span> <span class="dv">1</span>))),</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">model  =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(is_pct, <span class="fu">pct</span>(model), <span class="fu">eur</span>(model)),</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">truth  =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(is_pct, <span class="fu">pct</span>(truth), <span class="fu">eur</span>(truth))</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(metric, model, truth, error)</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>truth_tbl <span class="sc">|&gt;</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">format    =</span> <span class="st">"html"</span>,</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Metric"</span>, <span class="st">"Model Estimate"</span>, <span class="st">"Ground Truth"</span>, <span class="st">"Error"</span>)</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_width        =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">position          =</span> <span class="st">"left"</span>,</span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">font_size         =</span> <span class="dv">13</span></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is a capital figure. "Model Estimate" is what the analysis produced from ten years of data. "Ground Truth" is the value from the true loss process, which is known only because the data are synthetic. The last column is the model's error: a percentage for euro figures and percentage points for the diversification benefit.</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Every euro figure is understated: diversified VaR is <span class="in">`r pct(1 - ref_row$diversified_var / gt["diversified_var_999"], 0)`</span> below the truth, and most of the shortfall comes from Clients &amp; Business Practices, whose VaR is <span class="in">`r pct(1 - model_cbp / gt_var(cbp), 0)`</span> too low. The benefit is overstated by <span class="in">`r sprintf("%.1f", 100 * (ref_row$benefit_var_pct - gt["benefit_var_pct"]))`</span> percentage points. A real team never gets this check, so its own estimates may be off by a similar amount without anyone knowing, which is the main reason to quote ranges and not single figures.</span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>The largest error is in the Clients &amp; Business Practices tail: its fitted severity sigma is <span class="in">`r round(cbp_sigma$sigma_hat, 2)`</span> against a true value of <span class="in">`r round(true_cbp_sigma, 2)`</span>, which lies <span class="in">`r if (true_cbp_sigma &gt;= cbp_sigma$sigma_lo &amp;&amp; true_cbp_sigma &lt;= cbp_sigma$sigma_hi) "inside" else "outside"`</span> the 95% interval of <span class="in">`r round(cbp_sigma$sigma_lo, 2)`</span> to <span class="in">`r round(cbp_sigma$sigma_hi, 2)`</span> that <span class="in">`r cbp_sigma$n_events`</span> events allow. A difference that small in a fitted parameter is ordinary sampling error. Because Clients &amp; Business Practices is the largest share of the additive total, this one estimate moves the headline more than every dependence choice combined.</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-truth</span></span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Diversified 99.9% VaR: Estimate, Parameter Uncertainty, Copula Choice and Truth"</span></span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>truth_plot_df <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Across copula families"</span>, <span class="st">"Parameter uncertainty</span><span class="sc">\n</span><span class="st">(bootstrap, 90% interval)"</span>),</span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Across copula families"</span>, <span class="st">"Parameter uncertainty</span><span class="sc">\n</span><span class="st">(bootstrap, 90% interval)"</span>)),</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">lo  =</span> <span class="fu">c</span>(<span class="fu">min</span>(vc_cop<span class="sc">$</span>diversified_var), bs[<span class="st">"diversified_var_999"</span>, <span class="st">"p05"</span>]),</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">hi  =</span> <span class="fu">c</span>(<span class="fu">max</span>(vc_cop<span class="sc">$</span>diversified_var), bs[<span class="st">"diversified_var_999"</span>, <span class="st">"p95"</span>]),</span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">est =</span> ref_row<span class="sc">$</span>diversified_var</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>p_truth <span class="ot">&lt;-</span> truth_plot_df <span class="sc">|&gt;</span></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> label)) <span class="sc">+</span></span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> gt[<span class="st">"diversified_var_999"</span>], <span class="at">color =</span> brand_accent, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> gt[<span class="st">"diversified_var_999"</span>], <span class="at">y =</span> <span class="fu">levels</span>(truth_plot_df<span class="sc">$</span>label)[<span class="dv">2</span>], <span class="at">label =</span> <span class="st">"True value"</span>,</span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="fl">1.1</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">2.6</span>, <span class="at">size =</span> <span class="fl">3.4</span>, <span class="at">family =</span> <span class="st">"Roboto"</span>, <span class="at">color =</span> brand_accent) <span class="sc">+</span></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> ref_row<span class="sc">$</span>diversified_var, <span class="at">y =</span> <span class="fu">levels</span>(truth_plot_df<span class="sc">$</span>label)[<span class="dv">1</span>],</span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"Range across families:</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">eur_m</span>(<span class="fu">diff</span>(<span class="fu">range</span>(vc_cop<span class="sc">$</span>diversified_var)), <span class="dv">2</span>), <span class="st">" (too narrow to draw)"</span>),</span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.08</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.3</span>, <span class="at">family =</span> <span class="st">"Roboto"</span>, <span class="at">color =</span> brand_neutral) <span class="sc">+</span></span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_linerange</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> lo, <span class="at">xmax =</span> hi), <span class="at">linewidth =</span> <span class="dv">4</span>, <span class="at">color =</span> brand_highlight, <span class="at">alpha =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> est), <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">color =</span> brand_primary) <span class="sc">+</span></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_currency</span>(<span class="at">prefix =</span> <span class="st">"€"</span>, <span class="at">scale =</span> <span class="fl">1e-6</span>, <span class="at">suffix =</span> <span class="st">"M"</span>),</span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>                     <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">32e6</span>)) <span class="sc">+</span></span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Diversified VaR (99.9%)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> stringr<span class="sc">::</span><span class="fu">str_wrap</span>(<span class="st">"Dot: model estimate. Bar: range. The bootstrap interval is centred on the fitted model, so it need not cover the true value."</span>, <span class="dv">95</span>)) <span class="sc">+</span></span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_brand</span>()</span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>p_truth</span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The vertical line marks the true diversified VaR. The dot is the model's estimate. The thick bar is the 90% range of estimates obtained by repeating the exercise on new ten-year histories, which measures parameter uncertainty. The range across copula families is too narrow to draw. The horizontal axis is in euros. If the bar covered the line, the estimate would be consistent with the truth.</span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The bar runs from <span class="in">`r eur_m(bs["diversified_var_999", "p05"])`</span> to <span class="in">`r eur_m(bs["diversified_var_999", "p95"])`</span>, and the true value of <span class="in">`r eur_m(gt["diversified_var_999"])`</span> lies above it. Such a range measures noise around the fitted model, not the distance to the truth, and it should not be presented as a bound. The choice of copula moves the answer by only <span class="in">`r eur_m(spread_var, 2)`</span>.</span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>The bar for the choice of copula family is a sliver beside it, which the next section examines.</span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## Model Risk in the Dependence Assumption</span></span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>This section recomputes the diversification benefit under each copula family to show how much the dependence structure moves the answer. @tbl-sensitivity does that, adds independence as a family, and adds a structural model that follows the monthly mechanism instead of annual totals. The copula rows share the same marginal draws and the same base uniforms, so differences between them reflect the dependence assumption and not simulation noise.</span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-sensitivity</span></span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Diversification Benefit Across Candidate Dependence Models"</span></span>
+<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a>var_comparison <span class="sc">|&gt;</span></span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(<span class="fu">is.na</span>(aic), aic) <span class="sc">|&gt;</span></span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(</span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>    mc_main <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(metric <span class="sc">==</span> <span class="st">"diversified_var"</span>) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(family, <span class="at">mc_sd =</span> sd),</span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"family"</span></span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a>    <span class="at">err_vs_truth    =</span> <span class="fu">sprintf</span>(<span class="st">"%+.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> (diversified_var <span class="sc">/</span> gt[<span class="st">"diversified_var_999"</span>] <span class="sc">-</span> <span class="dv">1</span>)),</span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>    <span class="at">diversified_var =</span> <span class="fu">eur</span>(diversified_var),</span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>    <span class="at">diversified_es  =</span> <span class="fu">eur</span>(diversified_es),</span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>    <span class="at">benefit_var_pct =</span> scales<span class="sc">::</span><span class="fu">percent</span>(benefit_var_pct, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>    <span class="at">benefit_es_pct  =</span> scales<span class="sc">::</span><span class="fu">percent</span>(benefit_es_pct, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>    <span class="at">mc_sd           =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(<span class="fu">is.na</span>(mc_sd), <span class="st">"-"</span>, <span class="fu">eur</span>(mc_sd)),</span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>    <span class="at">aic             =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(<span class="fu">is.na</span>(aic), <span class="st">"-"</span>, <span class="fu">sprintf</span>(<span class="st">"%.2f"</span>, aic))</span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(family, aic, diversified_var, mc_sd, benefit_var_pct, diversified_es, benefit_es_pct, err_vs_truth) <span class="sc">|&gt;</span></span>
+<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a>    <span class="at">format    =</span> <span class="st">"html"</span>,</span>
+<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Model"</span>, <span class="st">"AIC"</span>, <span class="st">"Diversified VaR"</span>, <span class="st">"Monte Carlo s.d."</span>, <span class="st">"VaR Benefit"</span>,</span>
+<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Diversified ES"</span>, <span class="st">"ES Benefit"</span>, <span class="st">"VaR Error vs. Truth"</span>)</span>
+<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_width        =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a>    <span class="at">position          =</span> <span class="st">"left"</span>,</span>
+<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>    <span class="at">font_size         =</span> <span class="dv">13</span></span>
+<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is a different assumption about dependence, applied to the same simulated losses: independence, five copula families and a structural model that follows the monthly mechanism. Columns show the fit score (AIC), diversified VaR and expected shortfall, the saving against the additive total, the simulation noise (Monte Carlo s.d.) and the error against the known truth.</span>
+<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** The six copula rows differ by only <span class="in">`r eur_m(spread_var, 2)`</span> in diversified VaR, about <span class="in">`r round(spread_var / mc_sd_ref, 1)`</span> times the simulation noise, and all sit roughly <span class="in">`r pct(abs(ref_row$diversified_var / gt["diversified_var_999"] - 1), 0)`</span> below the truth. The structural model, which follows the true monthly mechanism, lands in the same place. The dependence assumption for this pair is not what drives the result; the error in the marginal tails, which every row shares, is.</span>
+<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>Across the six copula rows, the VaR benefit runs from <span class="in">`r pct(min(vc_cop$benefit_var_pct), 2)`</span> to <span class="in">`r pct(max(vc_cop$benefit_var_pct), 2)`</span>, a spread of <span class="in">`r pp(spread_ben, 2)`</span>. The Monte Carlo standard deviation of a single family's diversified VaR at this run size is <span class="in">`r eur_m(mc_sd_ref, 2)`</span> (<span class="in">`r mc_rep_main`</span> full replications), and the cross-family spread <span class="in">`r if (spread_var &gt; 2 * mc_sd_ref) "exceeds" else "does not exceed"`</span> two such standard deviations. Because the rows share random numbers, the spread itself is a stable feature of the dependence assumptions (<span class="in">`r eur_m(mc_main |&gt; dplyr::filter(family == "Cross-family range", metric == "diversified_var") |&gt; dplyr::pull(mean), 2)`</span> on average across the replications) and not noise, but it is smaller than the noise an analysis with separate random draws per family would face. For comparison, at the earlier run size of 50,000 draws the standard deviation was <span class="in">`r eur_m(mc_sd_small, 2)`</span>, <span class="in">`r round(mc_sd_small / spread_var, 1)`</span> times the spread across families seen here, which is why differences of that size in earlier versions of this analysis, drawn separately per family, were noise. The <span class="in">`r mc_rep_main`</span> replications also show the benefit moving by a standard deviation of <span class="in">`r pp(mc_sd_ben, 2)`</span> from the random draws alone, so benefit figures are quoted to the nearest whole percentage point in the discussion.</span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>The structural row in @tbl-sensitivity models the mechanism directly. From the <span class="in">`r params$generator$n_years * 12`</span> months, it estimates that Execution averages <span class="in">`r round(common_shock_params$lambda_exec_no_trigger, 1)`</span> events in a month without an ICT event and <span class="in">`r round(common_shock_params$lambda_exec_trigger, 1)`</span> in a month with one, with a severity uplift of <span class="in">`r round(common_shock_params$severity_uplift, 2)`</span>. It lands within <span class="in">`r pct(abs(cs_row$diversified_var / ref_row$diversified_var - 1))`</span> of the reference copula and carries a similar error against the truth (<span class="in">`r sprintf("%+.1f%%", 100 * (cs_row$diversified_var / gt["diversified_var_999"] - 1))`</span>). That is informative: modeling the dependence at the right level does not repair the capital figure, because the error is in the marginal tails, not in the dependence. It also flatters nothing: the model was built using the known form of the mechanism, which an analyst would not have.</span>
+<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-sensitivity</span></span>
+<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Diversified VaR Across Dependence Models, with Monte Carlo Error Bars"</span></span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>sensitivity_plot_df <span class="ot">&lt;-</span> var_comparison <span class="sc">|&gt;</span></span>
+<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(<span class="fu">is.na</span>(aic), aic) <span class="sc">|&gt;</span></span>
+<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">left_join</span>(</span>
+<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>    mc_main <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(metric <span class="sc">==</span> <span class="st">"diversified_var"</span>) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(family, <span class="at">mc_sd =</span> sd),</span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="st">"family"</span></span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">factor</span>(family, <span class="at">levels =</span> <span class="fu">unique</span>(family)),</span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>    <span class="at">lo =</span> diversified_var <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> mc_sd, <span class="at">hi =</span> diversified_var <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> mc_sd</span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a>p_sensitivity <span class="ot">&lt;-</span> sensitivity_plot_df <span class="sc">|&gt;</span></span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> family, <span class="at">y =</span> diversified_var)) <span class="sc">+</span></span>
+<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">width =</span> <span class="fl">0.25</span>, <span class="at">color =</span> brand_neutral, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> brand_highlight) <span class="sc">+</span></span>
+<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_wrap</span>(<span class="dv">12</span>)) <span class="sc">+</span></span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> eur) <span class="sc">+</span></span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Diversified VaR (99.9%)"</span>,</span>
+<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> stringr<span class="sc">::</span><span class="fu">str_wrap</span>(<span class="fu">paste0</span>(</span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bars: 95% Monte Carlo range from "</span>, mc_rep_main, <span class="st">" replications of "</span>,</span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>      <span class="fu">format</span>(n_sim_main, <span class="at">big.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a>      <span class="st">" draws. The vertical axis is truncated; the additive benchmark is "</span>,</span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>      <span class="fu">eur</span>(ref_row<span class="sc">$</span>additive_var), <span class="st">"."</span>), <span class="dv">75</span>)</span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_brand</span>()</span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a>p_sensitivity</span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** Each dot is one model's diversified VaR in euros. Each vertical bar is the range that random simulation noise alone could produce (95%) across repeated runs. Models are ordered by fit score, best on the left. The vertical axis does not start at zero, so gaps look larger than they are. The structural model has no bar because it ran once.</span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The bars overlap, so the plot cannot separate the models: the differences among them are within simulation noise. Across the copulas the spread is <span class="in">`r pct(spread_var / ref_row$diversified_var, 1)`</span> of the estimate. The choice among dependence models is not where the uncertainty in this analysis lies, so more effort spent on selecting a copula would buy little.</span>
+<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a>The explanation for the flat result is structural, not statistical. Only one pair of the five categories carries modeled dependence, and that pair (ICT and Execution) accounts for <span class="in">`r pct((standalone_var_es$var_999[standalone_var_es$category == "ICT &amp; Business Disruption"] + standalone_var_es$var_999[standalone_var_es$category == "Execution, Delivery &amp; Process Mgmt"]) / sum(standalone_var_es$var_999), 0)`</span> of the additive VaR. A shuffle experiment on the true process agrees: shuffling Execution against ICT, which removes their dependence entirely, changes the true diversified VaR by <span class="in">`r pct(abs(gt["diversified_var_999_permuted"] / gt["diversified_var_999"] - 1), 2)`</span>. No copula on this pair could have moved the aggregate much, so the flatness of the sensitivity table follows from the design of the exercise and does not show that the result is robust.</span>
+<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a><span class="fu">## What if the other categories are not independent?</span></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a>The assumption that does matter is the one never tested: that Clients &amp; Business Practices, Internal Fraud and External Fraud move independently of each other and of ICT. @fig-stress relaxes it. All five categories go through a five-dimensional copula with one common parameter, Gaussian or Student-t with four degrees of freedom, over a grid of parameter values. The parameter is the copula's own, not a claim that loss correlations equal it.</span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-stress</span></span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Diversification Benefit under Cross-Category Dependence"</span></span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a>stress_plot_df <span class="ot">&lt;-</span> dependence_stress <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(rho))</span>
+<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a>p_stress <span class="ot">&lt;-</span> stress_plot_df <span class="sc">|&gt;</span></span>
+<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> rho, <span class="at">y =</span> benefit_var_pct, <span class="at">color =</span> copula, <span class="at">group =</span> copula)) <span class="sc">+</span></span>
+<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> stress_base<span class="sc">$</span>benefit_var_pct, <span class="at">color =</span> brand_neutral, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="cn">Inf</span>, <span class="at">y =</span> stress_base<span class="sc">$</span>benefit_var_pct, <span class="at">label =</span> <span class="st">"Base case (ICT-Execution only)"</span>,</span>
+<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="fl">1.05</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">3.3</span>, <span class="at">family =</span> <span class="st">"Roboto"</span>, <span class="at">color =</span> brand_neutral) <span class="sc">+</span></span>
+<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Gaussian (5-D)"</span> <span class="ot">=</span> brand_accent, <span class="fu">setNames</span>(brand_highlight, <span class="fu">paste0</span>(<span class="st">"t, df = "</span>, stress_t_df, <span class="st">" (5-D)"</span>)))) <span class="sc">+</span></span>
+<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>)) <span class="sc">+</span></span>
+<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Common copula parameter across all five categories"</span>,</span>
+<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Reduction in 99.9% VaR vs. additive"</span>, <span class="at">color =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_brand</span>()</span>
+<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a>p_stress</span>
+<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a>**How to read the plot.** The horizontal axis is the strength of dependence assumed across all five categories, using one copula parameter: 0 means independent and larger values mean stronger co-movement. The vertical axis is the saving from diversification against the additive total. Two models are compared, Gaussian and Student-t, which lets extreme losses arrive together. The dashed line is the base case.</span>
+<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a>**What the plot tells you.** The saving shrinks as dependence rises: from <span class="in">`r pct(stress_row(stress_g, 0)$benefit_var_pct, 0)`</span> with none to <span class="in">`r pct(stress_row(stress_g, rho_hi)$benefit_var_pct, 0)`</span> at a parameter of <span class="in">`r rho_hi`</span> (Gaussian), and to <span class="in">`r pct(stress_row(stress_t, rho_hi)$benefit_var_pct, 0)`</span> with the Student-t. The data could not test this assumption, yet it moves the saving far more than the copula family does. A board asking how much relief diversification deserves is asking about this assumption.</span>
+<span id="cb7-223"><a href="#cb7-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a>At a parameter of <span class="in">`r rho_mid`</span> the Gaussian reduction is already down to <span class="in">`r pct(stress_row(stress_g, rho_mid)$benefit_var_pct, 0)`</span>. A targeted case puts the reference t copula on Clients &amp; Business Practices and Internal Fraud alone, leaving everything else as in the base case, and gives a reduction of <span class="in">`r pct(stress_targeted$benefit_var_pct, 0)`</span> against the base case's <span class="in">`r pct(stress_base$benefit_var_pct, 0)`</span>. Dependence between the two largest categories alone removes more of the benefit than any choice among copula families for the ICT-Execution pair. The true benefit of <span class="in">`r pct(gt["benefit_var_pct"], 0)`</span> is below the base case's <span class="in">`r pct(stress_base$benefit_var_pct, 0)`</span> even though the true categories are independent apart from one pair, so the gap does not come from dependence. It comes from concentration: Clients &amp; Business Practices is <span class="in">`r pct(gt_var(cbp_name) / gt["additive_var_999"], 0)`</span> of the true additive VaR against <span class="in">`r pct(model_cbp_var / ref_row$additive_var, 0)`</span> of the model's, and when one category dominates the total there is less for the others to diversify.</span>
+<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a><span class="fu">## What if the severity tails are heavier?</span></span>
+<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a>Extreme value methodology stays out of scope, but one scenario shows how much the lognormal assumption matters. @tbl-tail raises severity sigma for Clients &amp; Business Practices and Internal Fraud to the upper end of their 95% intervals (<span class="in">`r round(sigma_ci$sigma_hi[sigma_ci$category == "Clients &amp; Business Practices"], 2)`</span> and <span class="in">`r round(sigma_ci$sigma_hi[sigma_ci$category == "Internal Fraud"], 2)`</span>) and reruns the simulation with the same random numbers.</span>
+<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-tail</span></span>
+<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Heavier-Tail Scenario: Severity Sigma at the Upper 95% Bound"</span></span>
+<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>tail_sensitivity <span class="sc">|&gt;</span></span>
+<span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a>    <span class="at">change_var =</span> <span class="fu">c</span>(<span class="st">"-"</span>, <span class="fu">sprintf</span>(<span class="st">"%+.1f%%"</span>, <span class="dv">100</span> <span class="sc">*</span> (diversified_var[<span class="dv">2</span>] <span class="sc">/</span> diversified_var[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">1</span>))),</span>
+<span id="cb7-239"><a href="#cb7-239" aria-hidden="true" tabindex="-1"></a>    <span class="at">change_ben =</span> <span class="fu">c</span>(<span class="st">"-"</span>, <span class="fu">sprintf</span>(<span class="st">"%+.1f pp"</span>, <span class="dv">100</span> <span class="sc">*</span> (benefit_var_pct[<span class="dv">2</span>] <span class="sc">-</span> benefit_var_pct[<span class="dv">1</span>]))),</span>
+<span id="cb7-240"><a href="#cb7-240" aria-hidden="true" tabindex="-1"></a>    <span class="at">additive_var    =</span> <span class="fu">eur</span>(additive_var),</span>
+<span id="cb7-241"><a href="#cb7-241" aria-hidden="true" tabindex="-1"></a>    <span class="at">diversified_var =</span> <span class="fu">eur</span>(diversified_var),</span>
+<span id="cb7-242"><a href="#cb7-242" aria-hidden="true" tabindex="-1"></a>    <span class="at">benefit_var_pct =</span> scales<span class="sc">::</span><span class="fu">percent</span>(benefit_var_pct, <span class="at">accuracy =</span> <span class="fl">0.1</span>)</span>
+<span id="cb7-243"><a href="#cb7-243" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-244"><a href="#cb7-244" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(scenario, additive_var, diversified_var, change_var, benefit_var_pct, change_ben) <span class="sc">|&gt;</span></span>
+<span id="cb7-245"><a href="#cb7-245" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb7-246"><a href="#cb7-246" aria-hidden="true" tabindex="-1"></a>    <span class="at">format    =</span> <span class="st">"html"</span>,</span>
+<span id="cb7-247"><a href="#cb7-247" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Scenario"</span>, <span class="st">"Additive VaR"</span>, <span class="st">"Diversified VaR"</span>, <span class="st">"Change in Diversified VaR"</span>,</span>
+<span id="cb7-248"><a href="#cb7-248" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"VaR Benefit"</span>, <span class="st">"Change in Benefit"</span>)</span>
+<span id="cb7-249"><a href="#cb7-249" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-250"><a href="#cb7-250" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(</span>
+<span id="cb7-251"><a href="#cb7-251" aria-hidden="true" tabindex="-1"></a>    <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb7-252"><a href="#cb7-252" aria-hidden="true" tabindex="-1"></a>    <span class="at">full_width        =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-253"><a href="#cb7-253" aria-hidden="true" tabindex="-1"></a>    <span class="at">position          =</span> <span class="st">"left"</span>,</span>
+<span id="cb7-254"><a href="#cb7-254" aria-hidden="true" tabindex="-1"></a>    <span class="at">font_size         =</span> <span class="dv">13</span></span>
+<span id="cb7-255"><a href="#cb7-255" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-256"><a href="#cb7-256" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-257"><a href="#cb7-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-258"><a href="#cb7-258" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Two scenarios use the same random numbers. The first uses the fitted severity spread (σ). The second raises σ for Clients &amp; Business Practices and Internal Fraud to the top of their 95% ranges, a modest change that makes very large losses more likely. Columns show additive and diversified VaR, the change between scenarios, and the diversification saving.</span>
+<span id="cb7-259"><a href="#cb7-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-260"><a href="#cb7-260" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Diversified VaR rises by <span class="in">`r pct(tail_heavy$diversified_var / tail_base$diversified_var - 1, 0)`</span>, from <span class="in">`r eur_m(tail_base$diversified_var)`</span> to <span class="in">`r eur_m(tail_heavy$diversified_var)`</span>, while the saving moves only from <span class="in">`r pct(tail_base$benefit_var_pct, 0)`</span> to <span class="in">`r pct(tail_heavy$benefit_var_pct, 0)`</span>. A plausible shift in tail parameters changes capital far more than any dependence choice. A stable percentage does not make the euro figure right, because both the additive and the diversified totals grow together when the tails get heavier.</span>
+<span id="cb7-261"><a href="#cb7-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-262"><a href="#cb7-262" aria-hidden="true" tabindex="-1"></a>This is the same message as the bootstrap: the tail parameters shift the level of capital far more than the copula does. Any statement of either generalizes only as far as the lognormal assumption does.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Patrick Lefler ⦁ <a href="./license.html">MIT License</a> ⦁ Built with R &amp; Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

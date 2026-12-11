@@ -1,0 +1,1601 @@
+"event_id","year","month","month_index","category","severity"
+1,1,1,1,"Execution, Delivery & Process Mgmt",14621.4993486111
+2,1,1,1,"Execution, Delivery & Process Mgmt",12461.1110577627
+3,1,1,1,"Execution, Delivery & Process Mgmt",3038.65504526478
+4,1,1,1,"Execution, Delivery & Process Mgmt",6512.74508748742
+5,1,1,1,"Execution, Delivery & Process Mgmt",11527.3754293925
+6,1,1,1,"Execution, Delivery & Process Mgmt",3264.45054709376
+7,1,1,1,"Execution, Delivery & Process Mgmt",4534.19290454314
+8,1,1,1,"Execution, Delivery & Process Mgmt",11141.8395073538
+9,1,1,1,"Execution, Delivery & Process Mgmt",12941.680371334
+10,1,1,1,"Execution, Delivery & Process Mgmt",10144.424253193
+11,1,1,1,"External Fraud",2362.81732526629
+12,1,1,1,"External Fraud",3376.32734761403
+13,1,1,1,"External Fraud",7049.17314200194
+14,1,1,1,"ICT & Business Disruption",38657.2591580295
+15,1,1,1,"ICT & Business Disruption",294291.056794037
+16,1,1,1,"ICT & Business Disruption",111930.120719344
+17,1,2,2,"Clients & Business Practices",916339.182595097
+18,1,2,2,"Execution, Delivery & Process Mgmt",3428.17683594544
+19,1,2,2,"Execution, Delivery & Process Mgmt",5857.50997935369
+20,1,2,2,"Execution, Delivery & Process Mgmt",6728.88839234883
+21,1,2,2,"Execution, Delivery & Process Mgmt",2912.26433210102
+22,1,2,2,"Execution, Delivery & Process Mgmt",8437.54380533688
+23,1,2,2,"External Fraud",3048.0112742557
+24,1,2,2,"ICT & Business Disruption",90825.1644453036
+25,1,2,2,"ICT & Business Disruption",34111.0359174084
+26,1,2,2,"ICT & Business Disruption",31975.4099470333
+27,1,3,3,"Execution, Delivery & Process Mgmt",3194.59856166251
+28,1,3,3,"Execution, Delivery & Process Mgmt",9377.89838728825
+29,1,3,3,"Execution, Delivery & Process Mgmt",2023.58877697445
+30,1,3,3,"External Fraud",3591.10834199543
+31,1,3,3,"External Fraud",6994.65713584166
+32,1,4,4,"Execution, Delivery & Process Mgmt",6347.30308389323
+33,1,4,4,"Execution, Delivery & Process Mgmt",8137.35002011098
+34,1,4,4,"Execution, Delivery & Process Mgmt",7700.1431180983
+35,1,4,4,"Execution, Delivery & Process Mgmt",6860.88270982431
+36,1,4,4,"Execution, Delivery & Process Mgmt",7632.14040920244
+37,1,4,4,"External Fraud",5894.47822486447
+38,1,4,4,"External Fraud",5121.37603106777
+39,1,4,4,"External Fraud",810.79453750343
+40,1,4,4,"External Fraud",10556.9128529355
+41,1,4,4,"ICT & Business Disruption",41068.9854992379
+42,1,4,4,"ICT & Business Disruption",88902.5163154486
+43,1,4,4,"Internal Fraud",11644.2271265393
+44,1,5,5,"Clients & Business Practices",30522.4646570227
+45,1,5,5,"Clients & Business Practices",189427.557204021
+46,1,5,5,"Execution, Delivery & Process Mgmt",13899.3950145753
+47,1,5,5,"Execution, Delivery & Process Mgmt",17232.0449934422
+48,1,5,5,"Execution, Delivery & Process Mgmt",5972.79760597374
+49,1,5,5,"Execution, Delivery & Process Mgmt",7921.67682739841
+50,1,5,5,"Execution, Delivery & Process Mgmt",3686.32288748505
+51,1,5,5,"Execution, Delivery & Process Mgmt",6751.50332591793
+52,1,5,5,"Execution, Delivery & Process Mgmt",3050.53671588009
+53,1,5,5,"Execution, Delivery & Process Mgmt",24374.4789500744
+54,1,5,5,"Execution, Delivery & Process Mgmt",3452.04105761303
+55,1,5,5,"Execution, Delivery & Process Mgmt",7445.59420175069
+56,1,5,5,"External Fraud",1076.58912957372
+57,1,5,5,"ICT & Business Disruption",29475.0078111956
+58,1,5,5,"Internal Fraud",27302.0679553598
+59,1,6,6,"Execution, Delivery & Process Mgmt",6534.0326523533
+60,1,6,6,"Execution, Delivery & Process Mgmt",3441.01654407468
+61,1,6,6,"Execution, Delivery & Process Mgmt",4904.54803552272
+62,1,6,6,"Execution, Delivery & Process Mgmt",6837.0355993471
+63,1,6,6,"Execution, Delivery & Process Mgmt",5026.95820116412
+64,1,6,6,"Execution, Delivery & Process Mgmt",17057.9943001207
+65,1,6,6,"Execution, Delivery & Process Mgmt",4764.13446217249
+66,1,6,6,"External Fraud",2000.11319452076
+67,1,6,6,"External Fraud",5494.50147086176
+68,1,6,6,"External Fraud",7308.34867827968
+69,1,6,6,"External Fraud",745.08631294954
+70,1,6,6,"External Fraud",1799.59128698758
+71,1,6,6,"External Fraud",5897.30661876697
+72,1,6,6,"ICT & Business Disruption",50013.7043117101
+73,1,6,6,"Internal Fraud",12449.1170358965
+74,1,7,7,"Execution, Delivery & Process Mgmt",2430.90829600027
+75,1,7,7,"Execution, Delivery & Process Mgmt",22863.3409154103
+76,1,7,7,"Execution, Delivery & Process Mgmt",9593.91614095551
+77,1,7,7,"Execution, Delivery & Process Mgmt",46143.1932091512
+78,1,7,7,"Execution, Delivery & Process Mgmt",5642.455788114
+79,1,7,7,"Execution, Delivery & Process Mgmt",4389.33388382055
+80,1,7,7,"Execution, Delivery & Process Mgmt",23525.2091220917
+81,1,7,7,"Execution, Delivery & Process Mgmt",15612.9904040314
+82,1,7,7,"Execution, Delivery & Process Mgmt",12029.4312223889
+83,1,7,7,"Execution, Delivery & Process Mgmt",731.566152594353
+84,1,7,7,"Execution, Delivery & Process Mgmt",5707.18901336478
+85,1,7,7,"Execution, Delivery & Process Mgmt",6729.72450646074
+86,1,7,7,"Execution, Delivery & Process Mgmt",4782.26695030573
+87,1,7,7,"External Fraud",2529.65163743818
+88,1,7,7,"External Fraud",380.081811802149
+89,1,7,7,"External Fraud",1764.19208113625
+90,1,7,7,"External Fraud",1337.78857866456
+91,1,7,7,"External Fraud",7579.34826641798
+92,1,7,7,"ICT & Business Disruption",29453.64964507
+93,1,7,7,"ICT & Business Disruption",48306.0484448187
+94,1,8,8,"Clients & Business Practices",123300.751931867
+95,1,8,8,"Clients & Business Practices",22803.7734603971
+96,1,8,8,"Execution, Delivery & Process Mgmt",1244.66298155551
+97,1,8,8,"Execution, Delivery & Process Mgmt",3861.37927182728
+98,1,8,8,"External Fraud",4246.53918661345
+99,1,9,9,"Execution, Delivery & Process Mgmt",1954.70565001668
+100,1,9,9,"Execution, Delivery & Process Mgmt",8247.22692488713
+101,1,9,9,"Execution, Delivery & Process Mgmt",5311.31667907327
+102,1,9,9,"Execution, Delivery & Process Mgmt",8567.70165545146
+103,1,9,9,"External Fraud",1988.59252927508
+104,1,9,9,"External Fraud",2292.07491589441
+105,1,9,9,"External Fraud",1182.28511890704
+106,1,9,9,"External Fraud",2787.29959470967
+107,1,9,9,"External Fraud",2607.35444927885
+108,1,9,9,"External Fraud",1555.52598826059
+109,1,9,9,"External Fraud",600.816443933774
+110,1,9,9,"ICT & Business Disruption",161220.896588582
+111,1,9,9,"ICT & Business Disruption",139243.368813964
+112,1,9,9,"Internal Fraud",46475.1454813297
+113,1,10,10,"Execution, Delivery & Process Mgmt",4235.17153496184
+114,1,10,10,"Execution, Delivery & Process Mgmt",5550.61189625072
+115,1,10,10,"Execution, Delivery & Process Mgmt",8253.25008651765
+116,1,10,10,"Execution, Delivery & Process Mgmt",11208.5555415706
+117,1,10,10,"Execution, Delivery & Process Mgmt",3084.66461671964
+118,1,10,10,"Execution, Delivery & Process Mgmt",12909.5758486008
+119,1,10,10,"Execution, Delivery & Process Mgmt",2018.62336748678
+120,1,10,10,"Execution, Delivery & Process Mgmt",6762.02051191389
+121,1,10,10,"Execution, Delivery & Process Mgmt",14192.4451577724
+122,1,10,10,"External Fraud",1027.12087671291
+123,1,10,10,"External Fraud",1958.69519965918
+124,1,10,10,"External Fraud",6573.79150832079
+125,1,10,10,"External Fraud",549.562006446842
+126,1,10,10,"ICT & Business Disruption",82699.9757521136
+127,1,10,10,"ICT & Business Disruption",65169.3765098321
+128,1,10,10,"Internal Fraud",15815.9428458778
+129,1,10,10,"Internal Fraud",184003.141318062
+130,1,11,11,"Clients & Business Practices",255807.305010828
+131,1,11,11,"Execution, Delivery & Process Mgmt",5884.28937189386
+132,1,11,11,"Execution, Delivery & Process Mgmt",2506.85351175962
+133,1,11,11,"Execution, Delivery & Process Mgmt",9529.99755787992
+134,1,11,11,"Execution, Delivery & Process Mgmt",5284.08699423036
+135,1,11,11,"Execution, Delivery & Process Mgmt",4611.13151287841
+136,1,11,11,"Execution, Delivery & Process Mgmt",2978.45642611165
+137,1,11,11,"Execution, Delivery & Process Mgmt",9861.15075926091
+138,1,11,11,"Execution, Delivery & Process Mgmt",6090.28915879729
+139,1,11,11,"External Fraud",3124.28312853644
+140,1,11,11,"External Fraud",2068.49408647058
+141,1,11,11,"ICT & Business Disruption",70101.1078465416
+142,1,12,12,"Execution, Delivery & Process Mgmt",3455.26499256711
+143,1,12,12,"Execution, Delivery & Process Mgmt",16734.6899337203
+144,1,12,12,"Execution, Delivery & Process Mgmt",644.460985514045
+145,1,12,12,"Execution, Delivery & Process Mgmt",26452.4637451269
+146,1,12,12,"Execution, Delivery & Process Mgmt",6507.267927058
+147,1,12,12,"Execution, Delivery & Process Mgmt",20072.8514085582
+148,1,12,12,"Execution, Delivery & Process Mgmt",13192.8983330543
+149,1,12,12,"Execution, Delivery & Process Mgmt",8177.51545991473
+150,1,12,12,"External Fraud",2990.56208171955
+151,1,12,12,"External Fraud",5000.96956936993
+152,1,12,12,"ICT & Business Disruption",19502.4418210472
+153,1,12,12,"ICT & Business Disruption",18679.7434322861
+154,2,1,13,"Clients & Business Practices",38245.0118753343
+155,2,1,13,"Execution, Delivery & Process Mgmt",2912.42234480431
+156,2,1,13,"Execution, Delivery & Process Mgmt",7280.14303590984
+157,2,1,13,"Execution, Delivery & Process Mgmt",2683.47732767213
+158,2,1,13,"External Fraud",12655.751866459
+159,2,1,13,"ICT & Business Disruption",221162.884609508
+160,2,1,13,"ICT & Business Disruption",77890.9031868138
+161,2,1,13,"ICT & Business Disruption",161682.480251141
+162,2,1,13,"Internal Fraud",43019.1680897406
+163,2,1,13,"Internal Fraud",22134.4015995582
+164,2,2,14,"Clients & Business Practices",34047.5778271193
+165,2,2,14,"Clients & Business Practices",286155.932632223
+166,2,2,14,"Execution, Delivery & Process Mgmt",5189.76835894968
+167,2,2,14,"Execution, Delivery & Process Mgmt",2215.24059102903
+168,2,2,14,"Execution, Delivery & Process Mgmt",3679.62463097238
+169,2,2,14,"Execution, Delivery & Process Mgmt",10050.6995773722
+170,2,2,14,"External Fraud",3872.15328307573
+171,2,3,15,"Execution, Delivery & Process Mgmt",3823.77859051893
+172,2,3,15,"Execution, Delivery & Process Mgmt",4813.2605153096
+173,2,3,15,"Execution, Delivery & Process Mgmt",3561.99134497021
+174,2,3,15,"Execution, Delivery & Process Mgmt",2923.19872141727
+175,2,3,15,"Execution, Delivery & Process Mgmt",2428.3928229475
+176,2,3,15,"Execution, Delivery & Process Mgmt",4360.70187492149
+177,2,3,15,"Execution, Delivery & Process Mgmt",12737.6409739147
+178,2,3,15,"Execution, Delivery & Process Mgmt",3628.03070811429
+179,2,3,15,"Execution, Delivery & Process Mgmt",1706.14116342754
+180,2,3,15,"Execution, Delivery & Process Mgmt",5129.87670147785
+181,2,3,15,"External Fraud",2806.9883233676
+182,2,3,15,"External Fraud",615.075265433516
+183,2,3,15,"External Fraud",2145.67698168019
+184,2,3,15,"External Fraud",977.528421231972
+185,2,3,15,"External Fraud",9805.98221449687
+186,2,3,15,"ICT & Business Disruption",31362.2458060132
+187,2,3,15,"Internal Fraud",46862.9282865323
+188,2,3,15,"Internal Fraud",179423.846178583
+189,2,4,16,"Clients & Business Practices",76959.4344358927
+190,2,4,16,"Execution, Delivery & Process Mgmt",3654.65745783342
+191,2,4,16,"Execution, Delivery & Process Mgmt",41081.3617532165
+192,2,4,16,"Execution, Delivery & Process Mgmt",6340.4222792649
+193,2,4,16,"Execution, Delivery & Process Mgmt",4778.09410520225
+194,2,4,16,"Execution, Delivery & Process Mgmt",6128.19930680623
+195,2,4,16,"Execution, Delivery & Process Mgmt",13956.7164165989
+196,2,4,16,"Execution, Delivery & Process Mgmt",7566.89292396333
+197,2,4,16,"Execution, Delivery & Process Mgmt",1906.78152956188
+198,2,4,16,"Execution, Delivery & Process Mgmt",6974.17146864266
+199,2,4,16,"External Fraud",18297.8098900004
+200,2,4,16,"External Fraud",957.53298311823
+201,2,4,16,"ICT & Business Disruption",9668.04889026672
+202,2,4,16,"ICT & Business Disruption",105185.126486964
+203,2,4,16,"ICT & Business Disruption",40222.6308394769
+204,2,4,16,"Internal Fraud",116447.906614661
+205,2,5,17,"Clients & Business Practices",160283.404283302
+206,2,5,17,"Clients & Business Practices",149953.07690793
+207,2,5,17,"Execution, Delivery & Process Mgmt",6035.17573263396
+208,2,5,17,"Execution, Delivery & Process Mgmt",6650.44126024003
+209,2,5,17,"Execution, Delivery & Process Mgmt",3984.41652220395
+210,2,5,17,"Execution, Delivery & Process Mgmt",3999.43117567863
+211,2,5,17,"Execution, Delivery & Process Mgmt",10964.1663405123
+212,2,5,17,"Execution, Delivery & Process Mgmt",7273.06387323632
+213,2,5,17,"Execution, Delivery & Process Mgmt",11017.4933744371
+214,2,5,17,"Execution, Delivery & Process Mgmt",2688.49744857418
+215,2,5,17,"External Fraud",829.072993365781
+216,2,5,17,"External Fraud",2108.51606762625
+217,2,5,17,"External Fraud",2114.41250608658
+218,2,5,17,"External Fraud",1420.07402346788
+219,2,5,17,"External Fraud",7166.3977850969
+220,2,5,17,"ICT & Business Disruption",35286.564414234
+221,2,5,17,"ICT & Business Disruption",50652.5247457726
+222,2,5,17,"ICT & Business Disruption",99436.6871963994
+223,2,5,17,"ICT & Business Disruption",149466.62146142
+224,2,6,18,"Clients & Business Practices",24717.2350218969
+225,2,6,18,"Execution, Delivery & Process Mgmt",10525.901933711
+226,2,6,18,"Execution, Delivery & Process Mgmt",8938.34518354142
+227,2,6,18,"Execution, Delivery & Process Mgmt",4284.43633565853
+228,2,6,18,"Execution, Delivery & Process Mgmt",3191.38313202729
+229,2,6,18,"External Fraud",2057.64690207944
+230,2,6,18,"External Fraud",943.142358605417
+231,2,6,18,"External Fraud",1879.97766498674
+232,2,6,18,"External Fraud",3916.66959221843
+233,2,6,18,"Internal Fraud",274941.900867074
+234,2,6,18,"Internal Fraud",381943.436591046
+235,2,7,19,"Execution, Delivery & Process Mgmt",11968.8639367159
+236,2,7,19,"Execution, Delivery & Process Mgmt",4944.20665383848
+237,2,7,19,"Execution, Delivery & Process Mgmt",2871.41897052261
+238,2,7,19,"Execution, Delivery & Process Mgmt",11377.0133270317
+239,2,7,19,"Execution, Delivery & Process Mgmt",8725.72643847763
+240,2,7,19,"Execution, Delivery & Process Mgmt",17668.5779448002
+241,2,7,19,"Execution, Delivery & Process Mgmt",1821.98298740029
+242,2,7,19,"Execution, Delivery & Process Mgmt",7506.47078701824
+243,2,7,19,"Execution, Delivery & Process Mgmt",20668.2697973792
+244,2,7,19,"Execution, Delivery & Process Mgmt",12494.0082526724
+245,2,7,19,"External Fraud",1001.59265491964
+246,2,7,19,"ICT & Business Disruption",47224.768405005
+247,2,8,20,"Clients & Business Practices",87475.9329190608
+248,2,8,20,"Execution, Delivery & Process Mgmt",11269.6051702828
+249,2,8,20,"Execution, Delivery & Process Mgmt",4581.98535044184
+250,2,8,20,"Execution, Delivery & Process Mgmt",10034.3787827125
+251,2,8,20,"Execution, Delivery & Process Mgmt",9034.48819516937
+252,2,8,20,"Execution, Delivery & Process Mgmt",5402.93085919247
+253,2,8,20,"Execution, Delivery & Process Mgmt",14348.4679084226
+254,2,8,20,"Execution, Delivery & Process Mgmt",6199.15448327273
+255,2,8,20,"Execution, Delivery & Process Mgmt",8605.279880774
+256,2,8,20,"Execution, Delivery & Process Mgmt",27969.2736644554
+257,2,8,20,"Execution, Delivery & Process Mgmt",20931.4274366041
+258,2,8,20,"External Fraud",1240.78184853656
+259,2,8,20,"External Fraud",2354.16200432148
+260,2,8,20,"ICT & Business Disruption",255354.953411894
+261,2,8,20,"Internal Fraud",120428.61726414
+262,2,9,21,"Execution, Delivery & Process Mgmt",29200.3702924044
+263,2,9,21,"Execution, Delivery & Process Mgmt",48600.8409014915
+264,2,9,21,"Execution, Delivery & Process Mgmt",2957.80378187523
+265,2,9,21,"Execution, Delivery & Process Mgmt",10325.979873823
+266,2,9,21,"Execution, Delivery & Process Mgmt",21257.8776592729
+267,2,9,21,"Execution, Delivery & Process Mgmt",5985.76826126769
+268,2,9,21,"External Fraud",2165.85864738781
+269,2,9,21,"External Fraud",6100.5737133188
+270,2,9,21,"External Fraud",455.229859619203
+271,2,9,21,"External Fraud",7351.23299370076
+272,2,9,21,"ICT & Business Disruption",40103.6143235913
+273,2,9,21,"ICT & Business Disruption",60678.8710433071
+274,2,9,21,"ICT & Business Disruption",26380.0455711009
+275,2,9,21,"Internal Fraud",182093.640842793
+276,2,10,22,"Clients & Business Practices",36914.7717455449
+277,2,10,22,"Clients & Business Practices",793215.949420464
+278,2,10,22,"Execution, Delivery & Process Mgmt",6459.73518468644
+279,2,10,22,"Execution, Delivery & Process Mgmt",3927.25996114601
+280,2,10,22,"Execution, Delivery & Process Mgmt",7449.27610741444
+281,2,10,22,"Execution, Delivery & Process Mgmt",3221.37529332988
+282,2,10,22,"Execution, Delivery & Process Mgmt",3998.95353052884
+283,2,10,22,"Execution, Delivery & Process Mgmt",12020.9224239454
+284,2,10,22,"Execution, Delivery & Process Mgmt",7121.00155221555
+285,2,10,22,"Execution, Delivery & Process Mgmt",6063.28024176442
+286,2,10,22,"Execution, Delivery & Process Mgmt",4075.33025731879
+287,2,10,22,"External Fraud",931.686431969202
+288,2,10,22,"External Fraud",254.640396656624
+289,2,10,22,"External Fraud",6345.32037115983
+290,2,11,23,"Execution, Delivery & Process Mgmt",1831.2233473807
+291,2,11,23,"Execution, Delivery & Process Mgmt",29184.7796226673
+292,2,11,23,"Execution, Delivery & Process Mgmt",1132.38092161195
+293,2,11,23,"Execution, Delivery & Process Mgmt",1962.17443733597
+294,2,11,23,"Execution, Delivery & Process Mgmt",5747.76305482645
+295,2,11,23,"Execution, Delivery & Process Mgmt",5274.63902058481
+296,2,11,23,"Execution, Delivery & Process Mgmt",8676.41335345401
+297,2,11,23,"Execution, Delivery & Process Mgmt",10066.8758101177
+298,2,11,23,"External Fraud",1011.8524929715
+299,2,11,23,"External Fraud",2016.70772872615
+300,2,11,23,"External Fraud",7110.2785965553
+301,2,11,23,"ICT & Business Disruption",107264.932739919
+302,2,11,23,"ICT & Business Disruption",107679.741002893
+303,2,11,23,"ICT & Business Disruption",19677.9018961143
+304,2,11,23,"ICT & Business Disruption",88793.3513753936
+305,2,11,23,"Internal Fraud",53442.5556579863
+306,2,12,24,"Clients & Business Practices",368442.899902356
+307,2,12,24,"Clients & Business Practices",436613.542121726
+308,2,12,24,"Execution, Delivery & Process Mgmt",6136.26397388656
+309,2,12,24,"Execution, Delivery & Process Mgmt",35227.3456562947
+310,2,12,24,"Execution, Delivery & Process Mgmt",4583.21831399631
+311,2,12,24,"Execution, Delivery & Process Mgmt",4803.19139368714
+312,2,12,24,"Execution, Delivery & Process Mgmt",2032.28466275145
+313,2,12,24,"Execution, Delivery & Process Mgmt",6776.68992047925
+314,2,12,24,"Execution, Delivery & Process Mgmt",14270.5103320534
+315,2,12,24,"Execution, Delivery & Process Mgmt",1334.82456110239
+316,2,12,24,"Execution, Delivery & Process Mgmt",5730.81671080689
+317,2,12,24,"Execution, Delivery & Process Mgmt",2719.88556500263
+318,2,12,24,"Execution, Delivery & Process Mgmt",22185.966759903
+319,2,12,24,"External Fraud",2185.19060786839
+320,2,12,24,"External Fraud",1172.04876042797
+321,2,12,24,"External Fraud",4448.64801130087
+322,2,12,24,"ICT & Business Disruption",84360.3116738238
+323,2,12,24,"ICT & Business Disruption",45832.9382696102
+324,2,12,24,"ICT & Business Disruption",124017.622302035
+325,2,12,24,"Internal Fraud",141458.05078984
+326,3,1,25,"Execution, Delivery & Process Mgmt",6463.71306446897
+327,3,1,25,"Execution, Delivery & Process Mgmt",3935.04020501649
+328,3,1,25,"Execution, Delivery & Process Mgmt",4001.23652980539
+329,3,1,25,"Execution, Delivery & Process Mgmt",7739.44546044595
+330,3,1,25,"Execution, Delivery & Process Mgmt",1761.87924018979
+331,3,1,25,"External Fraud",623.476709431615
+332,3,1,25,"External Fraud",4347.61248700801
+333,3,2,26,"Clients & Business Practices",148244.342641488
+334,3,2,26,"Execution, Delivery & Process Mgmt",12255.9185599074
+335,3,2,26,"Execution, Delivery & Process Mgmt",8233.79082286886
+336,3,2,26,"Execution, Delivery & Process Mgmt",2880.90546246794
+337,3,2,26,"Execution, Delivery & Process Mgmt",37403.1246190023
+338,3,2,26,"Execution, Delivery & Process Mgmt",2793.65838038127
+339,3,2,26,"Execution, Delivery & Process Mgmt",16505.2242900409
+340,3,2,26,"Execution, Delivery & Process Mgmt",5329.0404927859
+341,3,2,26,"Execution, Delivery & Process Mgmt",6302.92263331249
+342,3,2,26,"Execution, Delivery & Process Mgmt",26137.4874745982
+343,3,2,26,"Execution, Delivery & Process Mgmt",24308.7493083155
+344,3,2,26,"Execution, Delivery & Process Mgmt",2420.80567773196
+345,3,2,26,"Execution, Delivery & Process Mgmt",4961.53947031171
+346,3,2,26,"External Fraud",8424.26339321471
+347,3,2,26,"External Fraud",1072.97167093564
+348,3,2,26,"External Fraud",687.468250797563
+349,3,2,26,"ICT & Business Disruption",51173.9431586551
+350,3,3,27,"Execution, Delivery & Process Mgmt",4725.52601447402
+351,3,3,27,"Execution, Delivery & Process Mgmt",5578.90313952758
+352,3,3,27,"Execution, Delivery & Process Mgmt",9004.69396301448
+353,3,3,27,"Execution, Delivery & Process Mgmt",9611.60681507427
+354,3,3,27,"Execution, Delivery & Process Mgmt",5844.06829535888
+355,3,3,27,"Execution, Delivery & Process Mgmt",1500.72722123867
+356,3,3,27,"External Fraud",3736.77844694549
+357,3,3,27,"External Fraud",218.262950718202
+358,3,3,27,"ICT & Business Disruption",92325.1327612028
+359,3,4,28,"Execution, Delivery & Process Mgmt",3941.41034963303
+360,3,4,28,"Execution, Delivery & Process Mgmt",2799.17181572688
+361,3,4,28,"Execution, Delivery & Process Mgmt",18098.0120564155
+362,3,4,28,"Execution, Delivery & Process Mgmt",2484.47753565701
+363,3,4,28,"Execution, Delivery & Process Mgmt",16517.3624923985
+364,3,4,28,"Execution, Delivery & Process Mgmt",2921.91597849728
+365,3,4,28,"Execution, Delivery & Process Mgmt",2004.77724267144
+366,3,4,28,"Execution, Delivery & Process Mgmt",996.810594375016
+367,3,4,28,"Execution, Delivery & Process Mgmt",2054.87220784151
+368,3,4,28,"Execution, Delivery & Process Mgmt",7575.86808095952
+369,3,4,28,"External Fraud",1770.67689658421
+370,3,4,28,"External Fraud",2378.98829771559
+371,3,4,28,"External Fraud",885.517934990457
+372,3,4,28,"ICT & Business Disruption",58336.718587953
+373,3,4,28,"ICT & Business Disruption",25340.3691637212
+374,3,4,28,"ICT & Business Disruption",12264.9509998924
+375,3,4,28,"Internal Fraud",8571.42225852641
+376,3,4,28,"Internal Fraud",124743.439204115
+377,3,5,29,"Clients & Business Practices",235379.064092978
+378,3,5,29,"Clients & Business Practices",25386.7736948943
+379,3,5,29,"Execution, Delivery & Process Mgmt",2836.94630978128
+380,3,5,29,"Execution, Delivery & Process Mgmt",6524.50496980168
+381,3,5,29,"Execution, Delivery & Process Mgmt",42074.1317336299
+382,3,5,29,"Execution, Delivery & Process Mgmt",35836.2763296079
+383,3,5,29,"Execution, Delivery & Process Mgmt",1768.39062168365
+384,3,5,29,"Execution, Delivery & Process Mgmt",5261.3351437858
+385,3,5,29,"External Fraud",1673.36284864736
+386,3,5,29,"External Fraud",792.042089807459
+387,3,5,29,"External Fraud",837.685015452727
+388,3,5,29,"External Fraud",666.587010519821
+389,3,5,29,"External Fraud",4244.96728962899
+390,3,5,29,"ICT & Business Disruption",243958.574238748
+391,3,5,29,"Internal Fraud",100591.504789212
+392,3,6,30,"Execution, Delivery & Process Mgmt",14701.0739339218
+393,3,6,30,"Execution, Delivery & Process Mgmt",7403.17047205342
+394,3,6,30,"Execution, Delivery & Process Mgmt",4466.35753610127
+395,3,6,30,"Execution, Delivery & Process Mgmt",19327.0796779884
+396,3,6,30,"Execution, Delivery & Process Mgmt",1898.57196880594
+397,3,6,30,"Execution, Delivery & Process Mgmt",10538.8387676291
+398,3,6,30,"Execution, Delivery & Process Mgmt",4022.16237891498
+399,3,6,30,"Execution, Delivery & Process Mgmt",8940.75709378477
+400,3,6,30,"External Fraud",2658.87452905743
+401,3,6,30,"External Fraud",931.468073353548
+402,3,6,30,"External Fraud",4947.78497360055
+403,3,6,30,"ICT & Business Disruption",8219.71668870377
+404,3,6,30,"ICT & Business Disruption",35174.6835123407
+405,3,7,31,"Execution, Delivery & Process Mgmt",4247.12597645409
+406,3,7,31,"Execution, Delivery & Process Mgmt",7471.86915500815
+407,3,7,31,"Execution, Delivery & Process Mgmt",21047.3242523712
+408,3,7,31,"Execution, Delivery & Process Mgmt",2007.51476178576
+409,3,7,31,"Execution, Delivery & Process Mgmt",9076.84511127174
+410,3,7,31,"Execution, Delivery & Process Mgmt",6174.80865811288
+411,3,7,31,"Execution, Delivery & Process Mgmt",14127.6975761776
+412,3,7,31,"Execution, Delivery & Process Mgmt",12756.531426693
+413,3,7,31,"Execution, Delivery & Process Mgmt",8906.24638994718
+414,3,7,31,"Execution, Delivery & Process Mgmt",23107.5416555111
+415,3,7,31,"External Fraud",1060.1747926301
+416,3,7,31,"External Fraud",6814.99084941937
+417,3,7,31,"External Fraud",745.489157573293
+418,3,7,31,"External Fraud",1628.33336108194
+419,3,7,31,"External Fraud",1462.43361554116
+420,3,7,31,"External Fraud",3228.64627060796
+421,3,7,31,"External Fraud",8496.53375328835
+422,3,7,31,"ICT & Business Disruption",133732.449809707
+423,3,7,31,"ICT & Business Disruption",318747.672742795
+424,3,8,32,"Clients & Business Practices",150509.070103373
+425,3,8,32,"Clients & Business Practices",135066.112255325
+426,3,8,32,"Execution, Delivery & Process Mgmt",925.04266324785
+427,3,8,32,"Execution, Delivery & Process Mgmt",8505.15239036831
+428,3,8,32,"Execution, Delivery & Process Mgmt",1952.14775268196
+429,3,8,32,"Execution, Delivery & Process Mgmt",7437.80862054229
+430,3,8,32,"Execution, Delivery & Process Mgmt",24976.5608123827
+431,3,8,32,"Execution, Delivery & Process Mgmt",10674.8140605546
+432,3,8,32,"Execution, Delivery & Process Mgmt",3998.57780936303
+433,3,8,32,"Execution, Delivery & Process Mgmt",4909.94523221177
+434,3,8,32,"Execution, Delivery & Process Mgmt",2610.04438771458
+435,3,8,32,"Execution, Delivery & Process Mgmt",1056.94516288184
+436,3,8,32,"External Fraud",4172.75625753397
+437,3,8,32,"External Fraud",6598.00374796019
+438,3,8,32,"External Fraud",6427.36942611141
+439,3,8,32,"External Fraud",1408.89669729523
+440,3,8,32,"External Fraud",4136.93077751808
+441,3,8,32,"ICT & Business Disruption",172414.353898461
+442,3,8,32,"ICT & Business Disruption",72011.8968764252
+443,3,9,33,"Clients & Business Practices",420381.174764646
+444,3,9,33,"Execution, Delivery & Process Mgmt",16194.5707176305
+445,3,9,33,"Execution, Delivery & Process Mgmt",2383.96654864293
+446,3,9,33,"Execution, Delivery & Process Mgmt",5995.76689398705
+447,3,9,33,"Execution, Delivery & Process Mgmt",6986.93085555123
+448,3,9,33,"Execution, Delivery & Process Mgmt",6928.52094076421
+449,3,9,33,"Execution, Delivery & Process Mgmt",7904.78289991418
+450,3,9,33,"External Fraud",1352.20773036894
+451,3,9,33,"External Fraud",418.775480286729
+452,3,9,33,"External Fraud",641.35069906677
+453,3,9,33,"ICT & Business Disruption",120101.251167149
+454,3,9,33,"Internal Fraud",15208.7831907498
+455,3,10,34,"Clients & Business Practices",77134.5800138182
+456,3,10,34,"Execution, Delivery & Process Mgmt",6106.28369112716
+457,3,10,34,"Execution, Delivery & Process Mgmt",3389.93940551129
+458,3,10,34,"Execution, Delivery & Process Mgmt",21242.4778608515
+459,3,10,34,"Execution, Delivery & Process Mgmt",7043.03355270016
+460,3,10,34,"Execution, Delivery & Process Mgmt",9892.39079143008
+461,3,10,34,"Execution, Delivery & Process Mgmt",36660.1941335474
+462,3,10,34,"Execution, Delivery & Process Mgmt",5510.04507002985
+463,3,10,34,"External Fraud",6416.24542828428
+464,3,10,34,"External Fraud",3132.89299000703
+465,3,10,34,"External Fraud",614.406810523035
+466,3,10,34,"ICT & Business Disruption",124556.008343584
+467,3,10,34,"ICT & Business Disruption",23852.5903014109
+468,3,11,35,"Clients & Business Practices",250742.39210263
+469,3,11,35,"Clients & Business Practices",47031.4700810743
+470,3,11,35,"Execution, Delivery & Process Mgmt",1086.59099944357
+471,3,11,35,"Execution, Delivery & Process Mgmt",8724.9803085393
+472,3,11,35,"Execution, Delivery & Process Mgmt",5243.6414327046
+473,3,11,35,"Execution, Delivery & Process Mgmt",4880.17593396596
+474,3,11,35,"Execution, Delivery & Process Mgmt",1796.57330392308
+475,3,11,35,"Execution, Delivery & Process Mgmt",4103.82769834255
+476,3,11,35,"Execution, Delivery & Process Mgmt",18854.7131559982
+477,3,11,35,"External Fraud",373.034159464409
+478,3,11,35,"External Fraud",2493.80171093521
+479,3,11,35,"External Fraud",14795.5735603757
+480,3,11,35,"External Fraud",2557.89751612403
+481,3,11,35,"External Fraud",5533.68243648575
+482,3,12,36,"Execution, Delivery & Process Mgmt",11082.8085623718
+483,3,12,36,"Execution, Delivery & Process Mgmt",5820.2903972274
+484,3,12,36,"Execution, Delivery & Process Mgmt",17880.3823849089
+485,3,12,36,"Execution, Delivery & Process Mgmt",21329.0995081846
+486,3,12,36,"Execution, Delivery & Process Mgmt",4121.91204578226
+487,3,12,36,"Execution, Delivery & Process Mgmt",3758.48061385702
+488,3,12,36,"Execution, Delivery & Process Mgmt",10556.49185288
+489,3,12,36,"Execution, Delivery & Process Mgmt",3371.17166368125
+490,3,12,36,"Execution, Delivery & Process Mgmt",4885.9859870675
+491,3,12,36,"Execution, Delivery & Process Mgmt",13306.5488441473
+492,3,12,36,"External Fraud",3004.38221258324
+493,3,12,36,"ICT & Business Disruption",115587.252754726
+494,3,12,36,"ICT & Business Disruption",61046.699998186
+495,3,12,36,"Internal Fraud",113088.078569699
+496,4,1,37,"Clients & Business Practices",96080.6037907807
+497,4,1,37,"Execution, Delivery & Process Mgmt",8507.52086125693
+498,4,1,37,"Execution, Delivery & Process Mgmt",1387.36426301974
+499,4,1,37,"Execution, Delivery & Process Mgmt",1691.74020537244
+500,4,1,37,"Execution, Delivery & Process Mgmt",447.128957209124
+501,4,1,37,"Execution, Delivery & Process Mgmt",9722.35788891268
+502,4,1,37,"Execution, Delivery & Process Mgmt",6112.37609300178
+503,4,2,38,"Clients & Business Practices",999347.205799036
+504,4,2,38,"Clients & Business Practices",255377.263480965
+505,4,2,38,"Execution, Delivery & Process Mgmt",13666.7138109426
+506,4,2,38,"Execution, Delivery & Process Mgmt",5218.6790970775
+507,4,2,38,"Execution, Delivery & Process Mgmt",8952.3129276599
+508,4,2,38,"Execution, Delivery & Process Mgmt",17432.1528681585
+509,4,2,38,"Execution, Delivery & Process Mgmt",6183.82934885596
+510,4,2,38,"External Fraud",1900.10473275064
+511,4,2,38,"External Fraud",3378.32894611804
+512,4,2,38,"External Fraud",1334.70340620937
+513,4,2,38,"External Fraud",1348.49347940492
+514,4,2,38,"External Fraud",2405.0391252705
+515,4,2,38,"External Fraud",2078.23624783044
+516,4,2,38,"Internal Fraud",47544.0750329498
+517,4,2,38,"Internal Fraud",13267.6921528453
+518,4,2,38,"Internal Fraud",98352.0893096108
+519,4,3,39,"Execution, Delivery & Process Mgmt",4481.18100906234
+520,4,3,39,"Execution, Delivery & Process Mgmt",1809.19476831171
+521,4,3,39,"Execution, Delivery & Process Mgmt",5927.11666128599
+522,4,3,39,"Execution, Delivery & Process Mgmt",3541.65558563522
+523,4,3,39,"Execution, Delivery & Process Mgmt",14771.7816928353
+524,4,3,39,"Execution, Delivery & Process Mgmt",6596.35215920604
+525,4,3,39,"Execution, Delivery & Process Mgmt",6150.07384176656
+526,4,3,39,"External Fraud",2068.58820896145
+527,4,3,39,"External Fraud",1145.40204434318
+528,4,3,39,"External Fraud",2279.21663534259
+529,4,3,39,"ICT & Business Disruption",236622.555907954
+530,4,3,39,"ICT & Business Disruption",49598.9804294402
+531,4,3,39,"ICT & Business Disruption",89939.0910370388
+532,4,4,40,"Execution, Delivery & Process Mgmt",11433.4062610958
+533,4,4,40,"Execution, Delivery & Process Mgmt",3672.7748852314
+534,4,4,40,"Execution, Delivery & Process Mgmt",2327.38333689123
+535,4,4,40,"External Fraud",1944.57561101645
+536,4,4,40,"External Fraud",1449.03219835604
+537,4,4,40,"External Fraud",1450.93214814693
+538,4,4,40,"ICT & Business Disruption",33260.2254195948
+539,4,4,40,"Internal Fraud",14258.7146856763
+540,4,4,40,"Internal Fraud",87823.5249160602
+541,4,5,41,"Execution, Delivery & Process Mgmt",10034.2682842016
+542,4,5,41,"Execution, Delivery & Process Mgmt",5760.4890624087
+543,4,5,41,"Execution, Delivery & Process Mgmt",5138.6388872936
+544,4,5,41,"Execution, Delivery & Process Mgmt",4531.51741564824
+545,4,5,41,"Execution, Delivery & Process Mgmt",6436.16907120795
+546,4,5,41,"External Fraud",139.228685442622
+547,4,5,41,"External Fraud",1777.32017725581
+548,4,5,41,"External Fraud",455.95395543188
+549,4,5,41,"ICT & Business Disruption",50538.5088653209
+550,4,5,41,"Internal Fraud",19123.1648842367
+551,4,5,41,"Internal Fraud",3599.08692959411
+552,4,6,42,"Execution, Delivery & Process Mgmt",5174.65287981953
+553,4,6,42,"Execution, Delivery & Process Mgmt",4275.87199813609
+554,4,6,42,"Execution, Delivery & Process Mgmt",2749.47534047701
+555,4,6,42,"Execution, Delivery & Process Mgmt",9104.98837063353
+556,4,6,42,"Execution, Delivery & Process Mgmt",22626.4290722911
+557,4,6,42,"Execution, Delivery & Process Mgmt",5265.11250055368
+558,4,6,42,"Execution, Delivery & Process Mgmt",8628.61721768962
+559,4,6,42,"Execution, Delivery & Process Mgmt",9139.20346296126
+560,4,6,42,"Execution, Delivery & Process Mgmt",21838.2876020443
+561,4,6,42,"Execution, Delivery & Process Mgmt",11905.6303822655
+562,4,6,42,"Execution, Delivery & Process Mgmt",2965.32317903806
+563,4,6,42,"Execution, Delivery & Process Mgmt",4008.38625169212
+564,4,6,42,"External Fraud",1584.37519206069
+565,4,6,42,"External Fraud",9485.35985895565
+566,4,6,42,"External Fraud",1897.60816324994
+567,4,6,42,"External Fraud",1233.41873652025
+568,4,6,42,"External Fraud",3918.48542163317
+569,4,6,42,"ICT & Business Disruption",49144.689761645
+570,4,7,43,"Execution, Delivery & Process Mgmt",3700.10270104911
+571,4,7,43,"Execution, Delivery & Process Mgmt",9047.83914572708
+572,4,7,43,"Execution, Delivery & Process Mgmt",4617.03399856112
+573,4,7,43,"External Fraud",2918.35674286026
+574,4,7,43,"External Fraud",680.77581794456
+575,4,7,43,"External Fraud",2677.89565150018
+576,4,8,44,"Execution, Delivery & Process Mgmt",11396.1888172919
+577,4,8,44,"Execution, Delivery & Process Mgmt",2993.93284709378
+578,4,8,44,"Execution, Delivery & Process Mgmt",27195.1131426255
+579,4,8,44,"Execution, Delivery & Process Mgmt",21630.1652399324
+580,4,8,44,"Execution, Delivery & Process Mgmt",10609.3581426121
+581,4,8,44,"Execution, Delivery & Process Mgmt",4433.26728562456
+582,4,8,44,"Execution, Delivery & Process Mgmt",5972.71947789469
+583,4,8,44,"Execution, Delivery & Process Mgmt",879.332792963228
+584,4,8,44,"Execution, Delivery & Process Mgmt",2686.68894806402
+585,4,8,44,"External Fraud",1347.02127093053
+586,4,8,44,"External Fraud",3908.1367523221
+587,4,8,44,"External Fraud",18055.2038809239
+588,4,8,44,"External Fraud",2079.5508078212
+589,4,8,44,"External Fraud",2307.11338530444
+590,4,8,44,"ICT & Business Disruption",431709.526060483
+591,4,8,44,"ICT & Business Disruption",97058.6737540741
+592,4,8,44,"ICT & Business Disruption",33089.248638757
+593,4,8,44,"ICT & Business Disruption",70017.7194498735
+594,4,9,45,"Execution, Delivery & Process Mgmt",9091.59287059152
+595,4,9,45,"Execution, Delivery & Process Mgmt",24138.4964611937
+596,4,9,45,"Execution, Delivery & Process Mgmt",3224.64379815694
+597,4,9,45,"Execution, Delivery & Process Mgmt",6020.42471831812
+598,4,9,45,"External Fraud",3446.26296225735
+599,4,9,45,"External Fraud",1965.84167767725
+600,4,9,45,"External Fraud",1861.54030859119
+601,4,9,45,"External Fraud",2220.0577266075
+602,4,9,45,"External Fraud",3907.52119781517
+603,4,9,45,"External Fraud",1356.60551846356
+604,4,9,45,"External Fraud",1275.79705419921
+605,4,9,45,"ICT & Business Disruption",33678.6652390128
+606,4,9,45,"Internal Fraud",22376.9957328372
+607,4,10,46,"Execution, Delivery & Process Mgmt",11822.8164569593
+608,4,10,46,"Execution, Delivery & Process Mgmt",68487.0924124598
+609,4,10,46,"Execution, Delivery & Process Mgmt",5813.21080894271
+610,4,10,46,"Execution, Delivery & Process Mgmt",27570.9819912734
+611,4,10,46,"External Fraud",5873.1878191162
+612,4,10,46,"External Fraud",1868.78060477179
+613,4,10,46,"External Fraud",3574.47435471346
+614,4,10,46,"ICT & Business Disruption",63131.48890599
+615,4,10,46,"ICT & Business Disruption",92623.9543049901
+616,4,10,46,"ICT & Business Disruption",1450374.45584847
+617,4,10,46,"Internal Fraud",148669.650779855
+618,4,11,47,"Clients & Business Practices",257650.025008193
+619,4,11,47,"Execution, Delivery & Process Mgmt",7278.33341228767
+620,4,11,47,"Execution, Delivery & Process Mgmt",2967.17353647689
+621,4,11,47,"Execution, Delivery & Process Mgmt",1117.9906423097
+622,4,11,47,"Execution, Delivery & Process Mgmt",2664.84173404342
+623,4,11,47,"Execution, Delivery & Process Mgmt",7669.08791876619
+624,4,11,47,"Execution, Delivery & Process Mgmt",3062.62528913203
+625,4,11,47,"External Fraud",10728.3581262011
+626,4,11,47,"ICT & Business Disruption",103705.804791344
+627,4,11,47,"ICT & Business Disruption",94027.4447979564
+628,4,11,47,"ICT & Business Disruption",202978.800795381
+629,4,11,47,"Internal Fraud",85767.1260489506
+630,4,12,48,"Clients & Business Practices",110379.139254665
+631,4,12,48,"Execution, Delivery & Process Mgmt",9881.06539084205
+632,4,12,48,"Execution, Delivery & Process Mgmt",25335.720002488
+633,4,12,48,"Execution, Delivery & Process Mgmt",26211.7591476134
+634,4,12,48,"Execution, Delivery & Process Mgmt",2369.38956771664
+635,4,12,48,"Execution, Delivery & Process Mgmt",12226.0865422805
+636,4,12,48,"Execution, Delivery & Process Mgmt",4654.60577961978
+637,4,12,48,"Execution, Delivery & Process Mgmt",4849.51133730561
+638,4,12,48,"Execution, Delivery & Process Mgmt",3761.44337862846
+639,4,12,48,"Execution, Delivery & Process Mgmt",1020.0616616022
+640,4,12,48,"Execution, Delivery & Process Mgmt",13396.5893336819
+641,4,12,48,"Execution, Delivery & Process Mgmt",3505.10081485117
+642,4,12,48,"Execution, Delivery & Process Mgmt",19807.4672672931
+643,4,12,48,"External Fraud",3267.51021413824
+644,4,12,48,"External Fraud",16750.2799441087
+645,4,12,48,"External Fraud",2234.97727028012
+646,4,12,48,"External Fraud",1547.14082502322
+647,4,12,48,"ICT & Business Disruption",1181765.65835476
+648,5,1,49,"Execution, Delivery & Process Mgmt",6927.01945185784
+649,5,1,49,"Execution, Delivery & Process Mgmt",11944.6634892926
+650,5,1,49,"Execution, Delivery & Process Mgmt",6926.64789328242
+651,5,1,49,"Execution, Delivery & Process Mgmt",13023.4004432311
+652,5,1,49,"Execution, Delivery & Process Mgmt",1401.19001032862
+653,5,1,49,"Execution, Delivery & Process Mgmt",2838.75550332032
+654,5,1,49,"Execution, Delivery & Process Mgmt",9253.01834924459
+655,5,1,49,"Execution, Delivery & Process Mgmt",5278.232898454
+656,5,1,49,"Execution, Delivery & Process Mgmt",14905.4933675313
+657,5,1,49,"Execution, Delivery & Process Mgmt",3133.44885026506
+658,5,1,49,"Execution, Delivery & Process Mgmt",12491.2991638946
+659,5,1,49,"Execution, Delivery & Process Mgmt",4099.413670395
+660,5,1,49,"Execution, Delivery & Process Mgmt",2873.34826917484
+661,5,1,49,"External Fraud",1100.88781146243
+662,5,1,49,"External Fraud",1500.88591057192
+663,5,1,49,"ICT & Business Disruption",168076.930166079
+664,5,1,49,"ICT & Business Disruption",33372.5584466573
+665,5,1,49,"ICT & Business Disruption",9966.33454939964
+666,5,1,49,"ICT & Business Disruption",87864.3842299411
+667,5,2,50,"Clients & Business Practices",98573.2462610998
+668,5,2,50,"Execution, Delivery & Process Mgmt",4337.43422689782
+669,5,2,50,"Execution, Delivery & Process Mgmt",2496.03705961727
+670,5,2,50,"Execution, Delivery & Process Mgmt",6410.49348437735
+671,5,2,50,"Execution, Delivery & Process Mgmt",8862.29160752874
+672,5,2,50,"Execution, Delivery & Process Mgmt",2282.55425868589
+673,5,2,50,"External Fraud",3626.68192424547
+674,5,2,50,"External Fraud",1482.20586932145
+675,5,2,50,"External Fraud",6241.33162461842
+676,5,2,50,"ICT & Business Disruption",215375.120249287
+677,5,3,51,"Clients & Business Practices",16035.7484086814
+678,5,3,51,"Execution, Delivery & Process Mgmt",9413.50806703719
+679,5,3,51,"Execution, Delivery & Process Mgmt",8751.25277178848
+680,5,3,51,"Execution, Delivery & Process Mgmt",8227.35105949661
+681,5,3,51,"Execution, Delivery & Process Mgmt",6927.59641314934
+682,5,3,51,"Execution, Delivery & Process Mgmt",6509.21030660384
+683,5,3,51,"Execution, Delivery & Process Mgmt",20862.1234837244
+684,5,3,51,"Execution, Delivery & Process Mgmt",14474.8781311859
+685,5,3,51,"Execution, Delivery & Process Mgmt",4297.35454781074
+686,5,3,51,"Execution, Delivery & Process Mgmt",21392.9178578107
+687,5,3,51,"External Fraud",5826.38456315879
+688,5,3,51,"ICT & Business Disruption",48050.9604084745
+689,5,3,51,"Internal Fraud",187462.617574851
+690,5,4,52,"Execution, Delivery & Process Mgmt",3641.21285982883
+691,5,4,52,"Execution, Delivery & Process Mgmt",4696.19884770324
+692,5,4,52,"Execution, Delivery & Process Mgmt",7271.14894918758
+693,5,4,52,"Execution, Delivery & Process Mgmt",3817.71006559625
+694,5,4,52,"Execution, Delivery & Process Mgmt",3499.87977000076
+695,5,4,52,"Execution, Delivery & Process Mgmt",22893.7309926011
+696,5,4,52,"Execution, Delivery & Process Mgmt",5246.40312303927
+697,5,4,52,"Execution, Delivery & Process Mgmt",17063.0124017461
+698,5,4,52,"Execution, Delivery & Process Mgmt",8095.5743229663
+699,5,4,52,"Execution, Delivery & Process Mgmt",10656.7554310224
+700,5,4,52,"External Fraud",514.414089552992
+701,5,4,52,"External Fraud",2255.33976356481
+702,5,4,52,"External Fraud",1103.81320202501
+703,5,4,52,"ICT & Business Disruption",146663.734473294
+704,5,5,53,"Clients & Business Practices",92825.4425810453
+705,5,5,53,"Clients & Business Practices",1639458.1229995
+706,5,5,53,"Execution, Delivery & Process Mgmt",8022.8115375403
+707,5,5,53,"Execution, Delivery & Process Mgmt",18291.6501134773
+708,5,5,53,"Execution, Delivery & Process Mgmt",6142.21494442739
+709,5,5,53,"Execution, Delivery & Process Mgmt",19528.8105550264
+710,5,5,53,"Execution, Delivery & Process Mgmt",62033.0470132034
+711,5,5,53,"External Fraud",1683.03240403422
+712,5,5,53,"External Fraud",7437.98611176113
+713,5,5,53,"External Fraud",1639.77210946754
+714,5,5,53,"ICT & Business Disruption",132578.181562927
+715,5,5,53,"Internal Fraud",49880.4078155124
+716,5,6,54,"Clients & Business Practices",355867.110329591
+717,5,6,54,"Execution, Delivery & Process Mgmt",14380.4562777193
+718,5,6,54,"Execution, Delivery & Process Mgmt",4101.35843019447
+719,5,6,54,"Execution, Delivery & Process Mgmt",10259.628829309
+720,5,6,54,"Execution, Delivery & Process Mgmt",10013.7640673567
+721,5,6,54,"Execution, Delivery & Process Mgmt",26709.6187434205
+722,5,6,54,"Execution, Delivery & Process Mgmt",10637.8556341401
+723,5,6,54,"Execution, Delivery & Process Mgmt",32849.5683928006
+724,5,6,54,"Execution, Delivery & Process Mgmt",8549.91537103258
+725,5,6,54,"External Fraud",2967.13851948614
+726,5,6,54,"External Fraud",1469.11102436331
+727,5,6,54,"External Fraud",2266.77057788095
+728,5,6,54,"External Fraud",2238.27282218518
+729,5,6,54,"External Fraud",503.513173658601
+730,5,6,54,"External Fraud",6253.22430669859
+731,5,6,54,"External Fraud",4637.01655866386
+732,5,6,54,"External Fraud",1364.11994063714
+733,5,6,54,"ICT & Business Disruption",18131.2000802122
+734,5,6,54,"ICT & Business Disruption",16136.1304216808
+735,5,6,54,"Internal Fraud",29704.7176273455
+736,5,7,55,"Clients & Business Practices",528585.30060386
+737,5,7,55,"Execution, Delivery & Process Mgmt",7252.57555452251
+738,5,7,55,"External Fraud",1599.49439510191
+739,5,7,55,"External Fraud",605.049115788351
+740,5,7,55,"External Fraud",4277.78156143733
+741,5,7,55,"External Fraud",2734.84357308749
+742,5,7,55,"External Fraud",4551.84892856377
+743,5,7,55,"External Fraud",3457.66767222881
+744,5,7,55,"External Fraud",1157.60589821944
+745,5,7,55,"External Fraud",2350.99688442553
+746,5,7,55,"Internal Fraud",45524.7809127194
+747,5,8,56,"Clients & Business Practices",220081.622014198
+748,5,8,56,"Clients & Business Practices",977870.748963692
+749,5,8,56,"Clients & Business Practices",180184.805590242
+750,5,8,56,"Execution, Delivery & Process Mgmt",2600.42392616342
+751,5,8,56,"Execution, Delivery & Process Mgmt",10918.6184219229
+752,5,8,56,"Execution, Delivery & Process Mgmt",1220.6587469865
+753,5,8,56,"Execution, Delivery & Process Mgmt",5744.77406552399
+754,5,8,56,"Execution, Delivery & Process Mgmt",17050.7755777232
+755,5,8,56,"Execution, Delivery & Process Mgmt",5325.84593200033
+756,5,8,56,"Execution, Delivery & Process Mgmt",19890.8698067746
+757,5,8,56,"External Fraud",292.504594638361
+758,5,8,56,"External Fraud",507.937107670317
+759,5,8,56,"ICT & Business Disruption",26282.6342597623
+760,5,8,56,"ICT & Business Disruption",276721.208046174
+761,5,9,57,"Execution, Delivery & Process Mgmt",5991.17283340955
+762,5,9,57,"Execution, Delivery & Process Mgmt",8938.74050399577
+763,5,9,57,"Execution, Delivery & Process Mgmt",8173.67807027705
+764,5,9,57,"Execution, Delivery & Process Mgmt",5312.11555050756
+765,5,9,57,"Execution, Delivery & Process Mgmt",2685.72744797097
+766,5,9,57,"Execution, Delivery & Process Mgmt",3243.64604098005
+767,5,9,57,"External Fraud",6415.32897638636
+768,5,9,57,"External Fraud",2149.39036798255
+769,5,9,57,"External Fraud",7818.8528068321
+770,5,9,57,"External Fraud",1571.97226576685
+771,5,9,57,"External Fraud",5850.60467750774
+772,5,9,57,"External Fraud",8382.11905587475
+773,5,9,57,"ICT & Business Disruption",29537.0378258594
+774,5,9,57,"ICT & Business Disruption",29023.2549715207
+775,5,9,57,"Internal Fraud",94301.457401645
+776,5,9,57,"Internal Fraud",136199.09075513
+777,5,9,57,"Internal Fraud",213361.385663386
+778,5,10,58,"Clients & Business Practices",493195.073021245
+779,5,10,58,"Execution, Delivery & Process Mgmt",3237.94772045024
+780,5,10,58,"Execution, Delivery & Process Mgmt",6792.29846399864
+781,5,10,58,"Execution, Delivery & Process Mgmt",1526.93676796105
+782,5,10,58,"Execution, Delivery & Process Mgmt",7790.41728734385
+783,5,10,58,"Execution, Delivery & Process Mgmt",3559.33977150448
+784,5,10,58,"Execution, Delivery & Process Mgmt",2754.28335892294
+785,5,10,58,"Execution, Delivery & Process Mgmt",2484.81232205823
+786,5,10,58,"External Fraud",1967.70707208454
+787,5,10,58,"External Fraud",96.1911430404582
+788,5,10,58,"Internal Fraud",48838.8790838395
+789,5,10,58,"Internal Fraud",102016.650717051
+790,5,10,58,"Internal Fraud",204092.994330712
+791,5,11,59,"Clients & Business Practices",1340293.16566552
+792,5,11,59,"Execution, Delivery & Process Mgmt",2995.33146022439
+793,5,11,59,"Execution, Delivery & Process Mgmt",8260.61465157345
+794,5,11,59,"Execution, Delivery & Process Mgmt",8249.45944325494
+795,5,11,59,"Execution, Delivery & Process Mgmt",27439.6421830128
+796,5,11,59,"External Fraud",1161.94873712655
+797,5,11,59,"Internal Fraud",89767.1227390538
+798,5,12,60,"Clients & Business Practices",576515.602499619
+799,5,12,60,"Execution, Delivery & Process Mgmt",9463.94075650431
+800,5,12,60,"Execution, Delivery & Process Mgmt",3155.55197081697
+801,5,12,60,"Execution, Delivery & Process Mgmt",4340.21470730061
+802,5,12,60,"Execution, Delivery & Process Mgmt",7989.36504188372
+803,5,12,60,"Execution, Delivery & Process Mgmt",672.420363028497
+804,5,12,60,"Execution, Delivery & Process Mgmt",3552.24134053595
+805,5,12,60,"Execution, Delivery & Process Mgmt",13260.3417686568
+806,5,12,60,"Execution, Delivery & Process Mgmt",5513.20078201987
+807,5,12,60,"Execution, Delivery & Process Mgmt",5579.06415125698
+808,5,12,60,"Execution, Delivery & Process Mgmt",14034.5983880525
+809,5,12,60,"Execution, Delivery & Process Mgmt",4528.65923601445
+810,5,12,60,"External Fraud",1354.25876372418
+811,5,12,60,"External Fraud",16211.1588806416
+812,5,12,60,"ICT & Business Disruption",135118.046628252
+813,6,1,61,"Clients & Business Practices",39496.7841622759
+814,6,1,61,"Execution, Delivery & Process Mgmt",1076.29764867227
+815,6,1,61,"Execution, Delivery & Process Mgmt",12229.2676668905
+816,6,1,61,"Execution, Delivery & Process Mgmt",12895.1273316334
+817,6,1,61,"Execution, Delivery & Process Mgmt",3180.87591437519
+818,6,1,61,"Execution, Delivery & Process Mgmt",6201.82439986288
+819,6,1,61,"Execution, Delivery & Process Mgmt",10422.3131669285
+820,6,1,61,"Execution, Delivery & Process Mgmt",13711.0000637258
+821,6,1,61,"Execution, Delivery & Process Mgmt",9722.66577813455
+822,6,1,61,"External Fraud",1004.06102570617
+823,6,1,61,"ICT & Business Disruption",17023.1581347451
+824,6,1,61,"ICT & Business Disruption",21993.0217518016
+825,6,2,62,"Execution, Delivery & Process Mgmt",2899.26788323148
+826,6,2,62,"Execution, Delivery & Process Mgmt",3407.02008763066
+827,6,2,62,"Execution, Delivery & Process Mgmt",2552.42276798245
+828,6,2,62,"Execution, Delivery & Process Mgmt",856.613055428607
+829,6,2,62,"Execution, Delivery & Process Mgmt",11955.1571793657
+830,6,2,62,"Execution, Delivery & Process Mgmt",11869.1590143971
+831,6,2,62,"External Fraud",2533.26260612619
+832,6,2,62,"External Fraud",2128.77905567162
+833,6,2,62,"External Fraud",1242.80105023113
+834,6,2,62,"ICT & Business Disruption",70233.4343298581
+835,6,2,62,"ICT & Business Disruption",404311.402384222
+836,6,2,62,"ICT & Business Disruption",78581.1234835866
+837,6,2,62,"ICT & Business Disruption",21403.1313421847
+838,6,2,62,"Internal Fraud",14469.2613293469
+839,6,3,63,"Clients & Business Practices",166674.24761734
+840,6,3,63,"Clients & Business Practices",83760.0413216226
+841,6,3,63,"Execution, Delivery & Process Mgmt",4581.14094519836
+842,6,3,63,"Execution, Delivery & Process Mgmt",15706.6608148587
+843,6,3,63,"Execution, Delivery & Process Mgmt",7066.30702961171
+844,6,3,63,"Execution, Delivery & Process Mgmt",33878.7358067338
+845,6,3,63,"Execution, Delivery & Process Mgmt",56425.2926426645
+846,6,3,63,"Execution, Delivery & Process Mgmt",12364.5026898306
+847,6,3,63,"Execution, Delivery & Process Mgmt",3316.64377842638
+848,6,3,63,"Execution, Delivery & Process Mgmt",6721.89565108473
+849,6,3,63,"Execution, Delivery & Process Mgmt",4873.46657940835
+850,6,3,63,"External Fraud",3819.71291688055
+851,6,3,63,"External Fraud",1012.70224316963
+852,6,3,63,"ICT & Business Disruption",79340.8151401012
+853,6,3,63,"ICT & Business Disruption",67540.2487304249
+854,6,4,64,"Clients & Business Practices",253147.664675077
+855,6,4,64,"Clients & Business Practices",36337.7199189349
+856,6,4,64,"Execution, Delivery & Process Mgmt",22289.2298154966
+857,6,4,64,"Execution, Delivery & Process Mgmt",8652.12227418037
+858,6,4,64,"Execution, Delivery & Process Mgmt",3724.31857730156
+859,6,4,64,"Execution, Delivery & Process Mgmt",8005.23678454851
+860,6,4,64,"Execution, Delivery & Process Mgmt",8601.84431600244
+861,6,4,64,"External Fraud",1509.09162800494
+862,6,4,64,"External Fraud",2075.89423483846
+863,6,4,64,"External Fraud",418.613141871289
+864,6,4,64,"ICT & Business Disruption",138651.874881023
+865,6,5,65,"Execution, Delivery & Process Mgmt",3731.58139652286
+866,6,5,65,"Execution, Delivery & Process Mgmt",1986.49692161027
+867,6,5,65,"Execution, Delivery & Process Mgmt",8976.49406260466
+868,6,5,65,"Execution, Delivery & Process Mgmt",933.585281156743
+869,6,5,65,"Execution, Delivery & Process Mgmt",3468.11829037759
+870,6,5,65,"Execution, Delivery & Process Mgmt",5686.82543576813
+871,6,5,65,"Execution, Delivery & Process Mgmt",18661.8505297284
+872,6,5,65,"Execution, Delivery & Process Mgmt",14824.9323551993
+873,6,5,65,"Execution, Delivery & Process Mgmt",12919.7075287812
+874,6,5,65,"External Fraud",14214.1775700402
+875,6,5,65,"External Fraud",15344.9281074989
+876,6,5,65,"ICT & Business Disruption",195294.415843943
+877,6,5,65,"ICT & Business Disruption",75609.1868639509
+878,6,5,65,"Internal Fraud",10511.0177624765
+879,6,6,66,"Execution, Delivery & Process Mgmt",4993.47617497472
+880,6,6,66,"Execution, Delivery & Process Mgmt",8055.07467939204
+881,6,6,66,"Execution, Delivery & Process Mgmt",3404.4600435031
+882,6,6,66,"Execution, Delivery & Process Mgmt",7260.27791751884
+883,6,6,66,"Execution, Delivery & Process Mgmt",957.119383461267
+884,6,6,66,"Execution, Delivery & Process Mgmt",3493.89887425743
+885,6,6,66,"Execution, Delivery & Process Mgmt",3713.91601735405
+886,6,6,66,"Execution, Delivery & Process Mgmt",5936.79142368891
+887,6,6,66,"Execution, Delivery & Process Mgmt",2980.76979558163
+888,6,6,66,"Execution, Delivery & Process Mgmt",1947.44096461413
+889,6,6,66,"Execution, Delivery & Process Mgmt",5783.37833068935
+890,6,6,66,"Execution, Delivery & Process Mgmt",5805.07986633129
+891,6,6,66,"External Fraud",6242.29106542277
+892,6,6,66,"External Fraud",2680.0881265452
+893,6,6,66,"External Fraud",1765.6635928347
+894,6,6,66,"Internal Fraud",221118.316462207
+895,6,7,67,"Execution, Delivery & Process Mgmt",19208.6317789248
+896,6,7,67,"Execution, Delivery & Process Mgmt",5937.07414944233
+897,6,7,67,"Execution, Delivery & Process Mgmt",14749.6493672857
+898,6,7,67,"External Fraud",2288.3094455505
+899,6,7,67,"External Fraud",716.187512515227
+900,6,7,67,"External Fraud",4118.11956429145
+901,6,7,67,"Internal Fraud",11708.5545068554
+902,6,8,68,"Clients & Business Practices",191797.738619052
+903,6,8,68,"Execution, Delivery & Process Mgmt",3410.10453023556
+904,6,8,68,"Execution, Delivery & Process Mgmt",6011.33130339948
+905,6,8,68,"Execution, Delivery & Process Mgmt",6238.79744822284
+906,6,8,68,"Execution, Delivery & Process Mgmt",6479.55624963854
+907,6,8,68,"Execution, Delivery & Process Mgmt",8093.55059457978
+908,6,8,68,"Execution, Delivery & Process Mgmt",25107.5730659193
+909,6,8,68,"Execution, Delivery & Process Mgmt",4878.5339621603
+910,6,8,68,"Execution, Delivery & Process Mgmt",3706.19583522268
+911,6,8,68,"Execution, Delivery & Process Mgmt",13193.6760645782
+912,6,8,68,"External Fraud",1595.20408755075
+913,6,8,68,"ICT & Business Disruption",40293.0480206754
+914,6,8,68,"ICT & Business Disruption",45225.4048170459
+915,6,8,68,"Internal Fraud",15706.7042634456
+916,6,8,68,"Internal Fraud",15784.3846055882
+917,6,9,69,"Clients & Business Practices",1785338.82279158
+918,6,9,69,"Clients & Business Practices",208610.570704977
+919,6,9,69,"Execution, Delivery & Process Mgmt",8128.89934773576
+920,6,9,69,"Execution, Delivery & Process Mgmt",6251.12034200022
+921,6,9,69,"Execution, Delivery & Process Mgmt",3851.52032930799
+922,6,9,69,"Execution, Delivery & Process Mgmt",15157.6160406407
+923,6,9,69,"Execution, Delivery & Process Mgmt",3464.91260122913
+924,6,9,69,"Execution, Delivery & Process Mgmt",6471.99579712603
+925,6,9,69,"Execution, Delivery & Process Mgmt",15821.7623028634
+926,6,9,69,"Execution, Delivery & Process Mgmt",6350.84855204996
+927,6,9,69,"Execution, Delivery & Process Mgmt",10085.205015048
+928,6,9,69,"Execution, Delivery & Process Mgmt",28199.6499955724
+929,6,9,69,"Execution, Delivery & Process Mgmt",36408.4810554176
+930,6,9,69,"External Fraud",3463.8249763555
+931,6,9,69,"ICT & Business Disruption",140070.005396604
+932,6,9,69,"ICT & Business Disruption",582857.971894602
+933,6,9,69,"Internal Fraud",101616.804658832
+934,6,10,70,"Execution, Delivery & Process Mgmt",13632.9224920635
+935,6,10,70,"Execution, Delivery & Process Mgmt",8921.93625764368
+936,6,10,70,"Execution, Delivery & Process Mgmt",19155.9821407301
+937,6,10,70,"Execution, Delivery & Process Mgmt",2907.9919378424
+938,6,10,70,"Execution, Delivery & Process Mgmt",3684.34197078387
+939,6,10,70,"External Fraud",269.448975555812
+940,6,10,70,"External Fraud",3588.95967582117
+941,6,10,70,"External Fraud",813.688472839469
+942,6,11,71,"Execution, Delivery & Process Mgmt",2473.94660603689
+943,6,11,71,"Execution, Delivery & Process Mgmt",7162.65278301994
+944,6,11,71,"Execution, Delivery & Process Mgmt",21693.4855978426
+945,6,11,71,"Execution, Delivery & Process Mgmt",1196.00701090403
+946,6,11,71,"Execution, Delivery & Process Mgmt",10292.7093555933
+947,6,11,71,"External Fraud",3702.21889022684
+948,6,11,71,"External Fraud",3090.27101262673
+949,6,12,72,"Execution, Delivery & Process Mgmt",13705.3777675841
+950,6,12,72,"Execution, Delivery & Process Mgmt",4177.57474489523
+951,6,12,72,"Execution, Delivery & Process Mgmt",4348.30341443402
+952,6,12,72,"External Fraud",3660.16560877908
+953,6,12,72,"External Fraud",497.754393785463
+954,6,12,72,"External Fraud",1558.62601783442
+955,6,12,72,"External Fraud",1135.12013118383
+956,6,12,72,"Internal Fraud",278952.510969696
+957,6,12,72,"Internal Fraud",130848.169373348
+958,7,1,73,"Clients & Business Practices",56835.6577950337
+959,7,1,73,"Clients & Business Practices",157310.766073776
+960,7,1,73,"Execution, Delivery & Process Mgmt",15206.254182364
+961,7,1,73,"Execution, Delivery & Process Mgmt",4259.40279362568
+962,7,1,73,"Execution, Delivery & Process Mgmt",9739.43572421217
+963,7,1,73,"Execution, Delivery & Process Mgmt",1900.5865370076
+964,7,1,73,"Execution, Delivery & Process Mgmt",9057.49955517311
+965,7,1,73,"Execution, Delivery & Process Mgmt",6473.14846561996
+966,7,1,73,"Execution, Delivery & Process Mgmt",12156.6538473113
+967,7,1,73,"External Fraud",312.905179114436
+968,7,1,73,"External Fraud",2975.76003448423
+969,7,1,73,"External Fraud",3915.18781890543
+970,7,2,74,"Clients & Business Practices",87704.7317341734
+971,7,2,74,"Execution, Delivery & Process Mgmt",10081.6028820418
+972,7,2,74,"Execution, Delivery & Process Mgmt",4435.41804815391
+973,7,2,74,"Execution, Delivery & Process Mgmt",2869.70898969867
+974,7,2,74,"Execution, Delivery & Process Mgmt",14439.4141528074
+975,7,2,74,"Execution, Delivery & Process Mgmt",9101.0242437075
+976,7,2,74,"Execution, Delivery & Process Mgmt",16583.0670429096
+977,7,2,74,"Execution, Delivery & Process Mgmt",6670.25243870265
+978,7,2,74,"Execution, Delivery & Process Mgmt",5760.90822071093
+979,7,2,74,"Execution, Delivery & Process Mgmt",42057.9402599938
+980,7,2,74,"Execution, Delivery & Process Mgmt",1373.16153688981
+981,7,2,74,"Execution, Delivery & Process Mgmt",9570.08149518181
+982,7,2,74,"Execution, Delivery & Process Mgmt",9523.48471554292
+983,7,2,74,"Execution, Delivery & Process Mgmt",9942.97854989473
+984,7,2,74,"External Fraud",4401.95177050616
+985,7,2,74,"External Fraud",4632.96183784942
+986,7,2,74,"ICT & Business Disruption",7051.35017020078
+987,7,2,74,"Internal Fraud",496195.612711958
+988,7,3,75,"Clients & Business Practices",405191.209391798
+989,7,3,75,"Clients & Business Practices",597304.648901238
+990,7,3,75,"Execution, Delivery & Process Mgmt",8338.72151411117
+991,7,3,75,"Execution, Delivery & Process Mgmt",1495.74409067469
+992,7,3,75,"Execution, Delivery & Process Mgmt",5030.77675152385
+993,7,3,75,"Execution, Delivery & Process Mgmt",7604.74450916929
+994,7,3,75,"Execution, Delivery & Process Mgmt",14447.2864744762
+995,7,3,75,"Execution, Delivery & Process Mgmt",4565.75424979311
+996,7,3,75,"External Fraud",1643.85839090753
+997,7,3,75,"External Fraud",570.107388466506
+998,7,3,75,"External Fraud",2975.97169840609
+999,7,3,75,"External Fraud",1698.60668431135
+1000,7,3,75,"External Fraud",440.918622392309
+1001,7,4,76,"Clients & Business Practices",87282.435734132
+1002,7,4,76,"Execution, Delivery & Process Mgmt",2612.94108059572
+1003,7,4,76,"Execution, Delivery & Process Mgmt",10464.4588751333
+1004,7,4,76,"Execution, Delivery & Process Mgmt",26929.3860412149
+1005,7,4,76,"Execution, Delivery & Process Mgmt",1353.68080410338
+1006,7,4,76,"Execution, Delivery & Process Mgmt",4230.73743880966
+1007,7,4,76,"Execution, Delivery & Process Mgmt",12361.0057567274
+1008,7,4,76,"Execution, Delivery & Process Mgmt",23213.813657062
+1009,7,4,76,"Execution, Delivery & Process Mgmt",5856.61689438796
+1010,7,4,76,"External Fraud",816.818467366244
+1011,7,4,76,"External Fraud",4133.34770732558
+1012,7,4,76,"External Fraud",4908.84741440502
+1013,7,4,76,"ICT & Business Disruption",50449.7754046684
+1014,7,4,76,"ICT & Business Disruption",32786.1206030653
+1015,7,5,77,"Execution, Delivery & Process Mgmt",3304.75240365349
+1016,7,5,77,"Execution, Delivery & Process Mgmt",6203.40248813342
+1017,7,5,77,"Execution, Delivery & Process Mgmt",5637.98923019914
+1018,7,5,77,"Execution, Delivery & Process Mgmt",4589.92967675806
+1019,7,5,77,"External Fraud",2076.84993226966
+1020,7,5,77,"External Fraud",6140.99878682268
+1021,7,5,77,"External Fraud",483.343840634771
+1022,7,5,77,"External Fraud",1591.55059173991
+1023,7,5,77,"External Fraud",3047.11325422539
+1024,7,5,77,"External Fraud",11857.0683569199
+1025,7,6,78,"Clients & Business Practices",76919.7726250365
+1026,7,6,78,"Execution, Delivery & Process Mgmt",4322.64105608318
+1027,7,6,78,"Execution, Delivery & Process Mgmt",2482.08120557584
+1028,7,6,78,"Execution, Delivery & Process Mgmt",1460.01810757224
+1029,7,6,78,"Execution, Delivery & Process Mgmt",8303.18796703875
+1030,7,6,78,"Execution, Delivery & Process Mgmt",7143.32850677698
+1031,7,6,78,"Execution, Delivery & Process Mgmt",20861.9870048449
+1032,7,6,78,"Execution, Delivery & Process Mgmt",8835.56625223106
+1033,7,6,78,"Execution, Delivery & Process Mgmt",13245.8501871752
+1034,7,6,78,"External Fraud",1960.05777832738
+1035,7,6,78,"External Fraud",1495.61207136168
+1036,7,6,78,"External Fraud",5155.93265914053
+1037,7,6,78,"ICT & Business Disruption",96695.5903784255
+1038,7,7,79,"Clients & Business Practices",32118.2458941183
+1039,7,7,79,"Clients & Business Practices",63734.7038850234
+1040,7,7,79,"Execution, Delivery & Process Mgmt",3007.51409516952
+1041,7,7,79,"Execution, Delivery & Process Mgmt",2300.62447205608
+1042,7,7,79,"Execution, Delivery & Process Mgmt",14485.7737582365
+1043,7,7,79,"Execution, Delivery & Process Mgmt",9064.07948703013
+1044,7,7,79,"Execution, Delivery & Process Mgmt",9200.52792541239
+1045,7,7,79,"Execution, Delivery & Process Mgmt",18590.7243331406
+1046,7,7,79,"Execution, Delivery & Process Mgmt",20395.8313287054
+1047,7,7,79,"Execution, Delivery & Process Mgmt",12256.7876749658
+1048,7,7,79,"Execution, Delivery & Process Mgmt",1643.11139924709
+1049,7,7,79,"Execution, Delivery & Process Mgmt",5029.8851009846
+1050,7,7,79,"Execution, Delivery & Process Mgmt",1686.04185524544
+1051,7,7,79,"External Fraud",2841.57727843419
+1052,7,7,79,"External Fraud",3392.2180602109
+1053,7,7,79,"External Fraud",1545.60050815543
+1054,7,7,79,"External Fraud",1279.92075407818
+1055,7,7,79,"ICT & Business Disruption",201588.054042768
+1056,7,8,80,"Clients & Business Practices",111351.076657878
+1057,7,8,80,"Execution, Delivery & Process Mgmt",3650.45267437474
+1058,7,8,80,"Execution, Delivery & Process Mgmt",2707.98831248792
+1059,7,8,80,"Execution, Delivery & Process Mgmt",3689.16242978978
+1060,7,8,80,"Execution, Delivery & Process Mgmt",6720.56784095417
+1061,7,8,80,"Execution, Delivery & Process Mgmt",3033.23542306
+1062,7,8,80,"Execution, Delivery & Process Mgmt",1525.08711650771
+1063,7,8,80,"Execution, Delivery & Process Mgmt",18264.1904060694
+1064,7,8,80,"Execution, Delivery & Process Mgmt",20088.8217022919
+1065,7,8,80,"Execution, Delivery & Process Mgmt",34117.6730174846
+1066,7,8,80,"External Fraud",1813.47105234233
+1067,7,8,80,"External Fraud",3945.42754546449
+1068,7,8,80,"External Fraud",1635.12129984013
+1069,7,8,80,"External Fraud",2139.5741938643
+1070,7,8,80,"External Fraud",454.656931389932
+1071,7,8,80,"Internal Fraud",38179.1488263073
+1072,7,8,80,"Internal Fraud",28435.7787024115
+1073,7,9,81,"Clients & Business Practices",651366.868241523
+1074,7,9,81,"Execution, Delivery & Process Mgmt",1882.48091388791
+1075,7,9,81,"Execution, Delivery & Process Mgmt",2841.65547198397
+1076,7,9,81,"Execution, Delivery & Process Mgmt",11236.2654448181
+1077,7,9,81,"Execution, Delivery & Process Mgmt",3257.18346271554
+1078,7,9,81,"Execution, Delivery & Process Mgmt",4025.6494020407
+1079,7,9,81,"Execution, Delivery & Process Mgmt",4901.92475521233
+1080,7,9,81,"Execution, Delivery & Process Mgmt",5313.88266316137
+1081,7,9,81,"Execution, Delivery & Process Mgmt",12291.0173305603
+1082,7,9,81,"Execution, Delivery & Process Mgmt",4321.08071820106
+1083,7,9,81,"External Fraud",1507.61357836047
+1084,7,9,81,"External Fraud",1802.84761521173
+1085,7,9,81,"External Fraud",1154.04166474402
+1086,7,9,81,"External Fraud",5366.48440893221
+1087,7,9,81,"External Fraud",725.202995579677
+1088,7,9,81,"ICT & Business Disruption",209481.64603765
+1089,7,9,81,"Internal Fraud",50849.756557571
+1090,7,9,81,"Internal Fraud",13127.66883305
+1091,7,10,82,"Clients & Business Practices",79451.1036329956
+1092,7,10,82,"Execution, Delivery & Process Mgmt",657.948338399315
+1093,7,10,82,"Execution, Delivery & Process Mgmt",2517.30914027836
+1094,7,10,82,"External Fraud",687.473937573172
+1095,7,10,82,"External Fraud",13443.0106897511
+1096,7,10,82,"Internal Fraud",7874.01164896544
+1097,7,11,83,"Execution, Delivery & Process Mgmt",22853.5931440129
+1098,7,11,83,"Execution, Delivery & Process Mgmt",6375.21677096946
+1099,7,11,83,"Execution, Delivery & Process Mgmt",5902.0202465957
+1100,7,11,83,"Execution, Delivery & Process Mgmt",2555.62529332117
+1101,7,11,83,"Execution, Delivery & Process Mgmt",24147.952677615
+1102,7,11,83,"External Fraud",1122.23108075438
+1103,7,11,83,"External Fraud",3421.92038915322
+1104,7,11,83,"ICT & Business Disruption",68358.3689960697
+1105,7,11,83,"Internal Fraud",30767.4956714369
+1106,7,11,83,"Internal Fraud",41976.0801712466
+1107,7,11,83,"Internal Fraud",118555.670927175
+1108,7,12,84,"Clients & Business Practices",151129.725248114
+1109,7,12,84,"Execution, Delivery & Process Mgmt",7087.69573827998
+1110,7,12,84,"Execution, Delivery & Process Mgmt",1945.32173539714
+1111,7,12,84,"Execution, Delivery & Process Mgmt",8729.33000292346
+1112,7,12,84,"Execution, Delivery & Process Mgmt",7314.59934267366
+1113,7,12,84,"Execution, Delivery & Process Mgmt",5820.88007121848
+1114,7,12,84,"Execution, Delivery & Process Mgmt",6926.37865887064
+1115,7,12,84,"External Fraud",1094.4592170108
+1116,7,12,84,"External Fraud",882.94574626745
+1117,7,12,84,"External Fraud",1768.72792707978
+1118,7,12,84,"External Fraud",1274.06555720121
+1119,7,12,84,"ICT & Business Disruption",89538.1759703589
+1120,7,12,84,"ICT & Business Disruption",12265.7284874388
+1121,8,1,85,"Clients & Business Practices",412488.029532212
+1122,8,1,85,"Execution, Delivery & Process Mgmt",28701.313009677
+1123,8,1,85,"Execution, Delivery & Process Mgmt",13769.0520223976
+1124,8,1,85,"Execution, Delivery & Process Mgmt",4526.91642690817
+1125,8,1,85,"Execution, Delivery & Process Mgmt",8585.93000511966
+1126,8,1,85,"Execution, Delivery & Process Mgmt",8894.2782774229
+1127,8,1,85,"Execution, Delivery & Process Mgmt",9046.92401632942
+1128,8,1,85,"Execution, Delivery & Process Mgmt",6783.2489882457
+1129,8,1,85,"Execution, Delivery & Process Mgmt",2801.05368464645
+1130,8,1,85,"Execution, Delivery & Process Mgmt",10960.6780930918
+1131,8,1,85,"Execution, Delivery & Process Mgmt",4354.63204372519
+1132,8,1,85,"Execution, Delivery & Process Mgmt",2722.35644898943
+1133,8,1,85,"Execution, Delivery & Process Mgmt",8953.20486466679
+1134,8,1,85,"External Fraud",418.991700212779
+1135,8,1,85,"External Fraud",2085.57444363572
+1136,8,1,85,"ICT & Business Disruption",26063.660816805
+1137,8,1,85,"ICT & Business Disruption",36615.3143778114
+1138,8,2,86,"Execution, Delivery & Process Mgmt",6318.39446741079
+1139,8,2,86,"Execution, Delivery & Process Mgmt",16825.5797832333
+1140,8,2,86,"Execution, Delivery & Process Mgmt",2564.42904822197
+1141,8,2,86,"Execution, Delivery & Process Mgmt",5660.56207233824
+1142,8,2,86,"Execution, Delivery & Process Mgmt",53976.6821401733
+1143,8,2,86,"External Fraud",4404.87713664244
+1144,8,2,86,"External Fraud",405.397539425623
+1145,8,2,86,"ICT & Business Disruption",76427.2501827473
+1146,8,2,86,"Internal Fraud",12182.6193349358
+1147,8,3,87,"Clients & Business Practices",453712.231433251
+1148,8,3,87,"Execution, Delivery & Process Mgmt",6114.61720562885
+1149,8,3,87,"Execution, Delivery & Process Mgmt",6719.88943018394
+1150,8,3,87,"Execution, Delivery & Process Mgmt",6924.4963483332
+1151,8,3,87,"Execution, Delivery & Process Mgmt",7414.53251560284
+1152,8,3,87,"External Fraud",5303.7575950063
+1153,8,3,87,"External Fraud",1216.48043579128
+1154,8,3,87,"External Fraud",1274.23769837574
+1155,8,3,87,"External Fraud",1695.6070317234
+1156,8,3,87,"Internal Fraud",23573.3756213382
+1157,8,3,87,"Internal Fraud",47596.5642313434
+1158,8,4,88,"Clients & Business Practices",21041.7475169603
+1159,8,4,88,"Clients & Business Practices",325730.934617955
+1160,8,4,88,"Execution, Delivery & Process Mgmt",2091.0162130728
+1161,8,4,88,"Execution, Delivery & Process Mgmt",3614.32630466279
+1162,8,4,88,"Execution, Delivery & Process Mgmt",7621.42774389286
+1163,8,4,88,"Execution, Delivery & Process Mgmt",6060.38844495515
+1164,8,4,88,"Execution, Delivery & Process Mgmt",10258.7179750209
+1165,8,4,88,"Execution, Delivery & Process Mgmt",7387.67014532066
+1166,8,4,88,"Execution, Delivery & Process Mgmt",5468.64573089904
+1167,8,4,88,"External Fraud",3728.89749856632
+1168,8,4,88,"External Fraud",1200.6914376837
+1169,8,4,88,"External Fraud",4681.41049343247
+1170,8,4,88,"Internal Fraud",46623.192128851
+1171,8,4,88,"Internal Fraud",15735.460856997
+1172,8,4,88,"Internal Fraud",55929.6673585277
+1173,8,5,89,"Clients & Business Practices",169294.892187779
+1174,8,5,89,"Execution, Delivery & Process Mgmt",5027.52765022353
+1175,8,5,89,"Execution, Delivery & Process Mgmt",5495.46522486053
+1176,8,5,89,"External Fraud",702.074124085952
+1177,8,5,89,"External Fraud",943.838581353648
+1178,8,5,89,"External Fraud",324.445065789093
+1179,8,5,89,"External Fraud",1940.12832558703
+1180,8,5,89,"External Fraud",888.769122028353
+1181,8,6,90,"Execution, Delivery & Process Mgmt",14914.0278356921
+1182,8,6,90,"Execution, Delivery & Process Mgmt",8476.66275884243
+1183,8,6,90,"Execution, Delivery & Process Mgmt",24381.1937214888
+1184,8,6,90,"Execution, Delivery & Process Mgmt",20556.5630535772
+1185,8,6,90,"Execution, Delivery & Process Mgmt",4356.12367922636
+1186,8,6,90,"Execution, Delivery & Process Mgmt",10798.8654392231
+1187,8,6,90,"Execution, Delivery & Process Mgmt",3332.81214113885
+1188,8,6,90,"External Fraud",2772.04169735792
+1189,8,6,90,"External Fraud",7955.66637265974
+1190,8,6,90,"ICT & Business Disruption",27877.8952683621
+1191,8,6,90,"Internal Fraud",58024.4674226647
+1192,8,7,91,"Execution, Delivery & Process Mgmt",4530.74809890203
+1193,8,7,91,"Execution, Delivery & Process Mgmt",5596.6678567597
+1194,8,7,91,"Execution, Delivery & Process Mgmt",16413.3697168214
+1195,8,7,91,"Execution, Delivery & Process Mgmt",24536.7783325376
+1196,8,7,91,"Execution, Delivery & Process Mgmt",4184.63919300265
+1197,8,7,91,"Execution, Delivery & Process Mgmt",7115.8703338583
+1198,8,7,91,"External Fraud",1269.65848735833
+1199,8,7,91,"External Fraud",1520.00977800289
+1200,8,7,91,"External Fraud",6716.83856663133
+1201,8,7,91,"External Fraud",1586.23638812429
+1202,8,7,91,"External Fraud",1248.80689308077
+1203,8,7,91,"ICT & Business Disruption",41215.2706983736
+1204,8,7,91,"ICT & Business Disruption",125116.796664907
+1205,8,8,92,"Clients & Business Practices",124625.506059836
+1206,8,8,92,"Clients & Business Practices",721412.578167735
+1207,8,8,92,"Execution, Delivery & Process Mgmt",8781.16840995536
+1208,8,8,92,"Execution, Delivery & Process Mgmt",2444.51371953105
+1209,8,8,92,"Execution, Delivery & Process Mgmt",1792.17950327498
+1210,8,8,92,"Execution, Delivery & Process Mgmt",13654.4469403979
+1211,8,8,92,"Execution, Delivery & Process Mgmt",2311.12386707529
+1212,8,8,92,"External Fraud",4061.68212950027
+1213,8,8,92,"External Fraud",941.515853581163
+1214,8,8,92,"External Fraud",2327.82409238957
+1215,8,8,92,"External Fraud",582.694607364422
+1216,8,8,92,"Internal Fraud",464470.585904341
+1217,8,9,93,"Execution, Delivery & Process Mgmt",3090.49574762217
+1218,8,9,93,"Execution, Delivery & Process Mgmt",4485.20859170308
+1219,8,9,93,"Execution, Delivery & Process Mgmt",2269.6364954278
+1220,8,9,93,"Execution, Delivery & Process Mgmt",9727.70426264229
+1221,8,9,93,"Execution, Delivery & Process Mgmt",2646.90305819743
+1222,8,9,93,"Execution, Delivery & Process Mgmt",6565.37483472736
+1223,8,9,93,"Execution, Delivery & Process Mgmt",10032.0179053409
+1224,8,9,93,"External Fraud",6548.11174795629
+1225,8,9,93,"External Fraud",231.639551919983
+1226,8,9,93,"External Fraud",1805.38746722582
+1227,8,9,93,"External Fraud",6318.29510163868
+1228,8,9,93,"External Fraud",3853.1410360689
+1229,8,9,93,"Internal Fraud",166513.602597789
+1230,8,10,94,"Execution, Delivery & Process Mgmt",17067.4409357157
+1231,8,10,94,"Execution, Delivery & Process Mgmt",6936.98786980286
+1232,8,10,94,"Execution, Delivery & Process Mgmt",1389.95902204307
+1233,8,10,94,"Execution, Delivery & Process Mgmt",11475.7291324496
+1234,8,10,94,"Execution, Delivery & Process Mgmt",6395.88084261008
+1235,8,10,94,"Execution, Delivery & Process Mgmt",25078.2833465619
+1236,8,10,94,"Execution, Delivery & Process Mgmt",10815.9853100659
+1237,8,10,94,"External Fraud",658.365518103639
+1238,8,10,94,"External Fraud",1642.55701347875
+1239,8,10,94,"External Fraud",2075.00881391085
+1240,8,10,94,"External Fraud",1122.49888941242
+1241,8,10,94,"External Fraud",841.801242619008
+1242,8,10,94,"ICT & Business Disruption",157095.391163944
+1243,8,10,94,"ICT & Business Disruption",32006.813826289
+1244,8,10,94,"ICT & Business Disruption",106415.422229947
+1245,8,11,95,"Execution, Delivery & Process Mgmt",20490.2854364324
+1246,8,11,95,"Execution, Delivery & Process Mgmt",8866.49315818961
+1247,8,11,95,"Execution, Delivery & Process Mgmt",13726.656934575
+1248,8,11,95,"Execution, Delivery & Process Mgmt",11578.6349777967
+1249,8,11,95,"Execution, Delivery & Process Mgmt",7592.71221856446
+1250,8,11,95,"Execution, Delivery & Process Mgmt",11974.828824432
+1251,8,11,95,"Execution, Delivery & Process Mgmt",6266.74480144614
+1252,8,11,95,"External Fraud",3500.04296401266
+1253,8,11,95,"External Fraud",1466.69487158635
+1254,8,11,95,"External Fraud",240.134784619791
+1255,8,11,95,"ICT & Business Disruption",128305.516557476
+1256,8,11,95,"ICT & Business Disruption",47968.5908718696
+1257,8,11,95,"ICT & Business Disruption",45079.3574228179
+1258,8,12,96,"Clients & Business Practices",326444.126310307
+1259,8,12,96,"Execution, Delivery & Process Mgmt",25709.7921110987
+1260,8,12,96,"Execution, Delivery & Process Mgmt",6893.0594846264
+1261,8,12,96,"Execution, Delivery & Process Mgmt",14832.7482241151
+1262,8,12,96,"Execution, Delivery & Process Mgmt",2684.47605081707
+1263,8,12,96,"Execution, Delivery & Process Mgmt",11747.6273617944
+1264,8,12,96,"Execution, Delivery & Process Mgmt",3704.18687322364
+1265,8,12,96,"Execution, Delivery & Process Mgmt",3485.50695133809
+1266,8,12,96,"Execution, Delivery & Process Mgmt",7383.56784234763
+1267,8,12,96,"Execution, Delivery & Process Mgmt",11755.7178222277
+1268,8,12,96,"Execution, Delivery & Process Mgmt",4439.85565830986
+1269,8,12,96,"Execution, Delivery & Process Mgmt",4339.88964612813
+1270,8,12,96,"Execution, Delivery & Process Mgmt",15916.5662362929
+1271,8,12,96,"Execution, Delivery & Process Mgmt",26844.2580339483
+1272,8,12,96,"ICT & Business Disruption",10259.5473382531
+1273,8,12,96,"ICT & Business Disruption",18058.1098995121
+1274,8,12,96,"Internal Fraud",75882.4398407159
+1275,9,1,97,"Execution, Delivery & Process Mgmt",6588.74651135083
+1276,9,1,97,"Execution, Delivery & Process Mgmt",14586.6819151288
+1277,9,1,97,"Execution, Delivery & Process Mgmt",5312.63092185833
+1278,9,1,97,"Execution, Delivery & Process Mgmt",2957.39266641102
+1279,9,1,97,"Execution, Delivery & Process Mgmt",15598.7991065336
+1280,9,1,97,"Execution, Delivery & Process Mgmt",43935.0928226524
+1281,9,1,97,"Execution, Delivery & Process Mgmt",5393.57082716251
+1282,9,1,97,"Execution, Delivery & Process Mgmt",22668.9251809163
+1283,9,1,97,"Execution, Delivery & Process Mgmt",5791.45179827561
+1284,9,1,97,"Execution, Delivery & Process Mgmt",14653.8726225619
+1285,9,1,97,"External Fraud",1970.72070255218
+1286,9,1,97,"External Fraud",7109.08503142944
+1287,9,1,97,"External Fraud",2853.37358843381
+1288,9,1,97,"External Fraud",5995.65353465679
+1289,9,1,97,"ICT & Business Disruption",76473.8935496513
+1290,9,1,97,"Internal Fraud",42996.3303025348
+1291,9,2,98,"Execution, Delivery & Process Mgmt",3656.08954248202
+1292,9,2,98,"Execution, Delivery & Process Mgmt",3552.72941950193
+1293,9,2,98,"Execution, Delivery & Process Mgmt",10538.0575308659
+1294,9,2,98,"Execution, Delivery & Process Mgmt",5489.90801136494
+1295,9,2,98,"Execution, Delivery & Process Mgmt",4403.76346367367
+1296,9,2,98,"External Fraud",2222.10324392525
+1297,9,2,98,"External Fraud",722.80173427587
+1298,9,2,98,"ICT & Business Disruption",263054.595763897
+1299,9,2,98,"Internal Fraud",69602.364493578
+1300,9,3,99,"Clients & Business Practices",37876.0734628733
+1301,9,3,99,"Execution, Delivery & Process Mgmt",1797.03503609752
+1302,9,3,99,"Execution, Delivery & Process Mgmt",7166.11359925552
+1303,9,3,99,"Execution, Delivery & Process Mgmt",32896.3469935621
+1304,9,3,99,"Execution, Delivery & Process Mgmt",13679.7802599697
+1305,9,3,99,"Execution, Delivery & Process Mgmt",6035.34539074905
+1306,9,3,99,"Execution, Delivery & Process Mgmt",10724.9573837903
+1307,9,3,99,"Execution, Delivery & Process Mgmt",29191.4291131969
+1308,9,3,99,"Execution, Delivery & Process Mgmt",8146.69566301968
+1309,9,3,99,"Execution, Delivery & Process Mgmt",4439.93678755682
+1310,9,3,99,"Execution, Delivery & Process Mgmt",22363.3734041313
+1311,9,3,99,"Execution, Delivery & Process Mgmt",31221.4360287789
+1312,9,3,99,"Execution, Delivery & Process Mgmt",3184.40747007935
+1313,9,3,99,"Execution, Delivery & Process Mgmt",12439.9810024896
+1314,9,3,99,"External Fraud",1311.48132544569
+1315,9,3,99,"External Fraud",1712.07862154459
+1316,9,3,99,"External Fraud",3695.04262431374
+1317,9,3,99,"External Fraud",1552.28429560361
+1318,9,3,99,"ICT & Business Disruption",30581.7694173631
+1319,9,3,99,"ICT & Business Disruption",20173.6337102346
+1320,9,3,99,"Internal Fraud",268158.046678874
+1321,9,4,100,"Clients & Business Practices",125446.921361071
+1322,9,4,100,"Execution, Delivery & Process Mgmt",18937.8023846321
+1323,9,4,100,"Execution, Delivery & Process Mgmt",4902.16397462235
+1324,9,4,100,"Execution, Delivery & Process Mgmt",5590.40684987735
+1325,9,4,100,"Execution, Delivery & Process Mgmt",4289.98711580915
+1326,9,4,100,"Execution, Delivery & Process Mgmt",9118.49929410324
+1327,9,4,100,"Execution, Delivery & Process Mgmt",10377.9725687011
+1328,9,4,100,"Execution, Delivery & Process Mgmt",12316.4767802105
+1329,9,4,100,"External Fraud",4702.52636041289
+1330,9,4,100,"External Fraud",2227.3508771391
+1331,9,4,100,"External Fraud",391.960541120312
+1332,9,4,100,"External Fraud",3107.49775246807
+1333,9,4,100,"ICT & Business Disruption",49523.821271149
+1334,9,5,101,"Clients & Business Practices",46177.6753320947
+1335,9,5,101,"Clients & Business Practices",107726.276153745
+1336,9,5,101,"Execution, Delivery & Process Mgmt",11719.2106375441
+1337,9,5,101,"Execution, Delivery & Process Mgmt",25946.6475648062
+1338,9,5,101,"Execution, Delivery & Process Mgmt",18675.8022535465
+1339,9,5,101,"Execution, Delivery & Process Mgmt",4815.04626823417
+1340,9,5,101,"Execution, Delivery & Process Mgmt",4068.7071607237
+1341,9,5,101,"Execution, Delivery & Process Mgmt",27194.9682701093
+1342,9,5,101,"External Fraud",1501.74780856286
+1343,9,5,101,"External Fraud",1591.14109143761
+1344,9,5,101,"External Fraud",3554.25638760799
+1345,9,5,101,"External Fraud",4187.50891209085
+1346,9,5,101,"External Fraud",16363.9109541708
+1347,9,5,101,"ICT & Business Disruption",29925.7429158637
+1348,9,5,101,"Internal Fraud",2730.60861776805
+1349,9,6,102,"Execution, Delivery & Process Mgmt",1435.88449782106
+1350,9,6,102,"Execution, Delivery & Process Mgmt",4358.98637283186
+1351,9,6,102,"Execution, Delivery & Process Mgmt",3577.09936289741
+1352,9,6,102,"Execution, Delivery & Process Mgmt",7407.31012150495
+1353,9,6,102,"External Fraud",3597.97648875275
+1354,9,6,102,"External Fraud",1613.10369838207
+1355,9,6,102,"External Fraud",1786.76331903513
+1356,9,7,103,"Clients & Business Practices",78094.663332076
+1357,9,7,103,"Execution, Delivery & Process Mgmt",17250.8739009467
+1358,9,7,103,"Execution, Delivery & Process Mgmt",17344.0153667917
+1359,9,7,103,"Execution, Delivery & Process Mgmt",5237.93269443563
+1360,9,7,103,"Execution, Delivery & Process Mgmt",2553.88257591422
+1361,9,7,103,"Execution, Delivery & Process Mgmt",7895.84499694023
+1362,9,7,103,"External Fraud",1982.34624631452
+1363,9,7,103,"External Fraud",2780.68303323806
+1364,9,7,103,"External Fraud",2032.94881014562
+1365,9,7,103,"External Fraud",3607.37893323966
+1366,9,8,104,"Clients & Business Practices",701138.762003795
+1367,9,8,104,"Execution, Delivery & Process Mgmt",44804.8394501458
+1368,9,8,104,"Execution, Delivery & Process Mgmt",3567.62335041403
+1369,9,8,104,"Execution, Delivery & Process Mgmt",6441.02858075999
+1370,9,8,104,"Execution, Delivery & Process Mgmt",6683.9375251447
+1371,9,8,104,"Execution, Delivery & Process Mgmt",4391.29774755778
+1372,9,8,104,"Execution, Delivery & Process Mgmt",28347.6214385894
+1373,9,8,104,"Execution, Delivery & Process Mgmt",3299.4654472246
+1374,9,8,104,"Execution, Delivery & Process Mgmt",5962.28163317512
+1375,9,8,104,"Execution, Delivery & Process Mgmt",9229.57715026792
+1376,9,8,104,"Execution, Delivery & Process Mgmt",8058.236323617
+1377,9,8,104,"External Fraud",2413.15315917009
+1378,9,8,104,"External Fraud",1782.46297279615
+1379,9,8,104,"External Fraud",4995.95496423062
+1380,9,8,104,"ICT & Business Disruption",136868.747329971
+1381,9,8,104,"Internal Fraud",4922.16434378437
+1382,9,9,105,"Clients & Business Practices",24068.8211689217
+1383,9,9,105,"Clients & Business Practices",45866.2715898969
+1384,9,9,105,"Clients & Business Practices",2457605.46680845
+1385,9,9,105,"Execution, Delivery & Process Mgmt",16906.1041604572
+1386,9,9,105,"Execution, Delivery & Process Mgmt",6663.85534084061
+1387,9,9,105,"Execution, Delivery & Process Mgmt",9370.6464023905
+1388,9,9,105,"Execution, Delivery & Process Mgmt",27111.3372481892
+1389,9,9,105,"Execution, Delivery & Process Mgmt",22714.5061772141
+1390,9,9,105,"Execution, Delivery & Process Mgmt",3203.07735131164
+1391,9,9,105,"Execution, Delivery & Process Mgmt",22297.4314166219
+1392,9,9,105,"Execution, Delivery & Process Mgmt",6535.34815163288
+1393,9,9,105,"Execution, Delivery & Process Mgmt",1987.53327139856
+1394,9,9,105,"Execution, Delivery & Process Mgmt",19685.6722981862
+1395,9,9,105,"Execution, Delivery & Process Mgmt",7489.36754099696
+1396,9,9,105,"Execution, Delivery & Process Mgmt",15173.4463005773
+1397,9,9,105,"External Fraud",2919.70217184906
+1398,9,9,105,"External Fraud",6381.92014133628
+1399,9,9,105,"External Fraud",5736.03065241859
+1400,9,9,105,"ICT & Business Disruption",182750.21749615
+1401,9,9,105,"ICT & Business Disruption",110602.611371608
+1402,9,9,105,"ICT & Business Disruption",117094.001767579
+1403,9,10,106,"Clients & Business Practices",9085.98554043791
+1404,9,10,106,"Execution, Delivery & Process Mgmt",24084.1719906595
+1405,9,10,106,"Execution, Delivery & Process Mgmt",15345.1336869255
+1406,9,10,106,"Execution, Delivery & Process Mgmt",2840.46864737124
+1407,9,10,106,"Execution, Delivery & Process Mgmt",8958.61890599965
+1408,9,10,106,"Execution, Delivery & Process Mgmt",16092.1257870634
+1409,9,10,106,"Execution, Delivery & Process Mgmt",13215.9291363796
+1410,9,10,106,"Execution, Delivery & Process Mgmt",14094.8732627285
+1411,9,10,106,"Execution, Delivery & Process Mgmt",4407.41745869678
+1412,9,10,106,"External Fraud",193.666147745601
+1413,9,10,106,"External Fraud",11582.0174881452
+1414,9,10,106,"External Fraud",6617.34316007433
+1415,9,10,106,"External Fraud",980.976553664245
+1416,9,10,106,"ICT & Business Disruption",20564.4520858529
+1417,9,10,106,"ICT & Business Disruption",592350.266100525
+1418,9,10,106,"ICT & Business Disruption",194200.358165022
+1419,9,10,106,"ICT & Business Disruption",40164.5465719149
+1420,9,10,106,"Internal Fraud",15294.053388956
+1421,9,10,106,"Internal Fraud",18652.3702684366
+1422,9,11,107,"Execution, Delivery & Process Mgmt",2898.38005553896
+1423,9,11,107,"Execution, Delivery & Process Mgmt",12409.1988160293
+1424,9,11,107,"Execution, Delivery & Process Mgmt",14469.2020443232
+1425,9,11,107,"Execution, Delivery & Process Mgmt",5398.20257687574
+1426,9,11,107,"Execution, Delivery & Process Mgmt",2139.64815770654
+1427,9,11,107,"Execution, Delivery & Process Mgmt",11259.8923260285
+1428,9,11,107,"Execution, Delivery & Process Mgmt",3532.5161216007
+1429,9,11,107,"Execution, Delivery & Process Mgmt",3603.75414351774
+1430,9,11,107,"Execution, Delivery & Process Mgmt",7886.84042087369
+1431,9,11,107,"Execution, Delivery & Process Mgmt",3205.90145471941
+1432,9,11,107,"External Fraud",939.720567951808
+1433,9,11,107,"ICT & Business Disruption",9111.94988244498
+1434,9,11,107,"ICT & Business Disruption",33372.0478381211
+1435,9,12,108,"Execution, Delivery & Process Mgmt",1834.44894412301
+1436,9,12,108,"Execution, Delivery & Process Mgmt",3537.28657707397
+1437,9,12,108,"Execution, Delivery & Process Mgmt",7997.48161887052
+1438,9,12,108,"Execution, Delivery & Process Mgmt",31506.9811035996
+1439,9,12,108,"Execution, Delivery & Process Mgmt",13697.5196184468
+1440,9,12,108,"Execution, Delivery & Process Mgmt",4028.82767297677
+1441,9,12,108,"Execution, Delivery & Process Mgmt",8897.69262164442
+1442,9,12,108,"Execution, Delivery & Process Mgmt",9596.70125635954
+1443,9,12,108,"Execution, Delivery & Process Mgmt",6447.30034161589
+1444,9,12,108,"Execution, Delivery & Process Mgmt",7460.91700925404
+1445,9,12,108,"Execution, Delivery & Process Mgmt",3096.75179576054
+1446,9,12,108,"Execution, Delivery & Process Mgmt",9418.95828407261
+1447,9,12,108,"External Fraud",1362.29026669217
+1448,9,12,108,"External Fraud",3702.05633168574
+1449,9,12,108,"ICT & Business Disruption",45431.4008693216
+1450,9,12,108,"ICT & Business Disruption",94583.7091489693
+1451,10,1,109,"Execution, Delivery & Process Mgmt",10565.7940523637
+1452,10,1,109,"Execution, Delivery & Process Mgmt",5324.84954600504
+1453,10,1,109,"Execution, Delivery & Process Mgmt",27666.2177228183
+1454,10,1,109,"External Fraud",2142.36948212248
+1455,10,1,109,"External Fraud",4643.13220249147
+1456,10,1,109,"External Fraud",1273.34481125151
+1457,10,1,109,"External Fraud",3416.15379895467
+1458,10,1,109,"External Fraud",1357.38645735521
+1459,10,1,109,"ICT & Business Disruption",25756.5144123436
+1460,10,2,110,"Execution, Delivery & Process Mgmt",2557.32440143453
+1461,10,2,110,"Execution, Delivery & Process Mgmt",2099.59801502095
+1462,10,2,110,"Execution, Delivery & Process Mgmt",3229.12659671593
+1463,10,2,110,"Execution, Delivery & Process Mgmt",3554.55595638514
+1464,10,2,110,"Execution, Delivery & Process Mgmt",1897.69476527099
+1465,10,2,110,"Execution, Delivery & Process Mgmt",8066.11787904812
+1466,10,2,110,"Execution, Delivery & Process Mgmt",15620.0374769502
+1467,10,2,110,"Execution, Delivery & Process Mgmt",3507.13341172618
+1468,10,2,110,"External Fraud",285.772473321767
+1469,10,2,110,"External Fraud",3000.22096279212
+1470,10,2,110,"External Fraud",6475.24550742564
+1471,10,2,110,"External Fraud",1135.12668490742
+1472,10,2,110,"External Fraud",521.908832843828
+1473,10,2,110,"Internal Fraud",27822.5672350246
+1474,10,3,111,"Clients & Business Practices",211772.430167589
+1475,10,3,111,"Execution, Delivery & Process Mgmt",16687.9149174303
+1476,10,3,111,"Execution, Delivery & Process Mgmt",4602.97193736309
+1477,10,3,111,"Execution, Delivery & Process Mgmt",10991.2877396527
+1478,10,3,111,"Execution, Delivery & Process Mgmt",6032.72133270556
+1479,10,3,111,"Execution, Delivery & Process Mgmt",9509.91166563072
+1480,10,3,111,"Execution, Delivery & Process Mgmt",8264.36244412782
+1481,10,3,111,"Execution, Delivery & Process Mgmt",4433.95352253209
+1482,10,3,111,"External Fraud",2391.89075966455
+1483,10,3,111,"External Fraud",1207.92681613163
+1484,10,3,111,"External Fraud",1280.98981394526
+1485,10,3,111,"External Fraud",589.308131706573
+1486,10,3,111,"External Fraud",33295.7637033292
+1487,10,3,111,"ICT & Business Disruption",294175.169588511
+1488,10,3,111,"Internal Fraud",10841.1221642346
+1489,10,4,112,"Execution, Delivery & Process Mgmt",9946.75204673536
+1490,10,4,112,"Execution, Delivery & Process Mgmt",2519.11805520747
+1491,10,4,112,"Execution, Delivery & Process Mgmt",3514.19888088388
+1492,10,4,112,"Execution, Delivery & Process Mgmt",31674.0853286879
+1493,10,4,112,"Execution, Delivery & Process Mgmt",12294.8441487499
+1494,10,4,112,"Execution, Delivery & Process Mgmt",4103.06283927872
+1495,10,4,112,"Execution, Delivery & Process Mgmt",3980.22629376375
+1496,10,4,112,"Execution, Delivery & Process Mgmt",3351.25628211095
+1497,10,4,112,"Execution, Delivery & Process Mgmt",7882.84423798662
+1498,10,4,112,"Execution, Delivery & Process Mgmt",5731.03567317611
+1499,10,4,112,"External Fraud",3143.24338870097
+1500,10,4,112,"External Fraud",5381.71825464223
+1501,10,4,112,"ICT & Business Disruption",527701.859975031
+1502,10,4,112,"ICT & Business Disruption",180058.200612322
+1503,10,5,113,"Execution, Delivery & Process Mgmt",7066.48756341719
+1504,10,5,113,"Execution, Delivery & Process Mgmt",10992.5607363076
+1505,10,5,113,"Execution, Delivery & Process Mgmt",11184.4838984604
+1506,10,5,113,"Execution, Delivery & Process Mgmt",21351.4267844964
+1507,10,5,113,"Execution, Delivery & Process Mgmt",24085.0986313443
+1508,10,5,113,"External Fraud",3556.29993495445
+1509,10,5,113,"External Fraud",2210.50185265761
+1510,10,5,113,"ICT & Business Disruption",44312.3218917159
+1511,10,5,113,"ICT & Business Disruption",32330.4605452496
+1512,10,5,113,"Internal Fraud",214661.383861986
+1513,10,5,113,"Internal Fraud",51126.4883044339
+1514,10,5,113,"Internal Fraud",124141.375949527
+1515,10,6,114,"Clients & Business Practices",169125.010259578
+1516,10,6,114,"Clients & Business Practices",171629.967173821
+1517,10,6,114,"Clients & Business Practices",181547.085579625
+1518,10,6,114,"Execution, Delivery & Process Mgmt",3693.53920027677
+1519,10,6,114,"Execution, Delivery & Process Mgmt",4514.41654655498
+1520,10,6,114,"Execution, Delivery & Process Mgmt",3020.04938964392
+1521,10,6,114,"Execution, Delivery & Process Mgmt",8568.04976939913
+1522,10,6,114,"Execution, Delivery & Process Mgmt",9099.31951587565
+1523,10,6,114,"Execution, Delivery & Process Mgmt",13879.987707448
+1524,10,6,114,"External Fraud",4656.52900314742
+1525,10,6,114,"External Fraud",1224.09293193193
+1526,10,6,114,"External Fraud",2266.21832794327
+1527,10,6,114,"ICT & Business Disruption",339980.732887452
+1528,10,6,114,"Internal Fraud",333177.113225496
+1529,10,7,115,"Clients & Business Practices",79816.001265409
+1530,10,7,115,"Clients & Business Practices",82322.2671677161
+1531,10,7,115,"Execution, Delivery & Process Mgmt",22784.0774933693
+1532,10,7,115,"Execution, Delivery & Process Mgmt",11783.1287390283
+1533,10,7,115,"Execution, Delivery & Process Mgmt",4026.79182690802
+1534,10,7,115,"Execution, Delivery & Process Mgmt",5495.87944919179
+1535,10,7,115,"Execution, Delivery & Process Mgmt",3117.61316511695
+1536,10,7,115,"Execution, Delivery & Process Mgmt",14170.4084520343
+1537,10,7,115,"Execution, Delivery & Process Mgmt",4533.77267749052
+1538,10,7,115,"Execution, Delivery & Process Mgmt",15696.197464216
+1539,10,7,115,"External Fraud",7067.3704473988
+1540,10,7,115,"External Fraud",8378.77266209402
+1541,10,7,115,"External Fraud",4929.76002501259
+1542,10,7,115,"ICT & Business Disruption",38342.3042020712
+1543,10,8,116,"Execution, Delivery & Process Mgmt",13236.3885917297
+1544,10,8,116,"Execution, Delivery & Process Mgmt",13051.5434882672
+1545,10,8,116,"Execution, Delivery & Process Mgmt",13241.4518660319
+1546,10,8,116,"Execution, Delivery & Process Mgmt",7280.14956997941
+1547,10,8,116,"Execution, Delivery & Process Mgmt",12884.1837974231
+1548,10,8,116,"Execution, Delivery & Process Mgmt",8799.58538263416
+1549,10,8,116,"External Fraud",5193.79984015331
+1550,10,8,116,"ICT & Business Disruption",49761.4670330915
+1551,10,9,117,"Execution, Delivery & Process Mgmt",9834.14602039521
+1552,10,9,117,"Execution, Delivery & Process Mgmt",6571.69676554924
+1553,10,9,117,"Execution, Delivery & Process Mgmt",5091.94560069131
+1554,10,9,117,"Internal Fraud",435844.00053635
+1555,10,10,118,"Execution, Delivery & Process Mgmt",8257.9933913839
+1556,10,10,118,"Execution, Delivery & Process Mgmt",5818.39543461851
+1557,10,10,118,"Execution, Delivery & Process Mgmt",35773.3473819367
+1558,10,10,118,"Execution, Delivery & Process Mgmt",2012.57083497169
+1559,10,10,118,"Execution, Delivery & Process Mgmt",5672.50272873705
+1560,10,10,118,"Execution, Delivery & Process Mgmt",2544.95471410657
+1561,10,10,118,"Execution, Delivery & Process Mgmt",3493.78444565401
+1562,10,10,118,"Execution, Delivery & Process Mgmt",23049.5443281749
+1563,10,10,118,"External Fraud",4905.15347425133
+1564,10,10,118,"External Fraud",873.160354603424
+1565,10,10,118,"External Fraud",1675.81446437194
+1566,10,10,118,"External Fraud",3041.73404796514
+1567,10,10,118,"External Fraud",4155.07717455162
+1568,10,10,118,"External Fraud",499.000942741072
+1569,10,10,118,"External Fraud",869.450027553757
+1570,10,10,118,"ICT & Business Disruption",64536.5576757052
+1571,10,10,118,"Internal Fraud",36575.9484588212
+1572,10,11,119,"Execution, Delivery & Process Mgmt",4029.78989118727
+1573,10,11,119,"Execution, Delivery & Process Mgmt",1971.9092015592
+1574,10,11,119,"Execution, Delivery & Process Mgmt",7815.6098938381
+1575,10,11,119,"Execution, Delivery & Process Mgmt",23284.4396902684
+1576,10,11,119,"Execution, Delivery & Process Mgmt",8167.92924836811
+1577,10,11,119,"Execution, Delivery & Process Mgmt",10672.1114963142
+1578,10,11,119,"Execution, Delivery & Process Mgmt",2136.87635623649
+1579,10,11,119,"Execution, Delivery & Process Mgmt",2043.266127423
+1580,10,11,119,"External Fraud",4307.449477983
+1581,10,11,119,"External Fraud",2298.10367940159
+1582,10,11,119,"ICT & Business Disruption",30270.2382692703
+1583,10,11,119,"Internal Fraud",238079.376732039
+1584,10,12,120,"Clients & Business Practices",89314.5299395296
+1585,10,12,120,"Clients & Business Practices",129941.838561306
+1586,10,12,120,"Clients & Business Practices",45120.3474366642
+1587,10,12,120,"Execution, Delivery & Process Mgmt",4966.10676527492
+1588,10,12,120,"Execution, Delivery & Process Mgmt",5658.58984127486
+1589,10,12,120,"Execution, Delivery & Process Mgmt",30550.3197168804
+1590,10,12,120,"Execution, Delivery & Process Mgmt",17696.0854602738
+1591,10,12,120,"Execution, Delivery & Process Mgmt",8192.1586129496
+1592,10,12,120,"Execution, Delivery & Process Mgmt",2417.64010397071
+1593,10,12,120,"External Fraud",6008.22220208057
+1594,10,12,120,"External Fraud",1302.63457839191
+1595,10,12,120,"External Fraud",2496.59441977826
+1596,10,12,120,"External Fraud",6517.20730195944
+1597,10,12,120,"ICT & Business Disruption",111289.998650006
+1598,10,12,120,"ICT & Business Disruption",51611.480720548
+1599,10,12,120,"Internal Fraud",118784.031287987
+1600,10,12,120,"Internal Fraud",17298.5152099201

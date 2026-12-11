@@ -1,0 +1,250 @@
+---
+title: "Uncertainty and Truth"
+subtitle: "The Diversification Question: how far the answer can be trusted"
+---
+
+```{r load}
+#| include: false
+source("R/00_setup.R")
+source("R/01_data.R")
+source("R/02_key_numbers.R")
+```
+
+## How close is the model to the truth?
+
+Because the losses are synthetic, the generating process is known, and `r format(gt["n_truth_years"], big.mark = ",", scientific = FALSE)` simulated years of it give the true capital figures. This is the check a real risk team never gets to run.
+
+```{r}
+#| label: tbl-truth
+#| tbl-cap: "Model Estimates vs. Ground Truth"
+
+cbp <- "Clients & Business Practices"
+ifr <- "Internal Fraud"
+model_cbp <- standalone_var_es$var_999[standalone_var_es$category == cbp]
+model_ifr <- standalone_var_es$var_999[standalone_var_es$category == ifr]
+
+truth_tbl <- tibble::tibble(
+  metric   = c("Clients & Business Practices VaR", "Internal Fraud VaR",
+               "Additive VaR", "Diversified VaR", "Diversification benefit (VaR)"),
+  model    = c(model_cbp, model_ifr, ref_row$additive_var, ref_row$diversified_var, ref_row$benefit_var_pct),
+  truth    = c(gt_var(cbp), gt_var(ifr), gt["additive_var_999"], gt["diversified_var_999"], gt["benefit_var_pct"])
+) |>
+  dplyr::mutate(
+    is_pct = stringr::str_detect(metric, "benefit"),
+    error  = dplyr::if_else(is_pct,
+                            sprintf("%+.1f pp", 100 * (model - truth)),
+                            sprintf("%+.1f%%", 100 * (model / truth - 1))),
+    model  = dplyr::if_else(is_pct, pct(model), eur(model)),
+    truth  = dplyr::if_else(is_pct, pct(truth), eur(truth))
+  ) |>
+  dplyr::select(metric, model, truth, error)
+
+truth_tbl |>
+  kable(
+    format    = "html",
+    col.names = c("Metric", "Model Estimate", "Ground Truth", "Error")
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width        = TRUE,
+    position          = "left",
+    font_size         = 13
+  )
+```
+
+**How to read the table.** Each row is a capital figure. "Model Estimate" is what the analysis produced from ten years of data. "Ground Truth" is the value from the true loss process, which is known only because the data are synthetic. The last column is the model's error: a percentage for euro figures and percentage points for the diversification benefit.
+
+**What the table tells you.** Every euro figure is understated: diversified VaR is `r pct(1 - ref_row$diversified_var / gt["diversified_var_999"], 0)` below the truth, and most of the shortfall comes from Clients & Business Practices, whose VaR is `r pct(1 - model_cbp / gt_var(cbp), 0)` too low. The benefit is overstated by `r sprintf("%.1f", 100 * (ref_row$benefit_var_pct - gt["benefit_var_pct"]))` percentage points. A real team never gets this check, so its own estimates may be off by a similar amount without anyone knowing, which is the main reason to quote ranges and not single figures.
+
+The largest error is in the Clients & Business Practices tail: its fitted severity sigma is `r round(cbp_sigma$sigma_hat, 2)` against a true value of `r round(true_cbp_sigma, 2)`, which lies `r if (true_cbp_sigma >= cbp_sigma$sigma_lo && true_cbp_sigma <= cbp_sigma$sigma_hi) "inside" else "outside"` the 95% interval of `r round(cbp_sigma$sigma_lo, 2)` to `r round(cbp_sigma$sigma_hi, 2)` that `r cbp_sigma$n_events` events allow. A difference that small in a fitted parameter is ordinary sampling error. Because Clients & Business Practices is the largest share of the additive total, this one estimate moves the headline more than every dependence choice combined.
+
+```{r}
+#| label: fig-truth
+#| fig-cap: "Diversified 99.9% VaR: Estimate, Parameter Uncertainty, Copula Choice and Truth"
+
+truth_plot_df <- tibble::tibble(
+  label = factor(c("Across copula families", "Parameter uncertainty\n(bootstrap, 90% interval)"),
+                 levels = c("Across copula families", "Parameter uncertainty\n(bootstrap, 90% interval)")),
+  lo  = c(min(vc_cop$diversified_var), bs["diversified_var_999", "p05"]),
+  hi  = c(max(vc_cop$diversified_var), bs["diversified_var_999", "p95"]),
+  est = ref_row$diversified_var
+)
+
+p_truth <- truth_plot_df |>
+  ggplot(aes(y = label)) +
+  geom_vline(xintercept = gt["diversified_var_999"], color = brand_accent, linewidth = 0.9) +
+  annotate("text", x = gt["diversified_var_999"], y = levels(truth_plot_df$label)[2], label = "True value",
+           hjust = 1.1, vjust = -2.6, size = 3.4, family = "Roboto", color = brand_accent) +
+  annotate("text", x = ref_row$diversified_var, y = levels(truth_plot_df$label)[1],
+           label = paste0("Range across families:\n", eur_m(diff(range(vc_cop$diversified_var)), 2), " (too narrow to draw)"),
+           hjust = -0.08, vjust = -0.3, size = 3.3, family = "Roboto", color = brand_neutral) +
+  geom_linerange(aes(xmin = lo, xmax = hi), linewidth = 4, color = brand_highlight, alpha = 0.55) +
+  geom_point(aes(x = est), size = 3.5, color = brand_primary) +
+  scale_x_continuous(labels = scales::label_currency(prefix = "€", scale = 1e-6, suffix = "M"),
+                     limits = c(0, 32e6)) +
+  labs(x = "Diversified VaR (99.9%)", y = NULL,
+       caption = stringr::str_wrap("Dot: model estimate. Bar: range. The bootstrap interval is centred on the fitted model, so it need not cover the true value.", 95)) +
+  theme_brand()
+
+p_truth
+```
+
+**How to read the plot.** The vertical line marks the true diversified VaR. The dot is the model's estimate. The thick bar is the 90% range of estimates obtained by repeating the exercise on new ten-year histories, which measures parameter uncertainty. The range across copula families is too narrow to draw. The horizontal axis is in euros. If the bar covered the line, the estimate would be consistent with the truth.
+
+**What the plot tells you.** The bar runs from `r eur_m(bs["diversified_var_999", "p05"])` to `r eur_m(bs["diversified_var_999", "p95"])`, and the true value of `r eur_m(gt["diversified_var_999"])` lies above it. Such a range measures noise around the fitted model, not the distance to the truth, and it should not be presented as a bound. The choice of copula moves the answer by only `r eur_m(spread_var, 2)`.
+
+The bar for the choice of copula family is a sliver beside it, which the next section examines.
+
+## Model Risk in the Dependence Assumption
+
+This section recomputes the diversification benefit under each copula family to show how much the dependence structure moves the answer. @tbl-sensitivity does that, adds independence as a family, and adds a structural model that follows the monthly mechanism instead of annual totals. The copula rows share the same marginal draws and the same base uniforms, so differences between them reflect the dependence assumption and not simulation noise.
+
+```{r}
+#| label: tbl-sensitivity
+#| tbl-cap: "Diversification Benefit Across Candidate Dependence Models"
+
+var_comparison |>
+  dplyr::arrange(is.na(aic), aic) |>
+  dplyr::left_join(
+    mc_main |> dplyr::filter(metric == "diversified_var") |> dplyr::select(family, mc_sd = sd),
+    by = "family"
+  ) |>
+  dplyr::mutate(
+    err_vs_truth    = sprintf("%+.1f%%", 100 * (diversified_var / gt["diversified_var_999"] - 1)),
+    diversified_var = eur(diversified_var),
+    diversified_es  = eur(diversified_es),
+    benefit_var_pct = scales::percent(benefit_var_pct, accuracy = 0.1),
+    benefit_es_pct  = scales::percent(benefit_es_pct, accuracy = 0.1),
+    mc_sd           = dplyr::if_else(is.na(mc_sd), "-", eur(mc_sd)),
+    aic             = dplyr::if_else(is.na(aic), "-", sprintf("%.2f", aic))
+  ) |>
+  dplyr::select(family, aic, diversified_var, mc_sd, benefit_var_pct, diversified_es, benefit_es_pct, err_vs_truth) |>
+  kable(
+    format    = "html",
+    col.names = c("Model", "AIC", "Diversified VaR", "Monte Carlo s.d.", "VaR Benefit",
+                  "Diversified ES", "ES Benefit", "VaR Error vs. Truth")
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width        = TRUE,
+    position          = "left",
+    font_size         = 13
+  )
+```
+
+**How to read the table.** Each row is a different assumption about dependence, applied to the same simulated losses: independence, five copula families and a structural model that follows the monthly mechanism. Columns show the fit score (AIC), diversified VaR and expected shortfall, the saving against the additive total, the simulation noise (Monte Carlo s.d.) and the error against the known truth.
+
+**What the table tells you.** The six copula rows differ by only `r eur_m(spread_var, 2)` in diversified VaR, about `r round(spread_var / mc_sd_ref, 1)` times the simulation noise, and all sit roughly `r pct(abs(ref_row$diversified_var / gt["diversified_var_999"] - 1), 0)` below the truth. The structural model, which follows the true monthly mechanism, lands in the same place. The dependence assumption for this pair is not what drives the result; the error in the marginal tails, which every row shares, is.
+
+Across the six copula rows, the VaR benefit runs from `r pct(min(vc_cop$benefit_var_pct), 2)` to `r pct(max(vc_cop$benefit_var_pct), 2)`, a spread of `r pp(spread_ben, 2)`. The Monte Carlo standard deviation of a single family's diversified VaR at this run size is `r eur_m(mc_sd_ref, 2)` (`r mc_rep_main` full replications), and the cross-family spread `r if (spread_var > 2 * mc_sd_ref) "exceeds" else "does not exceed"` two such standard deviations. Because the rows share random numbers, the spread itself is a stable feature of the dependence assumptions (`r eur_m(mc_main |> dplyr::filter(family == "Cross-family range", metric == "diversified_var") |> dplyr::pull(mean), 2)` on average across the replications) and not noise, but it is smaller than the noise an analysis with separate random draws per family would face. For comparison, at the earlier run size of 50,000 draws the standard deviation was `r eur_m(mc_sd_small, 2)`, `r round(mc_sd_small / spread_var, 1)` times the spread across families seen here, which is why differences of that size in earlier versions of this analysis, drawn separately per family, were noise. The `r mc_rep_main` replications also show the benefit moving by a standard deviation of `r pp(mc_sd_ben, 2)` from the random draws alone, so benefit figures are quoted to the nearest whole percentage point in the discussion.
+
+The structural row in @tbl-sensitivity models the mechanism directly. From the `r params$generator$n_years * 12` months, it estimates that Execution averages `r round(common_shock_params$lambda_exec_no_trigger, 1)` events in a month without an ICT event and `r round(common_shock_params$lambda_exec_trigger, 1)` in a month with one, with a severity uplift of `r round(common_shock_params$severity_uplift, 2)`. It lands within `r pct(abs(cs_row$diversified_var / ref_row$diversified_var - 1))` of the reference copula and carries a similar error against the truth (`r sprintf("%+.1f%%", 100 * (cs_row$diversified_var / gt["diversified_var_999"] - 1))`). That is informative: modeling the dependence at the right level does not repair the capital figure, because the error is in the marginal tails, not in the dependence. It also flatters nothing: the model was built using the known form of the mechanism, which an analyst would not have.
+
+```{r}
+#| label: fig-sensitivity
+#| fig-cap: "Diversified VaR Across Dependence Models, with Monte Carlo Error Bars"
+
+sensitivity_plot_df <- var_comparison |>
+  dplyr::arrange(is.na(aic), aic) |>
+  dplyr::left_join(
+    mc_main |> dplyr::filter(metric == "diversified_var") |> dplyr::select(family, mc_sd = sd),
+    by = "family"
+  ) |>
+  dplyr::mutate(
+    family = factor(family, levels = unique(family)),
+    lo = diversified_var - 1.96 * mc_sd, hi = diversified_var + 1.96 * mc_sd
+  )
+
+p_sensitivity <- sensitivity_plot_df |>
+  ggplot(aes(x = family, y = diversified_var)) +
+  geom_errorbar(aes(ymin = lo, ymax = hi), width = 0.25, color = brand_neutral, na.rm = TRUE) +
+  geom_point(size = 4, color = brand_highlight) +
+  scale_x_discrete(labels = scales::label_wrap(12)) +
+  scale_y_continuous(labels = eur) +
+  labs(
+    x = NULL, y = "Diversified VaR (99.9%)",
+    caption = stringr::str_wrap(paste0(
+      "Bars: 95% Monte Carlo range from ", mc_rep_main, " replications of ",
+      format(n_sim_main, big.mark = ",", scientific = FALSE),
+      " draws. The vertical axis is truncated; the additive benchmark is ",
+      eur(ref_row$additive_var), "."), 75)
+  ) +
+  theme_brand()
+
+p_sensitivity
+```
+
+**How to read the plot.** Each dot is one model's diversified VaR in euros. Each vertical bar is the range that random simulation noise alone could produce (95%) across repeated runs. Models are ordered by fit score, best on the left. The vertical axis does not start at zero, so gaps look larger than they are. The structural model has no bar because it ran once.
+
+**What the plot tells you.** The bars overlap, so the plot cannot separate the models: the differences among them are within simulation noise. Across the copulas the spread is `r pct(spread_var / ref_row$diversified_var, 1)` of the estimate. The choice among dependence models is not where the uncertainty in this analysis lies, so more effort spent on selecting a copula would buy little.
+
+The explanation for the flat result is structural, not statistical. Only one pair of the five categories carries modeled dependence, and that pair (ICT and Execution) accounts for `r pct((standalone_var_es$var_999[standalone_var_es$category == "ICT & Business Disruption"] + standalone_var_es$var_999[standalone_var_es$category == "Execution, Delivery & Process Mgmt"]) / sum(standalone_var_es$var_999), 0)` of the additive VaR. A shuffle experiment on the true process agrees: shuffling Execution against ICT, which removes their dependence entirely, changes the true diversified VaR by `r pct(abs(gt["diversified_var_999_permuted"] / gt["diversified_var_999"] - 1), 2)`. No copula on this pair could have moved the aggregate much, so the flatness of the sensitivity table follows from the design of the exercise and does not show that the result is robust.
+
+## What if the other categories are not independent?
+
+The assumption that does matter is the one never tested: that Clients & Business Practices, Internal Fraud and External Fraud move independently of each other and of ICT. @fig-stress relaxes it. All five categories go through a five-dimensional copula with one common parameter, Gaussian or Student-t with four degrees of freedom, over a grid of parameter values. The parameter is the copula's own, not a claim that loss correlations equal it.
+
+```{r}
+#| label: fig-stress
+#| fig-cap: "Diversification Benefit under Cross-Category Dependence"
+
+stress_plot_df <- dependence_stress |> dplyr::filter(!is.na(rho))
+
+p_stress <- stress_plot_df |>
+  ggplot(aes(x = rho, y = benefit_var_pct, color = copula, group = copula)) +
+  geom_hline(yintercept = stress_base$benefit_var_pct, color = brand_neutral, linetype = "dashed") +
+  annotate("text", x = Inf, y = stress_base$benefit_var_pct, label = "Base case (ICT-Execution only)",
+           hjust = 1.05, vjust = -0.6, size = 3.3, family = "Roboto", color = brand_neutral) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c("Gaussian (5-D)" = brand_accent, setNames(brand_highlight, paste0("t, df = ", stress_t_df, " (5-D)")))) +
+  scale_x_continuous(breaks = c(0, 0.1, 0.25, 0.5, 0.75)) +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1)) +
+  labs(x = "Common copula parameter across all five categories",
+       y = "Reduction in 99.9% VaR vs. additive", color = NULL) +
+  theme_brand()
+
+p_stress
+```
+
+**How to read the plot.** The horizontal axis is the strength of dependence assumed across all five categories, using one copula parameter: 0 means independent and larger values mean stronger co-movement. The vertical axis is the saving from diversification against the additive total. Two models are compared, Gaussian and Student-t, which lets extreme losses arrive together. The dashed line is the base case.
+
+**What the plot tells you.** The saving shrinks as dependence rises: from `r pct(stress_row(stress_g, 0)$benefit_var_pct, 0)` with none to `r pct(stress_row(stress_g, rho_hi)$benefit_var_pct, 0)` at a parameter of `r rho_hi` (Gaussian), and to `r pct(stress_row(stress_t, rho_hi)$benefit_var_pct, 0)` with the Student-t. The data could not test this assumption, yet it moves the saving far more than the copula family does. A board asking how much relief diversification deserves is asking about this assumption.
+
+At a parameter of `r rho_mid` the Gaussian reduction is already down to `r pct(stress_row(stress_g, rho_mid)$benefit_var_pct, 0)`. A targeted case puts the reference t copula on Clients & Business Practices and Internal Fraud alone, leaving everything else as in the base case, and gives a reduction of `r pct(stress_targeted$benefit_var_pct, 0)` against the base case's `r pct(stress_base$benefit_var_pct, 0)`. Dependence between the two largest categories alone removes more of the benefit than any choice among copula families for the ICT-Execution pair. The true benefit of `r pct(gt["benefit_var_pct"], 0)` is below the base case's `r pct(stress_base$benefit_var_pct, 0)` even though the true categories are independent apart from one pair, so the gap does not come from dependence. It comes from concentration: Clients & Business Practices is `r pct(gt_var(cbp_name) / gt["additive_var_999"], 0)` of the true additive VaR against `r pct(model_cbp_var / ref_row$additive_var, 0)` of the model's, and when one category dominates the total there is less for the others to diversify.
+
+## What if the severity tails are heavier?
+
+Extreme value methodology stays out of scope, but one scenario shows how much the lognormal assumption matters. @tbl-tail raises severity sigma for Clients & Business Practices and Internal Fraud to the upper end of their 95% intervals (`r round(sigma_ci$sigma_hi[sigma_ci$category == "Clients & Business Practices"], 2)` and `r round(sigma_ci$sigma_hi[sigma_ci$category == "Internal Fraud"], 2)`) and reruns the simulation with the same random numbers.
+
+```{r}
+#| label: tbl-tail
+#| tbl-cap: "Heavier-Tail Scenario: Severity Sigma at the Upper 95% Bound"
+
+tail_sensitivity |>
+  dplyr::mutate(
+    change_var = c("-", sprintf("%+.1f%%", 100 * (diversified_var[2] / diversified_var[1] - 1))),
+    change_ben = c("-", sprintf("%+.1f pp", 100 * (benefit_var_pct[2] - benefit_var_pct[1]))),
+    additive_var    = eur(additive_var),
+    diversified_var = eur(diversified_var),
+    benefit_var_pct = scales::percent(benefit_var_pct, accuracy = 0.1)
+  ) |>
+  dplyr::select(scenario, additive_var, diversified_var, change_var, benefit_var_pct, change_ben) |>
+  kable(
+    format    = "html",
+    col.names = c("Scenario", "Additive VaR", "Diversified VaR", "Change in Diversified VaR",
+                  "VaR Benefit", "Change in Benefit")
+  ) |>
+  kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width        = TRUE,
+    position          = "left",
+    font_size         = 13
+  )
+```
+
+**How to read the table.** Two scenarios use the same random numbers. The first uses the fitted severity spread (σ). The second raises σ for Clients & Business Practices and Internal Fraud to the top of their 95% ranges, a modest change that makes very large losses more likely. Columns show additive and diversified VaR, the change between scenarios, and the diversification saving.
+
+**What the table tells you.** Diversified VaR rises by `r pct(tail_heavy$diversified_var / tail_base$diversified_var - 1, 0)`, from `r eur_m(tail_base$diversified_var)` to `r eur_m(tail_heavy$diversified_var)`, while the saving moves only from `r pct(tail_base$benefit_var_pct, 0)` to `r pct(tail_heavy$benefit_var_pct, 0)`. A plausible shift in tail parameters changes capital far more than any dependence choice. A stable percentage does not make the euro figure right, because both the additive and the diversified totals grow together when the tails get heavier.
+
+This is the same message as the bootstrap: the tail parameters shift the level of capital far more than the copula does. Any statement of either generalizes only as far as the lognormal assumption does.

@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Reproducibility – The Diversification Question</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./uncertainty.html" rel="prev">
+<link href="./assets/images/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-f194567e5c6efeb013b28392ff62c8b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-fee303ae6e2651b1828198bac5dac9d1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-f194567e5c6efeb013b28392ff62c8b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-7a4d1d70176d107a1e293e9347671d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7a4d1d70176d107a1e293e9347671d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7a4d1d70176d107a1e293e9347671d6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./reproducibility.html">Reproducibility</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/images/logo.svg" alt="Seeking Eureka" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Synthetic Data</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dependence</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Uncertainty</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproducibility.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reproducibility</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">contents</h2>
+   
+  <ul>
+  <li><a href="#quick-start" id="toc-quick-start" class="nav-link active" data-scroll-target="#quick-start">Quick start</a></li>
+  <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment">Environment</a></li>
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link" data-scroll-target="#pipeline">Pipeline</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters and seeds</a></li>
+  <li><a href="#tests" id="toc-tests" class="nav-link" data-scroll-target="#tests">Tests</a></li>
+  <li><a href="#caching" id="toc-caching" class="nav-link" data-scroll-target="#caching">Caching</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Known limitations</a>
+  <ul class="collapse">
+  <li><a href="#repro-limits" id="toc-repro-limits" class="nav-link" data-scroll-target="#repro-limits">Limits of reproducibility</a></li>
+  <li><a href="#sec-limitations" id="toc-sec-limitations" class="nav-link" data-scroll-target="#sec-limitations">Model limitations</a></li>
+  </ul></li>
+  <li><a href="#licenses" id="toc-licenses" class="nav-link" data-scroll-target="#licenses">Licenses</a></li>
+  <li><a href="#session-info" id="toc-session-info" class="nav-link" data-scroll-target="#session-info">Session information</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Reproducibility</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">The Diversification Question: how to rerun the analysis and where the results can mislead</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every number on this site is computed from data generated by the code in <code>scripts/</code> from the settings in <code>params.yaml</code>. Nothing is downloaded during a render apart from two Google Fonts on the first run, so rendering the same commit with the same package versions gives the same results. This page explains how to rebuild the site, records the environment it was built in, and states where the results can mislead.</p>
+<section id="quick-start" class="level2">
+<h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
+<p>The code and data are in the GitHub repository <a href="https://github.com/seeking-eureka/copula-based-operational-loss-aggregation">seeking-eureka/copula-based-operational-loss-aggregation</a>. To rebuild everything from a clean copy:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/copula-based-operational-loss-aggregation</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> copula-based-operational-loss-aggregation</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span>   <span class="co"># once: install the package versions pinned in renv.lock</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> run_all.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The rendered site is written to <code>docs/</code>. <code>run_all.R</code> runs the eight scripts in <code>scripts/</code> in order, which write the CSV files in <code>data/</code> and the fitted copula in <code>models/</code>, then calls <code>quarto render</code>. A full run takes roughly 30 minutes, almost all of it in the Monte Carlo replication and the parametric bootstrap. To rerender without regenerating the data, run <code>quarto render</code> alone.</p>
+</section>
+<section id="environment" class="level2">
+<h2 class="anchored" data-anchor-id="environment">Environment</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div id="xeszucixgb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xeszucixgb table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#xeszucixgb thead, #xeszucixgb tbody, #xeszucixgb tfoot, #xeszucixgb tr, #xeszucixgb td, #xeszucixgb th {
+  border-style: none;
+}
+
+#xeszucixgb p {
+  margin: 0;
+  padding: 0;
+}
+
+#xeszucixgb .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#xeszucixgb .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#xeszucixgb .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#xeszucixgb .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#xeszucixgb .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#xeszucixgb .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#xeszucixgb .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#xeszucixgb .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#xeszucixgb .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#xeszucixgb .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#xeszucixgb .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#xeszucixgb .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#xeszucixgb .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#xeszucixgb .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#xeszucixgb .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xeszucixgb .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#xeszucixgb .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#xeszucixgb .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#xeszucixgb .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xeszucixgb .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#xeszucixgb .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xeszucixgb .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#xeszucixgb .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xeszucixgb .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#xeszucixgb .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#xeszucixgb .gt_left {
+  text-align: left;
+}
+
+#xeszucixgb .gt_center {
+  text-align: center;
+}
+
+#xeszucixgb .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#xeszucixgb .gt_font_normal {
+  font-weight: normal;
+}
+
+#xeszucixgb .gt_font_bold {
+  font-weight: bold;
+}
+
+#xeszucixgb .gt_font_italic {
+  font-style: italic;
+}
+
+#xeszucixgb .gt_super {
+  font-size: 65%;
+}
+
+#xeszucixgb .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#xeszucixgb .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#xeszucixgb .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#xeszucixgb .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#xeszucixgb .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#xeszucixgb .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#xeszucixgb .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#xeszucixgb .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#xeszucixgb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Item" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Item</th>
+<th id="Value" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Value</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">R</td>
+<td class="gt_row gt_left" headers="Value">R version 4.5.2 (2025-10-31)</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">Platform</td>
+<td class="gt_row gt_left" headers="Value">aarch64-apple-darwin20</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">Quarto</td>
+<td class="gt_row gt_left" headers="Value">1.8.26</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">Packages</td>
+<td class="gt_row gt_left" headers="Value">In sync with renv.lock</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">copula</td>
+<td class="gt_row gt_left" headers="Value">1.1.7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Item">VineCopula</td>
+<td class="gt_row gt_left" headers="Value">2.6.1</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Item">fitdistrplus</td>
+<td class="gt_row gt_left" headers="Value">1.2.6</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one piece of software this page was built with, and its version. The “Packages” row says whether the R packages installed on this machine match the versions pinned in the lock file, <code>renv.lock</code>. The last three rows are the main statistical packages that the dependence modeling relies on. The first rows give R, the operating system and Quarto.</p>
+<p><strong>What the table tells you.</strong> If your versions match these and the packages are in sync, rebuilding the project should give the same numbers. If they differ, small differences in the results may come from the software rather than the analysis. The 99.9% tail figures are the most sensitive, because they depend on rare simulated events and on floating-point arithmetic.</p>
+</section>
+<section id="pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="pipeline">Pipeline</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 46%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Main outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>scripts/generate_losses.R</code></td>
+<td style="text-align: left;">Simulates ten years of monthly losses for five categories with one contagion channel</td>
+<td style="text-align: left;"><code>loss_events.csv</code>, <code>monthly_category_losses.csv</code>, <code>annual_category_losses.csv</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>scripts/fit_copulas.R</code></td>
+<td style="text-align: left;">Fits marginals and candidate copulas to the ICT-Execution pair, runs dependence tests</td>
+<td style="text-align: left;"><code>marginal_fits.csv</code>, <code>copula_aic.csv</code>, <code>models/best_copula_fit.rds</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>scripts/joint_simulation.R</code></td>
+<td style="text-align: left;">Simulates the joint annual loss under each dependence model and repeats it to measure Monte Carlo error</td>
+<td style="text-align: left;"><code>var_comparison.csv</code>, <code>mc_error.csv</code>, <code>standalone_var_es.csv</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>scripts/common_shock_model.R</code></td>
+<td style="text-align: left;">Fits and simulates the monthly structural model of the contagion mechanism</td>
+<td style="text-align: left;"><code>common_shock_params.csv</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>scripts/ground_truth.R</code></td>
+<td style="text-align: left;">Simulates the true generating process over two million years</td>
+<td style="text-align: left;"><code>ground_truth.csv</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>scripts/parameter_bootstrap.R</code></td>
+<td style="text-align: left;">Refits everything on repeated ten-year histories</td>
+<td style="text-align: left;"><code>param_bootstrap.csv</code>, <code>param_bootstrap_summary.csv</code>, <code>sigma_ci.csv</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>scripts/dependence_stress.R</code></td>
+<td style="text-align: left;">Puts a five-dimensional copula across all categories</td>
+<td style="text-align: left;"><code>dependence_stress.csv</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>scripts/tail_sensitivity.R</code></td>
+<td style="text-align: left;">Reruns the simulation with heavier severity tails</td>
+<td style="text-align: left;"><code>tail_sensitivity.csv</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>R/00_setup.R</code></td>
+<td style="text-align: left;">Loads packages, registers fonts, sets the plot theme, palettes and formatting helpers</td>
+<td style="text-align: left;">Helper functions, palettes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>R/01_data.R</code></td>
+<td style="text-align: left;">Reads the pipeline outputs from <code>data/</code></td>
+<td style="text-align: left;">One data frame per CSV</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>R/02_key_numbers.R</code></td>
+<td style="text-align: left;">Derives every number quoted in the prose</td>
+<td style="text-align: left;">Key-number objects</td>
+</tr>
+</tbody>
+</table>
+<p>Each page sources the three <code>R/</code> scripts in a hidden first chunk, so every page works from the same objects. Each script depends on objects from the one before it, so sourcing a later script on its own in a fresh session fails. The pipeline scripts share helper functions in <code>R/sim_helpers.R</code> and read settings through <code>R/params.R</code>.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>The data are synthetic. <code>scripts/generate_losses.R</code> simulates them from the generator settings in <code>params.yaml</code> (the five categories’ event rates and severity parameters, the contagion channel and the number of years), so every input to the analysis can be regenerated from code in this repository. The generated files are committed to <code>data/</code> so a reader can render the site without rerunning the pipeline.</p>
+<p>The checksums below identify the exact files used in this render. A different checksum means a different file.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="pdrwsvfeua" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pdrwsvfeua table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#pdrwsvfeua thead, #pdrwsvfeua tbody, #pdrwsvfeua tfoot, #pdrwsvfeua tr, #pdrwsvfeua td, #pdrwsvfeua th {
+  border-style: none;
+}
+
+#pdrwsvfeua p {
+  margin: 0;
+  padding: 0;
+}
+
+#pdrwsvfeua .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#pdrwsvfeua .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#pdrwsvfeua .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#pdrwsvfeua .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#pdrwsvfeua .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#pdrwsvfeua .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#pdrwsvfeua .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#pdrwsvfeua .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#pdrwsvfeua .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#pdrwsvfeua .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#pdrwsvfeua .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#pdrwsvfeua .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#pdrwsvfeua .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#pdrwsvfeua .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#pdrwsvfeua .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pdrwsvfeua .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#pdrwsvfeua .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#pdrwsvfeua .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#pdrwsvfeua .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pdrwsvfeua .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#pdrwsvfeua .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pdrwsvfeua .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#pdrwsvfeua .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pdrwsvfeua .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#pdrwsvfeua .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#pdrwsvfeua .gt_left {
+  text-align: left;
+}
+
+#pdrwsvfeua .gt_center {
+  text-align: center;
+}
+
+#pdrwsvfeua .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#pdrwsvfeua .gt_font_normal {
+  font-weight: normal;
+}
+
+#pdrwsvfeua .gt_font_bold {
+  font-weight: bold;
+}
+
+#pdrwsvfeua .gt_font_italic {
+  font-style: italic;
+}
+
+#pdrwsvfeua .gt_super {
+  font-size: 65%;
+}
+
+#pdrwsvfeua .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#pdrwsvfeua .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#pdrwsvfeua .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#pdrwsvfeua .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#pdrwsvfeua .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#pdrwsvfeua .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#pdrwsvfeua .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#pdrwsvfeua .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#pdrwsvfeua div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="File" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">File</th>
+<th id="Size-(MB)" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Size (MB)</th>
+<th id="MD5" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">MD5</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">annual_category_losses.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">c9dace4b698dfb0a983ae6006fe664b0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">common_shock_params.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">ed3e0b3c237fa234172d185a2c4cdfae</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">copula_aic.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">b462af2331d7c714381c13eb601425a6</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">copula_overlay.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.05</td>
+<td class="gt_row gt_left" headers="MD5">48566ffbd8e43d57d6bef405ae2fad64</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">dependence_stress.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">6b352116cf2e665e72f089fbac3b48f7</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">dependence_test.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">256127498869ff37de2ab3abc857cff9</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">ground_truth.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">33e52c60613b6811472ef3d8c52d2512</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">joint_sim.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">5.35</td>
+<td class="gt_row gt_left" headers="MD5">6b4e096cd1dc7aa20f975b71aa85cbb5</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">loss_events.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.09</td>
+<td class="gt_row gt_left" headers="MD5">9194a6b32d632a01382c2c6a102cd0da</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">marginal_fits.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">2dfce0e1321978fca5c70d2ee70cab0a</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">mc_error.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.01</td>
+<td class="gt_row gt_left" headers="MD5">315738e4e6535412bcfa3b1d901eba2e</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">monthly_category_losses.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.03</td>
+<td class="gt_row gt_left" headers="MD5">ecd334f0b98c9389845ddf85dcea9688</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">param_bootstrap.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.47</td>
+<td class="gt_row gt_left" headers="MD5">3f0ee57ac536c038d013687405684a08</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">param_bootstrap_summary.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">440368e98e5cb30392d30ed56d0736de</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">pseudo_obs.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">e30ae2a48ca1c16a2daced85608124c6</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">reference_copula.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">c132af76c3faf9080726c41ffec406fe</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">sigma_ci.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">624284dab35eb11992dd907f9d2ea372</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">standalone_var_es.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">60b0a7a1865ac9944225d1f605b6c901</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">tail_sensitivity.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">1cc735648e70221d61c36f604458f91d</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="File">var_comparison.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">46b54d1c7211bbac3f187df720e854f6</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="File">vine_check.csv</td>
+<td class="gt_row gt_right" headers="Size-(MB)">0.00</td>
+<td class="gt_row gt_left" headers="MD5">36e45b2f51eb7dae07850b756e50a5ca</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one of the 21 data files the pipeline writes, with its size in megabytes. The MD5 column is a checksum: a short fingerprint computed from the file’s exact contents, so changing even one character gives a completely different fingerprint. The files are generated by the scripts from the settings in <code>params.yaml</code>.</p>
+<p><strong>What the table tells you.</strong> Anyone rerunning the analysis can compute the same checksums on their copies. If every fingerprint matches, they are working from identical inputs. A mismatch means a file differs, and any difference in results should be traced to that file first. Matching files across machines also confirm that the random number generator behaved identically.</p>
+</section>
+<section id="parameters" class="level2">
+<h2 class="anchored" data-anchor-id="parameters">Parameters and seeds</h2>
+<p>All assumptions live in <code>params.yaml</code>, each labelled as an assumption or a method choice, with the range a reader might reasonably use. Every random stream is seeded explicitly: <code>set.seed(seed)</code> with the <code>seed</code> value from <code>params.yaml</code> at the start of each pipeline script, and <code>seed + b</code> for bootstrap replicate <code>b</code>. Results do not depend on the number of cores or on the order in which the scripts run, provided each script’s inputs are unchanged.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>params.yaml
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Single source of truth for every simulator and analysis setting.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># status values:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   assumption   chosen for plausibility; not calibrated to any real loss data</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   method       a methodological choice (run size, grid, threshold), not an</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#                assumption about the world</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># All loss figures are synthetic, in EUR. Replace the `generator` block with</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># estimates from NexaCore's own loss database in a real engagement.</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Changing a value here changes results: rerun `Rscript run_all.R`.</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">seed</span><span class="kw">:</span><span class="at"> </span><span class="dv">42</span><span class="co">                       # base seed for every script (bootstrap uses seed + replicate number)</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">status_seed</span><span class="kw">:</span><span class="at"> method</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------------------------------------------------------------</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Generator: the TRUE data-generating process (generate_losses.R, ground_truth.R)</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------------------------------------------------------------</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">generator</span><span class="kw">:</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> assumption</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span><span class="co">                  # history length; range 5 - 20</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">  # Row order matters: it fixes the random-number stream.</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">categories</span><span class="kw">:</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">"Internal Fraud"</span><span class="kw">:</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">lambda_annual</span><span class="kw">:</span><span class="at"> </span><span class="dv">8</span><span class="co">         # events per year; range 4 - 15</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_median</span><span class="kw">:</span><span class="at"> </span><span class="dv">50000</span><span class="co">   # EUR; lognormal median</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_sigma</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.2</span><span class="co">      # lognormal sdlog; range 0.8 - 1.6</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">"External Fraud"</span><span class="kw">:</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">lambda_annual</span><span class="kw">:</span><span class="at"> </span><span class="dv">40</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_median</span><span class="kw">:</span><span class="at"> </span><span class="dv">2000</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_sigma</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.9</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">"ICT &amp; Business Disruption"</span><span class="kw">:</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">lambda_annual</span><span class="kw">:</span><span class="at"> </span><span class="dv">15</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_median</span><span class="kw">:</span><span class="at"> </span><span class="dv">80000</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_sigma</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">"Execution, Delivery &amp; Process Mgmt"</span><span class="kw">:</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">lambda_annual</span><span class="kw">:</span><span class="at"> </span><span class="dv">60</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_median</span><span class="kw">:</span><span class="at"> </span><span class="dv">5000</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_sigma</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.8</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">"Clients &amp; Business Practices"</span><span class="kw">:</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">lambda_annual</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_median</span><span class="kw">:</span><span class="at"> </span><span class="dv">150000</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">severity_sigma</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.3</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">contagion</span><span class="kw">:</span><span class="co">                   # ICT event in a month -&gt; extra Execution events and higher severity that month</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">extra_lambda</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="co">            # additional Execution events per contagion month; range 1 - 6</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">severity_multiplier</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.4</span><span class="co">   # applied to ALL Execution severities that month; range 1.1 - 2.0</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------------------------------------------------------------</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Analysis settings</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------------------------------------------------------------</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="fu">var_level</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.999</span><span class="co">               # VaR / Expected Shortfall confidence level</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="fu">status_var_level</span><span class="kw">:</span><span class="at"> assumption</span><span class="co">   # internal risk-appetite choice; 0.999 mirrors the Basel convention</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="fu">fitting</span><span class="kw">:</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> method</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">t_df_grid</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">2</span><span class="kw">,</span><span class="at"> </span><span class="dv">4</span><span class="kw">,</span><span class="at"> </span><span class="dv">6</span><span class="kw">,</span><span class="at"> </span><span class="dv">10</span><span class="kw">,</span><span class="at"> </span><span class="dv">20</span><span class="kw">]</span><span class="co"> # t-copula degrees of freedom searched (each charged 2 parameters in AIC)</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">dispersion_threshold</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.2</span><span class="co">    # variance/mean above which a negative binomial count model is also fitted</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">reference_family</span><span class="kw">:</span><span class="at"> t</span><span class="co">          # reference case = best-ranked t copula (AIC itself prefers independence)</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="fu">joint_simulation</span><span class="kw">:</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> method</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_sim_main</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000000</span><span class="co">          # draws in the main run</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">chunk_size</span><span class="kw">:</span><span class="at"> </span><span class="dv">100000</span><span class="co">           # marginal-simulation chunk (memory only; does not change results)</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">mc_replication</span><span class="kw">:</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">small</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">n_sim</span><span class="kw">:</span><span class="at"> </span><span class="dv">50000</span><span class="kw">,</span><span class="at">   </span><span class="fu">n_rep</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span><span class="kw">}</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">large</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="fu">n_sim</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000000</span><span class="kw">,</span><span class="at"> </span><span class="fu">n_rep</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span><span class="kw">}</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="fu">common_shock</span><span class="kw">:</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> method</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_sim</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000000</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="fu">ground_truth</span><span class="kw">:</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> method</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">2000000</span><span class="co">             # simulated years of the true process</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">chunk_years</span><span class="kw">:</span><span class="at"> </span><span class="dv">100000</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">kendall_subsample</span><span class="kw">:</span><span class="at"> </span><span class="dv">20000</span><span class="co">     # Kendall's tau is O(n^2) in base R, so computed on the first 20,000 years</span></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="fu">bootstrap</span><span class="kw">:</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> method</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_boot</span><span class="kw">:</span><span class="at"> </span><span class="dv">500</span><span class="co">                  # replicates</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_sim</span><span class="kw">:</span><span class="at"> </span><span class="dv">50000</span><span class="co">                 # joint-simulation draws per replicate</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="fu">dependence_stress</span><span class="kw">:</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> assumption</span><span class="co">           # the parameter grid is a stress range, not an estimate</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_sim</span><span class="kw">:</span><span class="at"> </span><span class="dv">500000</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">rho_grid</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="dv">0</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.1</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.25</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.5</span><span class="kw">,</span><span class="at"> </span><span class="fl">0.75</span><span class="kw">]</span></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">t_df</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="fu">tail_sensitivity</span><span class="kw">:</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">status</span><span class="kw">:</span><span class="at"> method</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">n_sim</span><span class="kw">:</span><span class="at"> </span><span class="dv">1000000</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">heavy_categories</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">"Clients &amp; Business Practices"</span><span class="kw">,</span><span class="at"> </span><span class="st">"Internal Fraud"</span><span class="kw">]</span><span class="co">   # sigma raised to its upper 95% bound</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="tests" class="level2">
+<h2 class="anchored" data-anchor-id="tests">Tests</h2>
+<p>Core functions are covered by <code>testthat</code> tests in <code>tests/testthat/</code>: parameter validation, the compound-loss simulator, the conditional-inverse copula samplers, the capital metrics, and consistency checks on the pipeline outputs. Run them with <code>Rscript -e "testthat::test_dir('tests/testthat')"</code>. The table shows the result of running them during this render.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="cswffkurop" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#cswffkurop table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#cswffkurop thead, #cswffkurop tbody, #cswffkurop tfoot, #cswffkurop tr, #cswffkurop td, #cswffkurop th {
+  border-style: none;
+}
+
+#cswffkurop p {
+  margin: 0;
+  padding: 0;
+}
+
+#cswffkurop .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#cswffkurop .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#cswffkurop .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#cswffkurop .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#cswffkurop .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#cswffkurop .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cswffkurop .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#cswffkurop .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#cswffkurop .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#cswffkurop .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#cswffkurop .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#cswffkurop .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#cswffkurop .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#cswffkurop .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#cswffkurop .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#cswffkurop .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#cswffkurop .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#cswffkurop .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#cswffkurop .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cswffkurop .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#cswffkurop .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#cswffkurop .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#cswffkurop .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cswffkurop .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#cswffkurop .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#cswffkurop .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cswffkurop .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cswffkurop .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#cswffkurop .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cswffkurop .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#cswffkurop .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#cswffkurop .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#cswffkurop .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cswffkurop .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#cswffkurop .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#cswffkurop .gt_left {
+  text-align: left;
+}
+
+#cswffkurop .gt_center {
+  text-align: center;
+}
+
+#cswffkurop .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#cswffkurop .gt_font_normal {
+  font-weight: normal;
+}
+
+#cswffkurop .gt_font_bold {
+  font-weight: bold;
+}
+
+#cswffkurop .gt_font_italic {
+  font-style: italic;
+}
+
+#cswffkurop .gt_super {
+  font-size: 65%;
+}
+
+#cswffkurop .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#cswffkurop .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#cswffkurop .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#cswffkurop .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#cswffkurop .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#cswffkurop .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#cswffkurop .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#cswffkurop .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#cswffkurop div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Test-file" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Test file</th>
+<th id="Tests" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Tests</th>
+<th id="Expectations" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Expectations</th>
+<th id="Failed" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Failed</th>
+<th id="Errors" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Errors</th>
+<th id="Skipped" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Skipped</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Test-file">test-copula-sampling.R</td>
+<td class="gt_row gt_right" headers="Tests">7</td>
+<td class="gt_row gt_right" headers="Expectations">16</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Test-file">test-evaluation.R</td>
+<td class="gt_row gt_right" headers="Tests">3</td>
+<td class="gt_row gt_right" headers="Expectations">14</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Test-file">test-params.R</td>
+<td class="gt_row gt_right" headers="Tests">3</td>
+<td class="gt_row gt_right" headers="Expectations">10</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Test-file">test-pipeline-outputs.R</td>
+<td class="gt_row gt_right" headers="Tests">5</td>
+<td class="gt_row gt_right" headers="Expectations">18</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Test-file">test-simulation.R</td>
+<td class="gt_row gt_right" headers="Tests">8</td>
+<td class="gt_row gt_right" headers="Expectations">13</td>
+<td class="gt_row gt_right" headers="Failed">0</td>
+<td class="gt_row gt_right" headers="Errors">0</td>
+<td class="gt_row gt_right" headers="Skipped">0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><strong>How to read the table.</strong> Each row is one file of automated tests. “Tests” counts the test blocks in the file, and “Expectations” counts the individual checks inside them. The last three columns count checks that failed, stopped with an error, or were skipped. The table is produced by running the tests during this render, not typed in.</p>
+<p><strong>What the table tells you.</strong> Across 26 tests, 0 failed, 0 raised an error and 0 were skipped. A skip would mean a test could not run, most often because a data file it checks is absent. Passing tests show that the code does what it says, not that the model is right; the <a href="./uncertainty.html">Uncertainty</a> page assesses that.</p>
+</section>
+<section id="caching" class="level2">
+<h2 class="anchored" data-anchor-id="caching">Caching</h2>
+<ul>
+<li><strong>Pipeline outputs (<code>data/</code>, <code>models/</code>).</strong> Each script in <code>scripts/</code> writes its outputs here and the pages only read them. They change only when a script is rerun, and they are committed to git. To force a rebuild, run <code>Rscript run_all.R</code>.</li>
+<li><strong>Quarto freeze (<code>_freeze/</code>).</strong> <code>_quarto.yml</code> sets <code>freeze: auto</code>, so a full <code>quarto render</code> re-executes a page only when that page’s <code>.qmd</code> file changes. Edits to the <code>R/</code> scripts or to the files in <code>data/</code> do not count as a change. After editing a script or regenerating the data, render each page explicitly (for example <code>quarto render index.qmd</code>), because Quarto always executes a page that is rendered on its own. This page sets <code>freeze: false</code> so the checksums, tests and environment are always current. <code>_freeze/</code> is not committed.</li>
+</ul>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Known limitations</h2>
+<section id="repro-limits" class="level3">
+<h3 class="anchored" data-anchor-id="repro-limits">Limits of reproducibility</h3>
+<ul>
+<li>Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits, and the 99.9% tail estimates are sensitive to them.</li>
+<li>R’s random number generator and the <code>copula</code> sampling routines can change between versions, which changes every simulated figure. The package versions pinned in <code>renv.lock</code> guard against this.</li>
+<li><code>showtext</code> fetches the Roboto and Space Mono fonts from Google Fonts on the first render. Without network access, remove the font family arguments from <code>theme_brand()</code> in <code>R/00_setup.R</code>; the numbers are unaffected.</li>
+<li>Quarto versions affect rendering, not the numbers.</li>
+</ul>
+</section>
+<section id="sec-limitations" class="level3">
+<h3 class="anchored" data-anchor-id="sec-limitations">Model limitations</h3>
+<ol type="1">
+<li><strong>Ten years of annual data.</strong> Dependence between categories cannot be separated from independence at this sample size, and the marginal tail parameters carry wide intervals. This affects every capital figure and is quantified on the <a href="./uncertainty.html">Uncertainty</a> page.</li>
+<li><strong>Lognormal severities.</strong> There is no extreme value treatment of the tail, so every capital figure is conditional on that choice. Heavier tails raise diversified VaR far more than any copula choice does.</li>
+<li><strong>One engineered dependence channel.</strong> Only ICT and Execution are dependent by construction, and that pair is modeled. Dependence between the other categories is untested in the data and enters only through the stress test.</li>
+<li><strong>Synthetic data.</strong> The generating process is known, which allows the truth check, but real losses carry reporting thresholds, delayed recognition, clustered events and non-stationarity that this generator omits.</li>
+<li><strong>Internal economic capital only.</strong> Regulatory capital for an EU credit institution comes from the Standardised Measurement Approach under CRR3, which has no dependence element, so none of these figures is a Pillar 1 number.</li>
+</ol>
+<p>What would change the conclusions:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">If</th>
+<th style="text-align: left;">Then</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Longer loss histories were available</td>
+<td style="text-align: left;">The marginal tail intervals narrow and the gap to the truth becomes easier to judge; dependence tests gain power</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Severity tails were heavier than lognormal</td>
+<td style="text-align: left;">Diversified VaR rises sharply, as the <a href="./uncertainty.html#what-if-the-severity-tails-are-heavier">heavier-tail scenario</a> shows for a modest change in sigma</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Categories other than ICT and Execution were dependent</td>
+<td style="text-align: left;">The diversification benefit falls below the base case, as the <a href="./uncertainty.html#what-if-the-other-categories-are-not-independent">stress test</a> shows</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Losses were dependent through severity as well as through event counts</td>
+<td style="text-align: left;">A tail-dependent copula would have a mechanism behind it, and the family choice could matter more</td>
+</tr>
+</tbody>
+</table>
+<p>What real client data would replace:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Synthetic input</th>
+<th style="text-align: left;">Real-data replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Event rates and severity parameters per category</td>
+<td style="text-align: left;">Internal loss database, with external data for tail categories, adjusted for collection thresholds</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contagion from ICT to Execution</td>
+<td style="text-align: left;">Event-level incident linkage between systems outages and process failures</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ten years of monthly history</td>
+<td style="text-align: left;">The institution’s actual history, usually shorter and with reporting gaps</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ground truth</td>
+<td style="text-align: left;">None; the truth check is available only for synthetic data</td>
+</tr>
+</tbody>
+</table>
+<p>The results should be used to show how large the uncertainty around a diversification claim is and where modeling effort pays off. They should not be used as a capital number, as evidence that the copula family is irrelevant for other portfolios, or as a regulatory filing.</p>
+</section>
+</section>
+<section id="licenses" class="level2">
+<h2 class="anchored" data-anchor-id="licenses">Licenses</h2>
+<p>The code on this site is released under the <a href="./license.html">MIT License</a>. The data are generated by that code and carry the same license. The third-party software keeps its own terms, as stated in each package’s <code>DESCRIPTION</code> file on <a href="https://cran.r-project.org/">CRAN</a>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=copula">copula</a></td>
+<td style="text-align: left;">GPL (&gt;= 3)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=VineCopula">VineCopula</a></td>
+<td style="text-align: left;">GPL (&gt;= 2)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=fitdistrplus">fitdistrplus</a></td>
+<td style="text-align: left;">GPL (&gt;= 2)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=sysfonts">sysfonts</a>, <a href="https://cran.r-project.org/package=sessioninfo">sessioninfo</a></td>
+<td style="text-align: left;">GPL-2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=showtext">showtext</a></td>
+<td style="text-align: left;">Apache License (&gt;= 2.0)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=tidyverse">tidyverse</a>, <a href="https://cran.r-project.org/package=kableExtra">kableExtra</a>, <a href="https://cran.r-project.org/package=gt">gt</a>, <a href="https://cran.r-project.org/package=plotly">plotly</a>, <a href="https://cran.r-project.org/package=testthat">testthat</a>, <a href="https://cran.r-project.org/package=renv">renv</a></td>
+<td style="text-align: left;">MIT</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://cran.r-project.org/package=yaml">yaml</a></td>
+<td style="text-align: left;">BSD 3-clause</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://github.com/google/fonts/blob/main/ofl/roboto/OFL.txt">Roboto</a></td>
+<td style="text-align: left;">SIL Open Font License 1.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://github.com/google/fonts/blob/main/ofl/spacemono/OFL.txt">Space Mono</a></td>
+<td style="text-align: left;">SIL Open Font License 1.1</td>
+</tr>
+</tbody>
+</table>
+<p>The GPL packages are loaded at render time and are not redistributed in this repository.</p>
+</section>
+<section id="session-info" class="level2">
+<h2 class="anchored" data-anchor-id="session-info">Session information</h2>
+<p>The site was built with R and Quarto. The analysis loads <code>copula</code>, <code>VineCopula</code> and <code>fitdistrplus</code> for the dependence modeling, and <code>tidyverse</code>, <code>kableExtra</code>, <code>plotly</code>, <code>scales</code> and <code>showtext</code> for data handling and presentation, and also calls <code>gt</code>, <code>yaml</code> and <code>testthat</code>. Package versions are pinned in <code>renv.lock</code>; run <code>renv::restore()</code> to install them.</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Full R session information
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; ─ Session info ───────────────────────────────────────────────────────────────
+#&gt;  setting  value
+#&gt;  version  R version 4.5.2 (2025-10-31)
+#&gt;  os       macOS Tahoe 26.6.2
+#&gt;  system   aarch64, darwin20
+#&gt;  ui       X11
+#&gt;  language (EN)
+#&gt;  collate  C.UTF-8
+#&gt;  ctype    C.UTF-8
+#&gt;  tz       America/Los_Angeles
+#&gt;  date     2026-12-11
+#&gt;  pandoc   3.6.3 @ /Applications/quarto/bin/tools/ (via rmarkdown)
+#&gt;  quarto   1.8.26 @ /usr/local/bin/quarto
+#&gt; 
+#&gt; ─ Packages ───────────────────────────────────────────────────────────────────
+#&gt;  ! package      * version    date (UTC) lib source
+#&gt;  P ADGofTest      0.3        2011-12-28 [?] CRAN (R 4.5.0)
+#&gt;  P bit            4.6.0      2025-03-06 [?] CRAN (R 4.5.0)
+#&gt;  P bit64          4.8.2      2026-05-19 [?] CRAN (R 4.5.2)
+#&gt;  P brio           1.1.5      2024-04-24 [?] CRAN (R 4.5.0)
+#&gt;  P cli            3.6.6      2026-04-09 [?] CRAN (R 4.5.2)
+#&gt;  P cluster        2.1.8.1    2025-03-12 [?] CRAN (R 4.5.2)
+#&gt;  P copula       * 1.1-7      2026-02-20 [?] CRAN (R 4.5.2)
+#&gt;  P crayon         1.5.3      2024-06-20 [?] CRAN (R 4.5.0)
+#&gt;  P curl           8.0.0      2026-08-25 [?] CRAN (R 4.5.2)
+#&gt;  P data.table     1.18.6.1   2026-08-24 [?] CRAN (R 4.5.2)
+#&gt;  P desc           1.4.3      2023-12-10 [?] CRAN (R 4.5.0)
+#&gt;  P digest         0.6.39     2025-11-19 [?] CRAN (R 4.5.2)
+#&gt;  P dplyr        * 1.2.1      2026-04-03 [?] CRAN (R 4.5.2)
+#&gt;  P evaluate       1.0.5      2025-08-27 [?] CRAN (R 4.5.0)
+#&gt;  P farver         2.1.2      2024-05-13 [?] CRAN (R 4.5.0)
+#&gt;  P fastmap        1.2.0      2024-05-15 [?] CRAN (R 4.5.0)
+#&gt;  P fitdistrplus * 1.2-6      2026-01-24 [?] CRAN (R 4.5.2)
+#&gt;  P forcats      * 1.0.1      2025-09-25 [?] CRAN (R 4.5.0)
+#&gt;  P fs             2.1.0      2026-04-18 [?] CRAN (R 4.5.2)
+#&gt;  P generics       0.1.4      2025-05-09 [?] CRAN (R 4.5.0)
+#&gt;  P ggplot2      * 4.0.4      2026-11-14 [?] CRAN (R 4.5.2)
+#&gt;  P glue           1.8.1      2026-04-17 [?] CRAN (R 4.5.2)
+#&gt;  P gsl            2.1-9      2025-11-10 [?] CRAN (R 4.5.0)
+#&gt;  P gt             1.4.0      2026-10-15 [?] CRAN (R 4.5.2)
+#&gt;  P gtable         0.3.6      2024-10-25 [?] CRAN (R 4.5.0)
+#&gt;  P hms            1.1.4      2025-10-17 [?] CRAN (R 4.5.0)
+#&gt;  P htmltools      0.5.9      2025-12-04 [?] CRAN (R 4.5.2)
+#&gt;  P htmlwidgets    1.6.4      2023-12-06 [?] CRAN (R 4.5.0)
+#&gt;  P httr           1.4.9      2026-09-01 [?] CRAN (R 4.5.2)
+#&gt;  P jsonlite       2.0.0      2025-03-27 [?] CRAN (R 4.5.0)
+#&gt;  P kableExtra   * 1.4.0      2024-01-24 [?] CRAN (R 4.5.2)
+#&gt;  P knitr        * 1.50       2025-03-16 [?] CRAN (R 4.5.0)
+#&gt;  P lattice        0.22-7     2025-04-02 [?] CRAN (R 4.5.2)
+#&gt;  P lazyeval       0.2.2      2019-03-15 [?] CRAN (R 4.5.0)
+#&gt;  P lifecycle      1.0.5      2026-01-08 [?] CRAN (R 4.5.2)
+#&gt;  P lubridate    * 1.9.4      2024-12-08 [?] CRAN (R 4.5.0)
+#&gt;  P magrittr       2.0.5      2026-04-04 [?] CRAN (R 4.5.2)
+#&gt;  P MASS         * 7.3-65     2025-02-28 [?] CRAN (R 4.5.2)
+#&gt;  P Matrix         1.7-4      2025-08-28 [?] CRAN (R 4.5.2)
+#&gt;  P mvtnorm        1.3-3      2025-01-10 [?] CRAN (R 4.5.0)
+#&gt;  P numDeriv       2016.8-1.1 2019-06-06 [?] CRAN (R 4.5.0)
+#&gt;  P otel           0.2.0      2025-08-29 [?] CRAN (R 4.5.0)
+#&gt;  P pcaPP          2.0-5      2024-08-19 [?] CRAN (R 4.5.0)
+#&gt;  P pillar         1.11.1     2025-09-17 [?] CRAN (R 4.5.0)
+#&gt;  P pkgconfig      2.0.3      2019-09-22 [?] CRAN (R 4.5.0)
+#&gt;  P pkgload        1.5.3      2026-06-15 [?] CRAN (R 4.5.2)
+#&gt;  P plotly       * 4.11.0     2025-06-19 [?] CRAN (R 4.5.0)
+#&gt;  P pspline        1.0-21     2024-12-11 [?] CRAN (R 4.5.0)
+#&gt;  P purrr        * 1.2.2      2026-04-10 [?] CRAN (R 4.5.2)
+#&gt;  P R6             2.6.1      2025-02-15 [?] CRAN (R 4.5.0)
+#&gt;  P RColorBrewer   1.1-3      2022-04-03 [?] CRAN (R 4.5.0)
+#&gt;  P readr        * 2.1.5      2024-01-10 [?] CRAN (R 4.5.0)
+#&gt;    renv           1.3.1      2026-10-06 [1] CRAN (R 4.5.2)
+#&gt;  P rlang          1.3.0      2026-07-05 [?] CRAN (R 4.5.2)
+#&gt;  P rmarkdown      2.30       2025-09-28 [?] CRAN (R 4.5.0)
+#&gt;  P rprojroot      2.1.1      2025-08-26 [?] CRAN (R 4.5.0)
+#&gt;  P rstudioapi     0.19.0     2026-06-11 [?] CRAN (R 4.5.2)
+#&gt;  P S7             0.2.2      2026-04-22 [?] CRAN (R 4.5.2)
+#&gt;  P sass           0.4.10     2025-04-11 [?] CRAN (R 4.5.0)
+#&gt;  P scales       * 1.4.0      2025-04-24 [?] CRAN (R 4.5.0)
+#&gt;  P sessioninfo  * 1.2.3      2025-02-05 [?] CRAN (R 4.5.2)
+#&gt;  P showtext     * 0.9-7      2024-03-02 [?] CRAN (R 4.5.0)
+#&gt;  P showtextdb   * 3.0        2020-06-04 [?] CRAN (R 4.5.0)
+#&gt;  P stabledist     0.7-2      2024-08-17 [?] CRAN (R 4.5.0)
+#&gt;  P stringi        1.8.7      2025-03-27 [?] CRAN (R 4.5.2)
+#&gt;  P stringr      * 1.6.0      2025-11-04 [?] CRAN (R 4.5.0)
+#&gt;  P survival     * 3.8-6      2026-01-16 [?] CRAN (R 4.5.2)
+#&gt;  P svglite        2.2.2      2025-10-21 [?] CRAN (R 4.5.0)
+#&gt;  P sysfonts     * 0.8.9      2024-03-02 [?] CRAN (R 4.5.0)
+#&gt;  P systemfonts    1.3.1      2025-10-01 [?] CRAN (R 4.5.0)
+#&gt;  P testthat     * 3.3.2      2026-01-11 [?] CRAN (R 4.5.2)
+#&gt;  P textshaping    1.0.4      2025-10-10 [?] CRAN (R 4.5.0)
+#&gt;  P tibble       * 3.3.1      2026-01-11 [?] CRAN (R 4.5.2)
+#&gt;  P tidyr        * 1.3.1      2024-01-24 [?] CRAN (R 4.5.0)
+#&gt;  P tidyselect     1.2.1      2024-03-11 [?] CRAN (R 4.5.0)
+#&gt;  P tidyverse    * 2.0.0      2023-02-22 [?] CRAN (R 4.5.0)
+#&gt;  P timechange     0.3.0      2024-01-18 [?] CRAN (R 4.5.0)
+#&gt;  P tzdb           0.5.0      2025-03-15 [?] CRAN (R 4.5.0)
+#&gt;  P vctrs          0.7.3      2026-04-11 [?] CRAN (R 4.5.2)
+#&gt;  P VineCopula   * 2.6.1      2025-03-24 [?] CRAN (R 4.5.0)
+#&gt;  P viridisLite    0.4.3      2026-02-04 [?] CRAN (R 4.5.2)
+#&gt;  P vroom          1.6.6      2025-09-19 [?] CRAN (R 4.5.0)
+#&gt;  P waldo          0.6.2      2025-07-11 [?] CRAN (R 4.5.0)
+#&gt;  P withr          3.0.3      2026-06-19 [?] CRAN (R 4.5.2)
+#&gt;  P xfun           0.54       2025-10-30 [?] CRAN (R 4.5.0)
+#&gt;  P xml2           1.4.1      2025-10-27 [?] CRAN (R 4.5.0)
+#&gt;  P yaml           2.3.10     2024-07-26 [?] CRAN (R 4.5.0)
+#&gt; 
+#&gt;  [1] /Users/patricklefler/Claude/r/2026-06-18_rQuarto_copula-based-operational-loss-aggregation/renv/library/macos/R-4.5/aarch64-apple-darwin20
+#&gt;  [2] /Users/patricklefler/Library/Caches/org.R-project.R/R/renv/sandbox/macos/R-4.5/aarch64-apple-darwin20/4cd76b74
+#&gt; 
+#&gt;  * ── Packages attached to the search path.
+#&gt;  P ── Loaded and on-disk path mismatch.
+#&gt; 
+#&gt; ──────────────────────────────────────────────────────────────────────────────</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="./uncertainty.html" class="pagination-link" aria-label="Uncertainty">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Uncertainty</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Reproducibility"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The Diversification Question: how to rerun the analysis and where the results can mislead"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">  freeze: false</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="an">knitr:</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">  opts_chunk:</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    comment: "#&gt;"</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{r load}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/00_setup.R"</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/01_data.R"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/02_key_numbers.R"</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/repro_env.R"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>Every number on this site is computed from data generated by the code in <span class="in">`scripts/`</span> from the settings in <span class="in">`params.yaml`</span>. Nothing is downloaded during a render apart from two Google Fonts on the first run, so rendering the same commit with the same package versions gives the same results. This page explains how to rebuild the site, records the environment it was built in, and states where the results can mislead.</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## Quick start {#quick-start}</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>The code and data are in the GitHub repository <span class="co">[</span><span class="ot">seeking-eureka/copula-based-operational-loss-aggregation</span><span class="co">](https://github.com/seeking-eureka/copula-based-operational-loss-aggregation)</span>. To rebuild everything from a clean copy:</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="in">``` bash</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/seeking-eureka/copula-based-operational-loss-aggregation</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> copula-based-operational-loss-aggregation</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span>   <span class="co"># once: install the package versions pinned in renv.lock</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> run_all.R</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>The rendered site is written to <span class="in">`docs/`</span>. <span class="in">`run_all.R`</span> runs the eight scripts in <span class="in">`scripts/`</span> in order, which write the CSV files in <span class="in">`data/`</span> and the fitted copula in <span class="in">`models/`</span>, then calls <span class="in">`quarto render`</span>. A full run takes roughly 30 minutes, almost all of it in the Monte Carlo replication and the parametric bootstrap. To rerender without regenerating the data, run <span class="in">`quarto render`</span> alone.</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## Environment {#environment}</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r env}</span></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="fu">repro_env_table</span>(<span class="at">packages =</span> <span class="fu">c</span>(<span class="st">"copula"</span>, <span class="st">"VineCopula"</span>, <span class="st">"fitdistrplus"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">gt</span>()</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one piece of software this page was built with, and its version. The "Packages" row says whether the R packages installed on this machine match the versions pinned in the lock file, <span class="in">`renv.lock`</span>. The last three rows are the main statistical packages that the dependence modeling relies on. The first rows give R, the operating system and Quarto.</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** If your versions match these and the packages are in sync, rebuilding the project should give the same numbers. If they differ, small differences in the results may come from the software rather than the analysis. The 99.9% tail figures are the most sensitive, because they depend on rare simulated events and on floating-point arithmetic.</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pipeline {#pipeline}</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Script <span class="pp">|</span> What it does <span class="pp">|</span> Main outputs <span class="pp">|</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|:-----------------|:-----------------------------------|:-----------------------|</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/generate_losses.R`</span> <span class="pp">|</span> Simulates ten years of monthly losses for five categories with one contagion channel <span class="pp">|</span> <span class="in">`loss_events.csv`</span>, <span class="in">`monthly_category_losses.csv`</span>, <span class="in">`annual_category_losses.csv`</span> <span class="pp">|</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/fit_copulas.R`</span> <span class="pp">|</span> Fits marginals and candidate copulas to the ICT-Execution pair, runs dependence tests <span class="pp">|</span> <span class="in">`marginal_fits.csv`</span>, <span class="in">`copula_aic.csv`</span>, <span class="in">`models/best_copula_fit.rds`</span> <span class="pp">|</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/joint_simulation.R`</span> <span class="pp">|</span> Simulates the joint annual loss under each dependence model and repeats it to measure Monte Carlo error <span class="pp">|</span> <span class="in">`var_comparison.csv`</span>, <span class="in">`mc_error.csv`</span>, <span class="in">`standalone_var_es.csv`</span> <span class="pp">|</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/common_shock_model.R`</span> <span class="pp">|</span> Fits and simulates the monthly structural model of the contagion mechanism <span class="pp">|</span> <span class="in">`common_shock_params.csv`</span> <span class="pp">|</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/ground_truth.R`</span> <span class="pp">|</span> Simulates the true generating process over two million years <span class="pp">|</span> <span class="in">`ground_truth.csv`</span> <span class="pp">|</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/parameter_bootstrap.R`</span> <span class="pp">|</span> Refits everything on repeated ten-year histories <span class="pp">|</span> <span class="in">`param_bootstrap.csv`</span>, <span class="in">`param_bootstrap_summary.csv`</span>, <span class="in">`sigma_ci.csv`</span> <span class="pp">|</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/dependence_stress.R`</span> <span class="pp">|</span> Puts a five-dimensional copula across all categories <span class="pp">|</span> <span class="in">`dependence_stress.csv`</span> <span class="pp">|</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scripts/tail_sensitivity.R`</span> <span class="pp">|</span> Reruns the simulation with heavier severity tails <span class="pp">|</span> <span class="in">`tail_sensitivity.csv`</span> <span class="pp">|</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/00_setup.R`</span> <span class="pp">|</span> Loads packages, registers fonts, sets the plot theme, palettes and formatting helpers <span class="pp">|</span> Helper functions, palettes <span class="pp">|</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/01_data.R`</span> <span class="pp">|</span> Reads the pipeline outputs from <span class="in">`data/`</span> <span class="pp">|</span> One data frame per CSV <span class="pp">|</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`R/02_key_numbers.R`</span> <span class="pp">|</span> Derives every number quoted in the prose <span class="pp">|</span> Key-number objects <span class="pp">|</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>Each page sources the three <span class="in">`R/`</span> scripts in a hidden first chunk, so every page works from the same objects. Each script depends on objects from the one before it, so sourcing a later script on its own in a fresh session fails. The pipeline scripts share helper functions in <span class="in">`R/sim_helpers.R`</span> and read settings through <span class="in">`R/params.R`</span>.</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data {#data}</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>The data are synthetic. <span class="in">`scripts/generate_losses.R`</span> simulates them from the generator settings in <span class="in">`params.yaml`</span> (the five categories' event rates and severity parameters, the contagion channel and the number of years), so every input to the analysis can be regenerated from code in this repository. The generated files are committed to <span class="in">`data/`</span> so a reader can render the site without rerunning the pipeline.</span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>The checksums below identify the exact files used in this render. A different checksum means a different file.</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="in">```{r data-checksums}</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>data_files <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>  <span class="st">"annual_category_losses.csv"</span>,</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>  <span class="st">"common_shock_params.csv"</span>,</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>  <span class="st">"copula_aic.csv"</span>,</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>  <span class="st">"copula_overlay.csv"</span>,</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dependence_stress.csv"</span>,</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dependence_test.csv"</span>,</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ground_truth.csv"</span>,</span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>  <span class="st">"joint_sim.csv"</span>,</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>  <span class="st">"loss_events.csv"</span>,</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>  <span class="st">"marginal_fits.csv"</span>,</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mc_error.csv"</span>,</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>  <span class="st">"monthly_category_losses.csv"</span>,</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>  <span class="st">"param_bootstrap.csv"</span>,</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>  <span class="st">"param_bootstrap_summary.csv"</span>,</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pseudo_obs.csv"</span>,</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>  <span class="st">"reference_copula.csv"</span>,</span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>  <span class="st">"sigma_ci.csv"</span>,</span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>  <span class="st">"standalone_var_es.csv"</span>,</span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tail_sensitivity.csv"</span>,</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>  <span class="st">"var_comparison.csv"</span>,</span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>  <span class="st">"vine_check.csv"</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>data_paths <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="st">"data"</span>, data_files)</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>  <span class="at">File =</span> data_files,</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Size (MB)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">file.size</span>(data_paths) <span class="sc">/</span> <span class="fl">1e6</span>,</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>  <span class="at">MD5 =</span> <span class="fu">unname</span>(tools<span class="sc">::</span><span class="fu">md5sum</span>(data_paths))</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="st">`</span><span class="at">Size (MB)</span><span class="st">`</span>, <span class="at">decimals =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"left"</span>, <span class="at">columns =</span> <span class="fu">c</span>(File, MD5))</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one of the <span class="in">`r length(data_files)`</span> data files the pipeline writes, with its size in megabytes. The MD5 column is a checksum: a short fingerprint computed from the file's exact contents, so changing even one character gives a completely different fingerprint. The files are generated by the scripts from the settings in <span class="in">`params.yaml`</span>.</span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Anyone rerunning the analysis can compute the same checksums on their copies. If every fingerprint matches, they are working from identical inputs. A mismatch means a file differs, and any difference in results should be traced to that file first. Matching files across machines also confirm that the random number generator behaved identically.</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## Parameters and seeds {#parameters}</span></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>All assumptions live in <span class="in">`params.yaml`</span>, each labelled as an assumption or a method choice, with the range a reader might reasonably use. Every random stream is seeded explicitly: <span class="in">`set.seed(seed)`</span> with the <span class="in">`seed`</span> value from <span class="in">`params.yaml`</span> at the start of each pipeline script, and <span class="in">`seed + b`</span> for bootstrap replicate <span class="in">`b`</span>. Results do not depend on the number of cores or on the order in which the scripts run, provided each script's inputs are unchanged.</span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a><span class="fu">## params.yaml</span></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a><span class="in">```{r params-yaml}</span></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a><span class="co">#| results: asis</span></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"```yaml</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">paste</span>(<span class="fu">readLines</span>(<span class="st">"params.yaml"</span>), <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">```</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tests {#tests}</span></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>Core functions are covered by <span class="in">`testthat`</span> tests in <span class="in">`tests/testthat/`</span>: parameter validation, the compound-loss simulator, the conditional-inverse copula samplers, the capital metrics, and consistency checks on the pipeline outputs. Run them with <span class="in">`Rscript -e "testthat::test_dir('tests/testthat')"`</span>. The table shows the result of running them during this render.</span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tests}</span></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>test_res <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>  testthat<span class="sc">::</span><span class="fu">test_dir</span>(<span class="st">"tests/testthat"</span>, <span class="at">reporter =</span> <span class="st">"silent"</span>, <span class="at">stop_on_failure =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>test_res <span class="sc">|&gt;</span></span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>    <span class="at">Tests        =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>    <span class="at">Expectations =</span> <span class="fu">sum</span>(nb),</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>    <span class="at">Failed       =</span> <span class="fu">sum</span>(failed),</span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>    <span class="at">Errors       =</span> <span class="fu">sum</span>(error),</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>    <span class="at">Skipped      =</span> <span class="fu">sum</span>(skipped),</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> file</span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">`</span><span class="at">Test file</span><span class="st">`</span> <span class="ot">=</span> file) <span class="sc">|&gt;</span></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>  gt<span class="sc">::</span><span class="fu">cols_align</span>(<span class="at">align =</span> <span class="st">"left"</span>, <span class="at">columns =</span> <span class="st">`</span><span class="at">Test file</span><span class="st">`</span>)</span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>**How to read the table.** Each row is one file of automated tests. "Tests" counts the test blocks in the file, and "Expectations" counts the individual checks inside them. The last three columns count checks that failed, stopped with an error, or were skipped. The table is produced by running the tests during this render, not typed in.</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a>**What the table tells you.** Across <span class="in">`r nrow(test_res)`</span> tests, <span class="in">`r sum(test_res$failed)`</span> failed, <span class="in">`r sum(test_res$error)`</span> raised an error and <span class="in">`r sum(test_res$skipped)`</span> were skipped. A skip would mean a test could not run, most often because a data file it checks is absent. Passing tests show that the code does what it says, not that the model is right; the <span class="co">[</span><span class="ot">Uncertainty</span><span class="co">](uncertainty.qmd)</span> page assesses that.</span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a><span class="fu">## Caching {#caching}</span></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Pipeline outputs (`data/`, `models/`).** Each script in <span class="in">`scripts/`</span> writes its outputs here and the pages only read them. They change only when a script is rerun, and they are committed to git. To force a rebuild, run <span class="in">`Rscript run_all.R`</span>.</span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Quarto freeze (`_freeze/`).** <span class="in">`_quarto.yml`</span> sets <span class="in">`freeze: auto`</span>, so a full <span class="in">`quarto render`</span> re-executes a page only when that page's <span class="in">`.qmd`</span> file changes. Edits to the <span class="in">`R/`</span> scripts or to the files in <span class="in">`data/`</span> do not count as a change. After editing a script or regenerating the data, render each page explicitly (for example <span class="in">`quarto render index.qmd`</span>), because Quarto always executes a page that is rendered on its own. This page sets <span class="in">`freeze: false`</span> so the checksums, tests and environment are always current. <span class="in">`_freeze/`</span> is not committed.</span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a><span class="fu">## Known limitations {#limitations}</span></span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a><span class="fu">### Limits of reproducibility {#repro-limits}</span></span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Bit-for-bit equality is expected only on the same platform and package versions. Floating-point and BLAS differences across machines can change low-order digits, and the 99.9% tail estimates are sensitive to them.</span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>R's random number generator and the <span class="in">`copula`</span> sampling routines can change between versions, which changes every simulated figure. The package versions pinned in <span class="in">`renv.lock`</span> guard against this.</span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span><span class="in">`showtext`</span> fetches the Roboto and Space Mono fonts from Google Fonts on the first render. Without network access, remove the font family arguments from <span class="in">`theme_brand()`</span> in <span class="in">`R/00_setup.R`</span>; the numbers are unaffected.</span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Quarto versions affect rendering, not the numbers.</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model limitations {#sec-limitations}</span></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Ten years of annual data.** Dependence between categories cannot be separated from independence at this sample size, and the marginal tail parameters carry wide intervals. This affects every capital figure and is quantified on the <span class="co">[</span><span class="ot">Uncertainty</span><span class="co">](uncertainty.qmd)</span> page.</span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Lognormal severities.** There is no extreme value treatment of the tail, so every capital figure is conditional on that choice. Heavier tails raise diversified VaR far more than any copula choice does.</span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**One engineered dependence channel.** Only ICT and Execution are dependent by construction, and that pair is modeled. Dependence between the other categories is untested in the data and enters only through the stress test.</span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Synthetic data.** The generating process is known, which allows the truth check, but real losses carry reporting thresholds, delayed recognition, clustered events and non-stationarity that this generator omits.</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a><span class="ss">5.  </span>**Internal economic capital only.** Regulatory capital for an EU credit institution comes from the Standardised Measurement Approach under CRR3, which has no dependence element, so none of these figures is a Pillar 1 number.</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a>What would change the conclusions:</span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> If <span class="pp">|</span> Then <span class="pp">|</span></span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a><span class="pp">|:--------------------------|:--------------------------------------------------|</span></span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Longer loss histories were available <span class="pp">|</span> The marginal tail intervals narrow and the gap to the truth becomes easier to judge; dependence tests gain power <span class="pp">|</span></span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Severity tails were heavier than lognormal <span class="pp">|</span> Diversified VaR rises sharply, as the <span class="co">[</span><span class="ot">heavier-tail scenario</span><span class="co">](uncertainty.qmd#what-if-the-severity-tails-are-heavier)</span> shows for a modest change in sigma <span class="pp">|</span></span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Categories other than ICT and Execution were dependent <span class="pp">|</span> The diversification benefit falls below the base case, as the <span class="co">[</span><span class="ot">stress test</span><span class="co">](uncertainty.qmd#what-if-the-other-categories-are-not-independent)</span> shows <span class="pp">|</span></span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Losses were dependent through severity as well as through event counts <span class="pp">|</span> A tail-dependent copula would have a mechanism behind it, and the family choice could matter more <span class="pp">|</span></span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a>What real client data would replace:</span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Synthetic input <span class="pp">|</span> Real-data replacement <span class="pp">|</span></span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a><span class="pp">|:--------------------------|:--------------------------------------------------|</span></span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Event rates and severity parameters per category <span class="pp">|</span> Internal loss database, with external data for tail categories, adjusted for collection thresholds <span class="pp">|</span></span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Contagion from ICT to Execution <span class="pp">|</span> Event-level incident linkage between systems outages and process failures <span class="pp">|</span></span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ten years of monthly history <span class="pp">|</span> The institution's actual history, usually shorter and with reporting gaps <span class="pp">|</span></span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ground truth <span class="pp">|</span> None; the truth check is available only for synthetic data <span class="pp">|</span></span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a>The results should be used to show how large the uncertainty around a diversification claim is and where modeling effort pays off. They should not be used as a capital number, as evidence that the copula family is irrelevant for other portfolios, or as a regulatory filing.</span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a><span class="fu">## Licenses {#licenses}</span></span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>The code on this site is released under the <span class="co">[</span><span class="ot">MIT License</span><span class="co">](license.qmd)</span>. The data are generated by that code and carry the same license. The third-party software keeps its own terms, as stated in each package's <span class="in">`DESCRIPTION`</span> file on <span class="co">[</span><span class="ot">CRAN</span><span class="co">](https://cran.r-project.org/)</span>:</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Source <span class="pp">|</span> Terms <span class="pp">|</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a><span class="pp">|:----------------------|:--------------------------------------------------------|</span></span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">copula</span><span class="co">](https://cran.r-project.org/package=copula)</span> <span class="pp">|</span> GPL (&gt;= 3) <span class="pp">|</span></span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">VineCopula</span><span class="co">](https://cran.r-project.org/package=VineCopula)</span> <span class="pp">|</span> GPL (&gt;= 2) <span class="pp">|</span></span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">fitdistrplus</span><span class="co">](https://cran.r-project.org/package=fitdistrplus)</span> <span class="pp">|</span> GPL (&gt;= 2) <span class="pp">|</span></span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">sysfonts</span><span class="co">](https://cran.r-project.org/package=sysfonts)</span>, <span class="co">[</span><span class="ot">sessioninfo</span><span class="co">](https://cran.r-project.org/package=sessioninfo)</span> <span class="pp">|</span> GPL-2 <span class="pp">|</span></span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">showtext</span><span class="co">](https://cran.r-project.org/package=showtext)</span> <span class="pp">|</span> Apache License (&gt;= 2.0) <span class="pp">|</span></span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">tidyverse</span><span class="co">](https://cran.r-project.org/package=tidyverse)</span>, <span class="co">[</span><span class="ot">kableExtra</span><span class="co">](https://cran.r-project.org/package=kableExtra)</span>, <span class="co">[</span><span class="ot">gt</span><span class="co">](https://cran.r-project.org/package=gt)</span>, <span class="co">[</span><span class="ot">plotly</span><span class="co">](https://cran.r-project.org/package=plotly)</span>, <span class="co">[</span><span class="ot">testthat</span><span class="co">](https://cran.r-project.org/package=testthat)</span>, <span class="co">[</span><span class="ot">renv</span><span class="co">](https://cran.r-project.org/package=renv)</span> <span class="pp">|</span> MIT <span class="pp">|</span></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">yaml</span><span class="co">](https://cran.r-project.org/package=yaml)</span> <span class="pp">|</span> BSD 3-clause <span class="pp">|</span></span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Roboto</span><span class="co">](https://github.com/google/fonts/blob/main/ofl/roboto/OFL.txt)</span> <span class="pp">|</span> SIL Open Font License 1.1 <span class="pp">|</span></span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Space Mono</span><span class="co">](https://github.com/google/fonts/blob/main/ofl/spacemono/OFL.txt)</span> <span class="pp">|</span> SIL Open Font License 1.1 <span class="pp">|</span></span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>The GPL packages are loaded at render time and are not redistributed in this repository.</span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a><span class="fu">## Session information {#session-info}</span></span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a>The site was built with R and Quarto. The analysis loads <span class="in">`copula`</span>, <span class="in">`VineCopula`</span> and <span class="in">`fitdistrplus`</span> for the dependence modeling, and <span class="in">`tidyverse`</span>, <span class="in">`kableExtra`</span>, <span class="in">`plotly`</span>, <span class="in">`scales`</span> and <span class="in">`showtext`</span> for data handling and presentation, and also calls <span class="in">`gt`</span>, <span class="in">`yaml`</span> and <span class="in">`testthat`</span>. Package versions are pinned in <span class="in">`renv.lock`</span>; run <span class="in">`renv::restore()`</span> to install them.</span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a>::: {.callout-note icon="false" collapse="true"}</span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a><span class="fu">## Full R session information</span></span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-information}</span></span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a>sessioninfo<span class="sc">::</span><span class="fu">session_info</span>()</span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Patrick Lefler ⦁ <a href="./license.html">MIT License</a> ⦁ Built with R &amp; Quarto</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
