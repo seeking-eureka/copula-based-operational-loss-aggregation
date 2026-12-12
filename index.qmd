@@ -2,7 +2,7 @@
 title: "The Diversification Question"
 subtitle: "Copula-Based Aggregation of Operational Risk Losses"
 author: "Patrick Lefler"
-date: "2026-12-11"
+date: "2026-06-18"
 ---
 
 ```{r load}
